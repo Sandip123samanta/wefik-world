@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "start": "next start",
+    "prebuild": "node scripts/validate-env.mjs",
     "build": "next build",
     "lint": "eslint --max-warnings=0",
     "typecheck": "tsc --noEmit",
@@ -17,6 +18,7 @@
     "assert:images": "node scripts/assert-image-hostnames.mjs",
     "lint:theme": "node scripts/lint-theme-colors.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "verify:integrations": "node scripts/verify-integrations.mjs",
     "prepare": "husky"
   },
   "dependencies": {

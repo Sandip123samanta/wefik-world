@@ -3,8 +3,19 @@
  * Type-safe client helpers for interacting with Wefik World Supabase Edge Functions.
  */
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder-project.supabase.co';
-const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder';
+import { getSupabaseConfig } from './supabase/config';
+
+function getEdgeBase(): { url: string; anonKey: string } {
+  return getSupabaseConfig();
+}
+
+async function safeParseJson<T = Record<string, unknown>>(res: Response): Promise<T | null> {
+  try {
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
 
 export interface EmailCheckResult {
   registered: boolean;
@@ -19,26 +30,33 @@ export interface EmailValidateResult {
 }
 
 export async function checkEmailRegistered(email: string): Promise<EmailCheckResult> {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL.includes('placeholder')) {
+  const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+  if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes('placeholder')) {
     return { registered: false, confirmed: false, has_password: false, oauth_providers: [] };
   }
 
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-check-email`, {
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-check-email`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
       },
       body: JSON.stringify({ email: email.trim().toLowerCase() }),
     });
 
     if (!res.ok) {
       // In case of rate limit (429) or error, default defensively
+      console.warn(`auth-check-email returned HTTP ${res.status}`);
       return { registered: false, confirmed: false, has_password: false, oauth_providers: [] };
     }
 
-    return await res.json();
+    return (await safeParseJson<EmailCheckResult>(res)) ?? {
+      registered: false,
+      confirmed: false,
+      has_password: false,
+      oauth_providers: [],
+    };
   } catch (err) {
     console.warn('auth-check-email network error, fallback:', err);
     return { registered: false, confirmed: false, has_password: false, oauth_providers: [] };
@@ -46,7 +64,8 @@ export async function checkEmailRegistered(email: string): Promise<EmailCheckRes
 }
 
 export async function validateEmailDomain(email: string): Promise<EmailValidateResult> {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL.includes('placeholder')) {
+  const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+  if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes('placeholder')) {
     const domain = email.split('@')[1]?.toLowerCase();
     if (['mailinator.com', 'tempmail.com', '10minutemail.com', 'trashmail.com'].includes(domain)) {
       return { ok: false, reason: 'Disposable or temporary email addresses are not permitted.' };
@@ -55,20 +74,21 @@ export async function validateEmailDomain(email: string): Promise<EmailValidateR
   }
 
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-validate-email`, {
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-validate-email`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
       },
       body: JSON.stringify({ email: email.trim().toLowerCase() }),
     });
 
     if (!res.ok) {
+      console.warn(`auth-validate-email returned HTTP ${res.status}`);
       return { ok: true }; // Fail-open
     }
 
-    return await res.json();
+    return (await safeParseJson<EmailValidateResult>(res)) ?? { ok: true };
   } catch (err) {
     console.warn('auth-validate-email network error, fail-open:', err);
     return { ok: true };
@@ -77,11 +97,12 @@ export async function validateEmailDomain(email: string): Promise<EmailValidateR
 
 export async function requestRecoveryReset(accountEmail: string, recoveryEmail: string): Promise<{ ok: boolean; message: string }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-recovery-reset`, {
+    const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-recovery-reset`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
       },
       body: JSON.stringify({
         account_email: accountEmail.trim().toLowerCase(),
@@ -89,7 +110,7 @@ export async function requestRecoveryReset(accountEmail: string, recoveryEmail: 
       }),
     });
 
-    const data = await res.json();
+    const data = (await safeParseJson<{ message?: string; error?: string }>(res)) ?? {};
     return {
       ok: res.ok,
       message: data.message || data.error || 'If an account exists with this verified recovery email, a password reset link has been dispatched.',
@@ -104,16 +125,17 @@ export async function requestRecoveryReset(accountEmail: string, recoveryEmail: 
 
 export async function requestMfaReset(accountEmail: string): Promise<{ ok: boolean; message: string }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-mfa-reset-request`, {
+    const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-mfa-reset-request`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
       },
       body: JSON.stringify({ account_email: accountEmail.trim().toLowerCase() }),
     });
 
-    const data = await res.json();
+    const data = (await safeParseJson<{ message?: string; error?: string }>(res)) ?? {};
     return {
       ok: res.ok,
       message: data.message || data.error || 'If a verified recovery email exists, a 6-digit code has been sent.',
@@ -128,11 +150,12 @@ export async function requestMfaReset(accountEmail: string): Promise<{ ok: boole
 
 export async function confirmMfaReset(accountEmail: string, code: string): Promise<{ ok: boolean; message: string; error?: string }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-mfa-reset-confirm`, {
+    const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-mfa-reset-confirm`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
       },
       body: JSON.stringify({
         account_email: accountEmail.trim().toLowerCase(),
@@ -140,7 +163,7 @@ export async function confirmMfaReset(accountEmail: string, code: string): Promi
       }),
     });
 
-    const data = await res.json();
+    const data = (await safeParseJson<{ message?: string; error?: string }>(res)) ?? {};
     return {
       ok: res.ok,
       message: data.message || '',
@@ -157,17 +180,18 @@ export async function confirmMfaReset(accountEmail: string, code: string): Promi
 
 export async function requestRecoveryEmailOtp(recoveryEmail: string, accessToken: string): Promise<{ ok: boolean; message?: string; error?: string }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-recovery-email-otp`, {
+    const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-recovery-email-otp`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({ action: 'request', recovery_email: recoveryEmail.trim().toLowerCase() }),
     });
 
-    const data = await res.json();
+    const data = (await safeParseJson<{ message?: string; error?: string }>(res)) ?? {};
     return {
       ok: res.ok,
       message: data.message,
@@ -180,17 +204,18 @@ export async function requestRecoveryEmailOtp(recoveryEmail: string, accessToken
 
 export async function verifyRecoveryEmailOtp(recoveryEmail: string, code: string, accessToken: string): Promise<{ ok: boolean; message?: string; error?: string }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-recovery-email-otp`, {
+    const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-recovery-email-otp`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({ action: 'verify', recovery_email: recoveryEmail.trim().toLowerCase(), code: code.trim() }),
     });
 
-    const data = await res.json();
+    const data = (await safeParseJson<{ message?: string; error?: string }>(res)) ?? {};
     return {
       ok: res.ok,
       message: data.message,
@@ -203,17 +228,18 @@ export async function verifyRecoveryEmailOtp(recoveryEmail: string, code: string
 
 export async function removeRecoveryEmail(accessToken: string): Promise<{ ok: boolean; error?: string }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-recovery-email-otp`, {
+    const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-recovery-email-otp`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({ action: 'remove' }),
     });
 
-    const data = await res.json();
+    const data = (await safeParseJson<{ error?: string }>(res)) ?? {};
     return { ok: res.ok, error: data.error };
   } catch (err: unknown) {
     return { ok: false, error: err instanceof Error ? err.message : 'Failed to remove recovery email' };
@@ -222,17 +248,18 @@ export async function removeRecoveryEmail(accessToken: string): Promise<{ ok: bo
 
 export async function deleteUserAccount(confirmEmail: string, accessToken: string): Promise<{ ok: boolean; message?: string; error?: string }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/auth-delete-account`, {
+    const { url: supabaseUrl, anonKey: supabaseAnonKey } = getEdgeBase();
+    const res = await fetch(`${supabaseUrl}/functions/v1/auth-delete-account`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
+        apikey: supabaseAnonKey,
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({ confirm_email: confirmEmail.trim().toLowerCase() }),
     });
 
-    const data = await res.json();
+    const data = (await safeParseJson<{ message?: string; error?: string }>(res)) ?? {};
     return {
       ok: res.ok,
       message: data.message,

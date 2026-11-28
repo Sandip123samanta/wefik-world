@@ -1,9 +1,8 @@
 import { unstable_cache } from 'next/cache';
 import { createStaticClient } from '@/lib/supabase/static';
-import { type ProductData, FALLBACK_PRODUCTS } from './fallback-products';
+import { type ProductData } from './fallback-products';
 
 export type { ProductData };
-export { FALLBACK_PRODUCTS };
 
 /**
  * P0-1 FIX — Single normalization boundary for raw Supabase product rows.
@@ -83,18 +82,16 @@ function withTimeout<T>(promise: PromiseLike<T>, timeoutMs = 2500): Promise<T> {
   ]);
 }
 
-function isPlaceholderConfig(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  return !url || url.includes('placeholder-project.supabase.co');
-}
-
 /**
- * Fetch products from Supabase with fallback to catalog
+ * Fetch products from Supabase (returns empty array on error after logging, never mock data).
  */
 async function fetchProductsInternal(optionsKey: string): Promise<ProductData[]> {
   const options = optionsKey ? JSON.parse(optionsKey) : undefined;
-  if (isPlaceholderConfig()) {
-    return filterFallback(options);
+  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim();
+  const anonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').trim();
+  if (!url || !anonKey || url.includes('placeholder-project.supabase.co')) {
+    console.error('[products] Supabase is not configured; returning empty product list.');
+    return [];
   }
 
   try {
@@ -137,14 +134,19 @@ async function fetchProductsInternal(optionsKey: string): Promise<ProductData[]>
     }
 
     const { data, error } = await withTimeout(query, 2500);
-    if (error || !data || data.length === 0) {
-      return filterFallback(options);
+    if (error) {
+      console.error('[products] Failed to fetch products:', error.message);
+      return [];
+    }
+    if (!data || data.length === 0) {
+      return [];
     }
 
     // P0-1: validated parsing instead of unsafe `as unknown as ProductData[]`
     return data.map((row) => normalizeProduct(row as Record<string, unknown>));
-  } catch {
-    return filterFallback(options);
+  } catch (err) {
+    console.error('[products] Exception fetching products:', err instanceof Error ? err.message : String(err));
+    return [];
   }
 }
 
@@ -179,8 +181,11 @@ export async function getProducts(options?: {
 }
 
 async function fetchProductBySlugInternal(slug: string): Promise<ProductData | null> {
-  if (isPlaceholderConfig()) {
-    return FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
+  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim();
+  const anonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').trim();
+  if (!url || !anonKey || url.includes('placeholder-project.supabase.co')) {
+    console.error('[products] Supabase is not configured; cannot fetch product by slug.');
+    return null;
   }
 
   try {
@@ -214,13 +219,17 @@ async function fetchProductBySlugInternal(slug: string): Promise<ProductData | n
 
     const { data, error } = await withTimeout(query, 2500);
     if (error || !data) {
-      return FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
+      if (error && error.code !== 'PGRST116') {
+        console.error('[products] Failed to fetch product by slug:', error.message);
+      }
+      return null;
     }
 
     // P0-1: validated parsing instead of unsafe `as any` cast
     return normalizeProduct(data as Record<string, unknown>);
-  } catch {
-    return FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
+  } catch (err) {
+    console.error('[products] Exception fetching product by slug:', err instanceof Error ? err.message : String(err));
+    return null;
   }
 }
 
@@ -242,33 +251,5 @@ export async function getProductBySlug(slug: string): Promise<ProductData | null
     }
     throw err;
   }
-}
-
-function filterFallback(options?: {
-  featuredOnly?: boolean;
-  categorySlug?: string;
-  isFree?: boolean;
-  isBundle?: boolean;
-  limit?: number;
-}): ProductData[] {
-  let list = [...FALLBACK_PRODUCTS];
-
-  if (options?.featuredOnly) {
-    list = list.filter((p) => p.is_featured);
-  }
-  if (options?.isFree !== undefined) {
-    list = list.filter((p) => p.is_free === options.isFree);
-  }
-  if (options?.isBundle !== undefined) {
-    list = list.filter((p) => p.is_bundle === options.isBundle);
-  }
-  if (options?.categorySlug) {
-    list = list.filter((p) => p.category?.slug === options.categorySlug);
-  }
-  if (options?.limit) {
-    list = list.slice(0, options.limit);
-  }
-
-  return list;
 }
 

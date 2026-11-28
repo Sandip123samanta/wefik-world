@@ -3,7 +3,6 @@ import { requireAuth } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { DownloadList } from '@/components/dashboard/download-list';
 import { Download } from 'lucide-react';
-import { FALLBACK_PRODUCTS } from '@/lib/data/products';
 
 export const metadata = {
   title: 'My Downloads — wefik.world',
@@ -73,15 +72,6 @@ export default async function DownloadsPage() {
         slug: p.slug,
         thumbnail_url: p.thumbnail_url || '',
         version: p.versions?.[0]?.version || 'v1.0.0',
-        license_type: 'All-Access Member',
-      }));
-    } else {
-      downloadableProducts = FALLBACK_PRODUCTS.map((p) => ({
-        id: p.id,
-        title: p.title,
-        slug: p.slug,
-        thumbnail_url: p.thumbnail_url,
-        version: 'v1.0.0',
         license_type: 'All-Access Member',
       }));
     }

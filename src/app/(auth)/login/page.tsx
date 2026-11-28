@@ -271,7 +271,14 @@ function LoginFormContent() {
     setLoading(false);
 
     if (signUpError) {
-      setErrorMessage(signUpError.message);
+      const msg = signUpError.message || '';
+      if (/invalid api key|failed to fetch|networkerror/i.test(msg)) {
+        const refId = `AUTH-${Date.now().toString(36).toUpperCase()}`;
+        console.error(`[${refId}] Sign-up service error:`, signUpError.status ?? 'unknown', msg);
+        setErrorMessage(`Authentication service is temporarily unavailable. Please try again shortly. (Ref: ${refId})`);
+      } else {
+        setErrorMessage(msg);
+      }
       return;
     }
 

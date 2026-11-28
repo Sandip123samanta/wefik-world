@@ -191,11 +191,16 @@ export default function CheckoutPage() {
         coupon_code: appliedCoupon ? appliedCoupon.code : undefined,
       };
 
-      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder-project.supabase.co';
+      const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim();
+      const supabaseAnonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').trim();
+      if (!supabaseUrl || !supabaseAnonKey) {
+        throw new Error('Payment service configuration is unavailable.');
+      }
       const response = await fetch(`${supabaseUrl}/functions/v1/create-order`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          apikey: supabaseAnonKey,
           Authorization: `Bearer ${session.access_token}`,
         },
         body: JSON.stringify(orderPayload),
@@ -220,8 +225,12 @@ export default function CheckoutPage() {
         throw new Error('Razorpay payment gateway failed to load. Please check your connection.');
       }
 
+      const razorpayKey = data.key_id || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      if (!razorpayKey) {
+        throw new Error('Payment gateway key is not configured.');
+      }
       const options = {
-        key: data.key_id || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_placeholder',
+        key: razorpayKey,
         amount: data.amount,
         currency: data.currency || 'INR',
         name: 'Wefik World',
