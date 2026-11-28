@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
-import { useLenis } from '@/components/providers/smooth-scroll-provider';
 import { Logo } from '@/components/brand/logo';
 import { MOTION_EASE } from '@/lib/motion';
 
@@ -19,7 +18,6 @@ const EASE_PRIMARY = MOTION_EASE.out;
  */
 export function UnboxingPreloader() {
   const prefersReducedMotion = useReducedMotion();
-  const { stopScroll, startScroll } = useLenis();
 
   // Server and initial client render MUST match identically (no window/sessionStorage branching here)
   const [mounted, setMounted] = useState<boolean>(true);
@@ -31,15 +29,6 @@ export function UnboxingPreloader() {
   const badgeRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const isExitingRef = useRef(false);
-
-  // Lock smooth scroll while preloader is visible; always restore on unmount
-  useEffect(() => {
-    if (!mounted) return;
-    stopScroll('unboxing-preloader');
-    return () => {
-      startScroll('unboxing-preloader');
-    };
-  }, [mounted, stopScroll, startScroll]);
 
   useEffect(() => {
     if (!mounted || typeof window === 'undefined') return;
