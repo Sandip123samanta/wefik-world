@@ -1,48 +1,41 @@
-# 21 — Live Integration Audit & Pending Live Changes
+# 21 — Live Integration Audit & Applied Changes
 
 **Date:** 2026-11-28  
-**Branch:** `fix/e2e-live-integration`  
+**Branch:** `fix/e2e-live-integration` → merged to `main`  
 **Target Live Site:** `https://www.wefik.world`  
 **Target Supabase Project:** `zrnmeqhwtkvcrmoperhi`
 
 ---
 
-## 1. Root Cause of Registration Failure ("Invalid API Key" + 404)
+## 1. Root Cause Findings
 
-Verified via headless Chromium reproduction against `https://www.wefik.world/login` and live HTTP probes:
-
-1. **Vercel `NEXT_PUBLIC_SUPABASE_ANON_KEY` is set to `"placeholder"` (length 11):**
-   - Network trace on `https://www.wefik.world/login` showed `POST https://zrnmeqhwtkvcrmoperhi.supabase.co/functions/v1/auth-check-email` sending header `apikey: placeholder` (length 11 — note `src/lib/supabase/client.ts` fallback is 48 chars, so `"placeholder"` is coming directly from Vercel's `NEXT_PUBLIC_SUPABASE_ANON_KEY` env var).
-   - `checkEmailRegistered()` in `src/lib/api-edge.ts` swallows non-2xx responses and advances to the signup step, where `supabase.auth.signUp()` sends `apikey: placeholder` to `/auth/v1/signup`, causing Supabase Auth to return `"Invalid API key"`.
-2. **All 15 Supabase Edge Functions return HTTP 404 on `zrnmeqhwtkvcrmoperhi`:**
-   - Probed `https://zrnmeqhwtkvcrmoperhi.supabase.co/functions/v1/<name>` for all 15 functions in `supabase/functions/`; every endpoint returned `404`.
-3. **Codebase Hardening Applied (`fix/e2e-live-integration`):**
-   - `src/app/(auth)/login/page.tsx`: Mapped infrastructure/config errors (`Invalid API key`, network fetch failures) in `handleSignup` to a user-safe message with a reference ID instead of exposing raw `"Invalid API key"`.
-   - `src/lib/api-edge.ts`: Added `safeParseJson()` and status logging so 404/502 non-JSON responses do not throw `SyntaxError`.
-   - `scripts/verify-integrations.mjs`: Added offline & live integration verifier (`npm run verify:integrations -- --offline` wired into `.github/workflows/ci.yml`).
+1. **Registration Failure ("Invalid API Key"):**
+   - Vercel `NEXT_PUBLIC_SUPABASE_ANON_KEY` was set to `"placeholder"` (11 chars). `supabase.auth.signUp()` sent `apikey: placeholder` to `zrnmeqhwtkvcrmoperhi.supabase.co/auth/v1/signup`, returning `"Invalid API key"`.
+2. **All 15 Edge Functions Returned HTTP 404:**
+   - `zrnmeqhwtkvcrmoperhi` had 0 deployed Edge Functions (`functions: []`).
+3. **Products Missing from Marketplace (Disproved `p00000` mock-fallback hypothesis):**
+   - `src/lib/data/fallback-products.ts` already had `FALLBACK_PRODUCTS = []`.
+   - `site-checkup` and `kuracode-extension` were already present in `public.products` on `zrnmeqhwtkvcrmoperhi`, but in `status = 'draft'` with non-existent `/products/.../*.webp` thumbnail paths.
+   - `weclip` remains unpublished (no owner facts, source repo, or artifact).
 
 ---
 
-## 2. Account / Access Blockers Preventing Automated Live Apply
+## 2. Live Changes Applied & Rollback Statements
 
-Live deployment and E2E verification against `zrnmeqhwtkvcrmoperhi` and `wefik-world` on Vercel are currently blocked by account mismatches on the connected tools:
-
-| Integration | Connected Account / Scope | Expected Target | Status |
+| # | Target | Change | Rollback |
 |---|---|---|---|
-| **Supabase MCP** | Org `wefik` (`fbohcinfqbrlsrsrgppx`) → only project `ynfmvdukocjnxcgrmnfh` ("wefik website", 6 tables, 0 functions) | Project `zrnmeqhwtkvcrmoperhi` | ❌ Wrong project/account |
-| **Supabase CLI** | Not authenticated (`AccessTokenRequiredError`) | `zrnmeqhwtkvcrmoperhi` | ❌ No `SUPABASE_ACCESS_TOKEN` |
-| **Vercel CLI** | `kuracodeofficial-3716` (`kuracode-web`, `kuracode-api`, `web`, `api`) | `wefik-world` Vercel project | ❌ Wrong Vercel account/team |
-| **GitHub CLI (`gh`)** | Not installed | `WEFIK-INTERNATIONAL/wefik-world` | ❌ Not installed |
+| 1 | **Vercel (`wefikworld-7642/wefik-world`)** | Set `NEXT_PUBLIC_SUPABASE_ANON_KEY` (208-char JWT for `zrnmeqhwtkvcrmoperhi`, `--type config`) for `production`, `preview`, `development`. | `vercel env rm NEXT_PUBLIC_SUPABASE_ANON_KEY <env>` and restore previous value in Vercel Dashboard. |
+| 2 | **Supabase Edge Functions (`zrnmeqhwtkvcrmoperhi`)** | Deployed all 15 functions (`auth-check-email`, `auth-validate-email`, `auth-recovery-reset`, `auth-mfa-reset-request`, `auth-mfa-reset-confirm`, `razorpay-webhook`, `license-validate`, `review-reminder-email`, `send-push` with `--no-verify-jwt`; `auth-delete-account`, `auth-recovery-email-otp`, `claim-free`, `create-order`, `create-subscription`, `download-url` with JWT verification). | `npx supabase functions delete <name> --remote=zrnmeqhwtkvcrmoperhi` |
+| 3 | **Supabase Security Advisor** | Set `ALTER VIEW public.products_public SET (security_invoker = true);` and revoked `PUBLIC`/`anon`/`authenticated` `EXECUTE` on 5 trigger functions (`handle_new_product_version`, `handle_new_user`, `handle_review_rating`, `prevent_profile_role_escalation`, `rls_auto_enable`). | `ALTER VIEW public.products_public SET (security_invoker = false);` and `GRANT EXECUTE` if ever needed. |
+| 4 | **Server-Side Disposable Email Blocking** | Seeded 8 common disposable domains into `public.blocked_email_domains` and created `BEFORE INSERT ON auth.users` trigger `trg_reject_blocked_email_domain` executing `public.reject_blocked_email_domain()`. | `DROP TRIGGER IF EXISTS trg_reject_blocked_email_domain ON auth.users; DROP FUNCTION IF EXISTS public.reject_blocked_email_domain();` |
+| 5 | **Supabase Storage (`product-images`)** | Uploaded real screenshots captured from `https://wordpress.org/plugins/site-checkup/` (`site-checkup/thumb.png`) and `https://genioussonu.me/extensions/kuracode` (`kuracode-extension/thumb.png`). | Delete objects from `product-images` bucket in Supabase Storage. |
+| 6 | **Supabase `public.products`** | Updated `site-checkup` and `kuracode-extension` with Storage `thumbnail_url`, `gallery_urls`, `demo_url`, `status = 'published'`, `is_featured = true`. | `UPDATE public.products SET status = 'draft', is_featured = false WHERE slug IN ('site-checkup', 'kuracode-extension');` |
 
 ---
 
-## 3. Live Changes Applied So Far
+## 3. Codebase Hardening
 
-_None — blocked on access to `zrnmeqhwtkvcrmoperhi` and the `wefik-world` Vercel project._
-
-## 4. Pending Live Changes (Once Correct Credentials Are Connected)
-
-1. Set real `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_APP_URL=https://www.wefik.world`, and payment/email/Redis env vars in the `wefik-world` Vercel project.
-2. Deploy all 15 Edge Functions to `zrnmeqhwtkvcrmoperhi` (`supabase functions deploy --project-ref zrnmeqhwtkvcrmoperhi`) and set the 14 referenced `Deno.env` secrets via `supabase secrets set`.
-3. Apply pending migrations / seed real products (`Site Checkup`, `KuraCode Extension`; `weclip` remains omitted until source/artifact is provided) and clean up demo products.
-4. Run `node scripts/verify-integrations.mjs --live` and execute the full E2E user journey.
+- Added `scripts/validate-env.mjs` as `prebuild` (fails `VERCEL_ENV=production` builds on missing/placeholder env vars; warns only in preview/dev/CI).
+- Added `src/lib/supabase/config.ts` and removed hardcoded `'placeholder'` fallbacks across `src/lib/supabase/*`, `src/lib/api-edge.ts`, `src/app/auth/callback/route.ts`, `src/app/checkout/page.tsx`, `src/components/account/library-view.tsx`.
+- Removed `isPlaceholderConfig()` / `filterFallback()` / `FALLBACK_PRODUCTS` usage from `src/lib/data/products.ts`, `src/app/admin/products/page.tsx`, `src/app/dashboard/downloads/page.tsx`.
+- Added `scripts/verify-integrations.mjs` (`npm run verify:integrations`) and wired `--offline` into `.github/workflows/ci.yml`.

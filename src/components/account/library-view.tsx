@@ -60,12 +60,16 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
       const { data: { session } } = await supabase.auth.getSession();
       const token = session?.access_token;
 
-      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder-project.supabase.co';
+      const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim();
+      const supabaseAnonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').trim();
+      if (!supabaseUrl || !supabaseAnonKey) {
+        throw new Error('Download service configuration is unavailable.');
+      }
       const res = await fetch(`${supabaseUrl}/functions/v1/download-url`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder',
+          apikey: supabaseAnonKey,
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ product_id: productId, license_key: licenseKey }),

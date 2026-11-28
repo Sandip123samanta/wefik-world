@@ -3,7 +3,6 @@ import { requireAdmin } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { ProductAdminManager } from '@/components/admin/product-admin-manager';
 import { Package } from 'lucide-react';
-import { FALLBACK_PRODUCTS } from '@/lib/data/products';
 
 export const metadata = {
   title: 'Products & Version Uploads — Admin',
@@ -39,8 +38,7 @@ export default async function AdminProductsPage() {
     .order('created_at', { ascending: false })
     .returns<DbProductItem[]>();
 
-  const rawList: (DbProductItem | (typeof FALLBACK_PRODUCTS)[number])[] =
-    dbProducts && dbProducts.length > 0 ? dbProducts : FALLBACK_PRODUCTS;
+  const rawList: DbProductItem[] = dbProducts ?? [];
 
   const products = rawList.map((p) => ({
     id: p.id,

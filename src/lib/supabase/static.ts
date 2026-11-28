@@ -1,5 +1,6 @@
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/types/database';
+import { getSupabaseConfig } from './config';
 
 /**
  * Public, cookie-free Supabase client for build-time static generation (SSG)
@@ -11,8 +12,7 @@ import type { Database } from '@/types/database';
  * and cached at the Vercel Edge CDN with X-Vercel-Cache: HIT.
  */
 export function createStaticClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder-project.supabase.co';
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.placeholder';
+  const { url, anonKey } = getSupabaseConfig();
 
   return createSupabaseClient<Database>(url, anonKey, {
     auth: {
