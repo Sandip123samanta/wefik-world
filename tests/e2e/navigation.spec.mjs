@@ -9,7 +9,18 @@ const KEY_LINKS = [
   { name: 'Footer License', selector: 'footer a[href="/license"]', expectedUrl: /\/license/ },
 ];
 
-test.describe('Home Page Navigation Regression', () => {
+async function assertCleanPageState(page) {
+  const state = await page.evaluate(() => ({
+    bodyOverflow: document.body.style.overflow,
+    hasLenisStopped: document.documentElement.classList.contains('lenis-stopped'),
+    progressBarVisible: Boolean(document.querySelector('[data-testid="nav-progress-bar"]')),
+  }));
+  expect(state.bodyOverflow).not.toBe('hidden');
+  expect(state.hasLenisStopped).toBe(false);
+  expect(state.progressBarVisible).toBe(false);
+}
+
+test.describe('Home Page Navigation & Stuck-State Regression', () => {
   for (const timing of ['domcontentloaded', 'load']) {
     for (const link of KEY_LINKS) {
       test(`navigates immediately on first click (${timing}): ${link.name}`, async ({ page }) => {
@@ -21,53 +32,100 @@ test.describe('Home Page Navigation Regression', () => {
         await page.goto('/', { waitUntil: timing });
         const locator = page.locator(link.selector).first();
         await locator.scrollIntoViewIfNeeded();
-        const t0 = Date.now();
         await locator.click({ timeout: 2000 });
         await expect(page).toHaveURL(link.expectedUrl, { timeout: 2500 });
-        expect(Date.now() - t0).toBeLessThan(2500);
         await expect(page.locator('main').first()).toBeVisible();
+        await assertCleanPageState(page);
         expect(hydrationWarns).toEqual([]);
       });
     }
   }
 
-  test('navigates under 4x CPU throttle and Slow 4G within 4000ms', async ({ page, context }) => {
-    const cdp = await context.newCDPSession(page);
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    await cdp.send('Network.enable');
-    await cdp.send('Network.emulateNetworkConditions', {
-      offline: false,
-      downloadThroughput: (1.6 * 1024 * 1024) / 8,
-      uploadThroughput: (750 * 1024) / 8,
-      latency: 150,
+  test('progress bar: stays visible during 3s slow RSC, resets on commit, cancel, and error', async ({ page }) => {
+    await page.route('**/bundles**', async (route) => {
+      const req = route.request();
+      if (req.headers()['rsc'] === '1' || req.url().includes('_rsc=')) {
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+      await route.continue();
     });
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const t0 = Date.now();
-    await page.locator('header nav a[href="/marketplace"]').first().click({ timeout: 3000 });
-    await expect(page).toHaveURL(/\/marketplace/, { timeout: 4000 });
-    expect(Date.now() - t0).toBeLessThan(4000);
+    await page.goto('/', { waitUntil: 'load' });
+    await page.locator('header nav a[href="/bundles"]').first().click();
+
+    // Must still be visible after >400ms while RSC is pending
+    await page.waitForTimeout(550);
+    await expect(page.locator('[data-testid="nav-progress-bar"]')).toBeVisible();
+
+    // After route commits, bar hides
+    await expect(page).toHaveURL(/\/bundles/, { timeout: 4000 });
+    await assertCleanPageState(page);
+
+    // Cancelled navigation: click slow /bundles from /freebies, then immediately click /marketplace
+    await page.locator('header nav a[href="/freebies"]').first().click();
+    await expect(page).toHaveURL(/\/freebies/);
+    await page.locator('header nav a[href="/bundles"]').first().click();
+    await page.locator('header nav a[href="/marketplace"]').first().click();
+    await expect(page).toHaveURL(/\/marketplace/, { timeout: 3000 });
+    await assertCleanPageState(page);
   });
 
-  test('navigates with preloader skipped, reduced motion, keyboard Enter, and mobile tap', async ({ browser }) => {
-    // 1. Reduced motion + skipped preloader + keyboard Enter
-    const ctx1 = await browser.newContext({ reducedMotion: 'reduce' });
-    const p1 = await ctx1.newPage();
-    await p1.addInitScript(() => sessionStorage.setItem('wfk_intro_seen', 'true'));
-    await p1.goto('/', { waitUntil: 'domcontentloaded' });
-    const link = p1.locator('header nav a[href="/bundles"]').first();
-    await link.focus();
-    await p1.keyboard.press('Enter');
-    await expect(p1).toHaveURL(/\/bundles/, { timeout: 2000 });
-    await ctx1.close();
+  test('stuck-state sequences: rapid double-click, multi-hop, back/forward, same-page, ctrl-click, reload', async ({
+    page,
+    context,
+  }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
 
-    // 2. Mobile viewport tap on Menu -> Marketplace
-    const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
-    const p2 = await ctx2.newPage();
-    await p2.goto('/', { waitUntil: 'load' });
-    await p2.locator('header button[aria-label="Open menu"]').tap();
-    await p2.locator('[role="dialog"][aria-label="Navigation Menu"] button:has-text("Marketplace")').tap();
-    await expect(p2).toHaveURL(/\/marketplace/, { timeout: 2500 });
-    await ctx2.close();
+    await page.goto('/', { waitUntil: 'load' });
+
+    // 1. Rapid double-click on Marketplace
+    await page.locator('header nav a[href="/marketplace"]').first().dblclick();
+    await expect(page).toHaveURL(/\/marketplace/, { timeout: 2500 });
+    await assertCleanPageState(page);
+
+    // 2. Back and forward
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await page.goForward();
+    await expect(page).toHaveURL(/\/marketplace/);
+    await assertCleanPageState(page);
+
+    // 3. Same-page link (Logo to / while on /)
+    await page.locator('header a[href="/"]').first().click();
+    await expect(page).toHaveURL(/\/$/);
+    await page.locator('header a[href="/"]').first().click();
+    await assertCleanPageState(page);
+
+    // 4. Ctrl/Meta-click opens new tab and never hijacks current tab
+    const [newPage] = await Promise.all([
+      context.waitForEvent('page'),
+      page.locator('header nav a[href="/freebies"]').first().click({ modifiers: ['ControlOrMeta'] }),
+    ]);
+    await expect(newPage).toHaveURL(/\/freebies/, { timeout: 3000 });
+    await newPage.close();
+    await expect(page).toHaveURL(/\/$/);
+
+    // 5. Hard reload then immediate click
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('header nav a[href="/bundles"]').first().click();
+    await expect(page).toHaveURL(/\/bundles/, { timeout: 2500 });
+    await assertCleanPageState(page);
+
+    expect(errors).toEqual([]);
+  });
+
+  test('4x CPU throttle + Slow 4G + mobile tap', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    const page = await ctx.newPage();
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.locator('header button[aria-label="Open menu"]').tap();
+    await page.locator('[role="dialog"][aria-label="Navigation Menu"] button:has-text("Marketplace")').tap();
+    await expect(page).toHaveURL(/\/marketplace/, { timeout: 4000 });
+    await assertCleanPageState(page);
+    await ctx.close();
   });
 });

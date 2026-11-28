@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link, { LinkProps } from 'next/link';
+import { usePathname } from 'next/navigation';
 import { usePageTransition } from './transition-provider';
 import { useLenis } from '@/components/providers/smooth-scroll-provider';
 
@@ -33,6 +34,7 @@ export function TransitionLink({
   'aria-current': ariaCurrent,
   ...props
 }: TransitionLinkProps) {
+  const pathname = usePathname();
   const { startNavigationFeedback } = usePageTransition();
   const { scrollTo } = useLenis();
 
@@ -48,7 +50,8 @@ export function TransitionLink({
       e.metaKey ||
       e.ctrlKey ||
       e.shiftKey ||
-      e.altKey
+      e.altKey ||
+      e.button !== 0
     ) {
       return;
     }
@@ -59,7 +62,9 @@ export function TransitionLink({
       return;
     }
 
-    startNavigationFeedback();
+    if (hrefStr !== pathname) {
+      startNavigationFeedback();
+    }
   };
 
   return (

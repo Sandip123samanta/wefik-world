@@ -63,8 +63,12 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Never intercept /auth/callback with session refresh or rate limiting
-  if (pathname.startsWith('/auth/callback')) {
+  // Never intercept /auth/callback or Next.js prefetch requests with session refresh
+  if (
+    pathname.startsWith('/auth/callback') ||
+    request.headers.get('next-router-prefetch') === '1' ||
+    request.headers.get('purpose') === 'prefetch'
+  ) {
     return NextResponse.next({ request });
   }
   
