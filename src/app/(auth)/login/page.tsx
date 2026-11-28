@@ -821,13 +821,23 @@ function LoginFormContent() {
               {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : 'Create Account'}
             </Button>
 
-            <div className="text-center">
+            <div className="flex items-center justify-between text-center">
               <button
                 type="button"
                 onClick={() => setStep('email')}
                 className="text-xs text-slate hover:text-[var(--text)] underline"
               >
                 Change email address
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setErrorMessage(null);
+                  setStep('login');
+                }}
+                className="text-xs text-deep-green hover:underline font-medium"
+              >
+                Already have an account? Sign in
               </button>
             </div>
           </form>
