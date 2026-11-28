@@ -276,8 +276,7 @@ export function UnboxingPreloader() {
       ref={containerRef}
       data-wefik-preloader="true"
       aria-hidden="true"
-      onClick={handleSkip}
-      className="fixed inset-0 z-[9999] bg-[var(--bg)] text-[var(--text)] flex flex-col items-center justify-center cursor-pointer select-none"
+      className="fixed inset-0 z-[9999] bg-[var(--bg)] text-[var(--text)] flex flex-col items-center justify-center pointer-events-none select-none"
     >
       {/* 3D Scene Wrapper with perspective on parent */}
       <div

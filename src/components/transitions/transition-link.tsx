@@ -13,8 +13,14 @@ interface TransitionLinkProps extends LinkProps {
   id?: string;
   title?: string;
   'aria-label'?: string;
+  'aria-current'?: 'page' | 'step' | 'location' | 'date' | 'time' | boolean;
 }
 
+/**
+ * Standard Next.js Link wrapper.
+ * Never calls preventDefault() on internal routes and never delays navigation behind animations.
+ * Triggers immediate non-blocking top-bar feedback on click.
+ */
 export function TransitionLink({
   href,
   children,
@@ -24,15 +30,15 @@ export function TransitionLink({
   id,
   title,
   'aria-label': ariaLabel,
+  'aria-current': ariaCurrent,
   ...props
 }: TransitionLinkProps) {
-  const { navigate } = usePageTransition();
+  const { startNavigationFeedback } = usePageTransition();
   const { scrollTo } = useLenis();
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const hrefStr = href.toString();
 
-    // Guard: External links, new tabs, or modified clicks (meta/ctrl/shift)
     if (
       target === '_blank' ||
       hrefStr.startsWith('http://') ||
@@ -44,19 +50,16 @@ export function TransitionLink({
       e.shiftKey ||
       e.altKey
     ) {
-      return; // Allow standard browser behavior
+      return;
     }
 
-    // Guard: Same-page anchor links (use lenis.scrollTo)
     if (hrefStr.startsWith('#')) {
       e.preventDefault();
       scrollTo(hrefStr);
       return;
     }
 
-    // Internal navigation through custom cinematic transition
-    e.preventDefault();
-    navigate(hrefStr);
+    startNavigationFeedback();
   };
 
   return (
@@ -68,6 +71,7 @@ export function TransitionLink({
       id={id}
       title={title}
       aria-label={ariaLabel}
+      aria-current={ariaCurrent}
       onClick={handleClick}
       {...props}
     >

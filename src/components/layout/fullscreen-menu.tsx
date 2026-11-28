@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { X, LogOut, User as UserIcon, KeyRound, Download, Heart } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
@@ -29,8 +30,9 @@ const MENU_ITEMS = [
 ];
 
 export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenMenuProps) {
+  const router = useRouter();
   const { stopScroll, startScroll } = useLenis();
-  const { navigate } = usePageTransition();
+  const { startNavigationFeedback } = usePageTransition();
   const { disableHeavyMotion } = useMotionGates();
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -82,11 +84,11 @@ export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenM
 
     if (isOpen) {
       if (disableHeavyMotion) {
-        gsap.set(overlayRef.current, { display: 'flex', yPercent: 0, opacity: 1 });
+        gsap.set(overlayRef.current, { clearProps: 'display', yPercent: 0, opacity: 1 });
         return;
       }
       const tl = gsap.timeline();
-      tl.set(overlayRef.current, { display: 'flex', yPercent: -100, opacity: 1 })
+      tl.set(overlayRef.current, { clearProps: 'display', yPercent: -100, opacity: 1 })
         .to(overlayRef.current, { yPercent: 0, duration: MOTION_DURATION.base, ease: MOTION_EASE.out })
         .fromTo(
           '.fs-menu-item',
@@ -95,22 +97,15 @@ export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenM
           '-=0.18'
         );
     } else {
-      if (disableHeavyMotion) {
-        gsap.set(overlayRef.current, { opacity: 0, display: 'none' });
-        return;
-      }
-      gsap.to(overlayRef.current, {
-        yPercent: -100,
-        duration: MOTION_DURATION.base,
-        ease: MOTION_EASE.in,
-        onComplete: () => { if (overlayRef.current) overlayRef.current.style.display = 'none'; },
-      });
+      gsap.killTweensOf(overlayRef.current);
+      gsap.set(overlayRef.current, { clearProps: 'display,transform,opacity' });
     }
   }, [isOpen, disableHeavyMotion]);
 
   const handleLinkClick = (href: string) => {
     onClose();
-    setTimeout(() => navigate(href), 50);
+    startNavigationFeedback();
+    router.push(href);
   };
 
   return (
@@ -118,10 +113,11 @@ export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenM
       ref={overlayRef}
       role="dialog"
       aria-modal="true"
+      aria-hidden={!isOpen}
+      inert={!isOpen ? true : undefined}
       aria-label="Navigation Menu"
-      style={{ display: 'none' }}
       data-lenis-prevent
-      className="fixed inset-0 z-[9990] h-[100dvh] max-h-[100dvh] bg-[var(--bg)] text-[var(--text-primary)] flex flex-col justify-between overflow-y-auto px-6 sm:px-10 pt-[calc(1.25rem+env(safe-area-inset-top,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] select-none transition-colors"
+      className={`fixed inset-0 z-[9990] h-[100dvh] max-h-[100dvh] bg-[var(--bg)] text-[var(--text-primary)] ${isOpen ? 'flex' : 'hidden pointer-events-none'} flex-col justify-between overflow-y-auto px-6 sm:px-10 pt-[calc(1.25rem+env(safe-area-inset-top,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] select-none transition-colors`}
     >
       {/* Top Row */}
       <div className="flex items-center justify-between border-b border-[var(--border)] pb-4 gap-4">
