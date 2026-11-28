@@ -6,6 +6,14 @@
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder-project.supabase.co';
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder';
 
+async function safeParseJson<T = Record<string, unknown>>(res: Response): Promise<T | null> {
+  try {
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
 export interface EmailCheckResult {
   registered: boolean;
   confirmed: boolean;
@@ -35,10 +43,16 @@ export async function checkEmailRegistered(email: string): Promise<EmailCheckRes
 
     if (!res.ok) {
       // In case of rate limit (429) or error, default defensively
+      console.warn(`auth-check-email returned HTTP ${res.status}`);
       return { registered: false, confirmed: false, has_password: false, oauth_providers: [] };
     }
 
-    return await res.json();
+    return (await safeParseJson<EmailCheckResult>(res)) ?? {
+      registered: false,
+      confirmed: false,
+      has_password: false,
+      oauth_providers: [],
+    };
   } catch (err) {
     console.warn('auth-check-email network error, fallback:', err);
     return { registered: false, confirmed: false, has_password: false, oauth_providers: [] };
@@ -65,10 +79,11 @@ export async function validateEmailDomain(email: string): Promise<EmailValidateR
     });
 
     if (!res.ok) {
+      console.warn(`auth-validate-email returned HTTP ${res.status}`);
       return { ok: true }; // Fail-open
     }
 
-    return await res.json();
+    return (await safeParseJson<EmailValidateResult>(res)) ?? { ok: true };
   } catch (err) {
     console.warn('auth-validate-email network error, fail-open:', err);
     return { ok: true };
@@ -89,7 +104,7 @@ export async function requestRecoveryReset(accountEmail: string, recoveryEmail: 
       }),
     });
 
-    const data = await res.json();
+    const data = (await safeParseJson<{ message?: string; error?: string }>(res)) ?? {};
     return {
       ok: res.ok,
       message: data.message || data.error || 'If an account exists with this verified recovery email, a password reset link has been dispatched.',

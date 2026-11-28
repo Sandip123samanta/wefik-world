@@ -17,6 +17,7 @@
     "assert:images": "node scripts/assert-image-hostnames.mjs",
     "lint:theme": "node scripts/lint-theme-colors.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "verify:integrations": "node scripts/verify-integrations.mjs",
     "prepare": "husky"
   },
   "dependencies": {
