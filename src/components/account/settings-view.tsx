@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -25,12 +25,30 @@ import {
   KeyRound,
   Smartphone,
   AlertTriangle,
+  AlertCircle,
   Loader2,
   Mail,
   Copy,
   Check,
 } from 'lucide-react';
 import { toast } from 'sonner';
+
+interface MfaFactorItem {
+  id: string;
+  status: 'verified' | 'unverified';
+}
+
+function noopSubscribe() {
+  return () => {};
+}
+
+function getUserAgentSnapshot(): string {
+  return typeof navigator !== 'undefined' ? navigator.userAgent : '';
+}
+
+function getUserAgentServerSnapshot(): string {
+  return '';
+}
 
 interface SettingsViewProps {
   initialProfile: {
@@ -88,7 +106,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
   const [recoveryLoading, setRecoveryLoading] = useState(false);
 
   // Security: Active Sessions
-  const [userAgent] = useState(() => (typeof window !== 'undefined' ? navigator.userAgent : ''));
+  const userAgent = useSyncExternalStore(noopSubscribe, getUserAgentSnapshot, getUserAgentServerSnapshot);
   const [sessionLoading, setSessionLoading] = useState(false);
 
   // Security: Delete Account State
@@ -100,14 +118,36 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
   const [copiedSecret, setCopiedSecret] = useState(false);
 
   useEffect(() => {
-    // Check existing MFA factor
-    supabase.auth.mfa.listFactors().then(({ data: factors }) => {
-      const totp = factors?.totp?.find((f) => f.status === 'verified');
-      if (totp) {
-        setHasMfa(true);
-        setMfaFactorId(totp.id);
+    let isMounted = true;
+    async function inspectAndCleanFactors() {
+      try {
+        const { data: factors, error } = await supabase.auth.mfa.listFactors();
+        if (error || !factors) return;
+
+        const verifiedTotp = factors.totp?.find((f) => f.status === 'verified');
+        if (verifiedTotp && isMounted) {
+          setHasMfa(true);
+          setMfaFactorId(verifiedTotp.id);
+        } else if (isMounted) {
+          setHasMfa(false);
+          setMfaFactorId(null);
+        }
+
+        // Clean up any lingering unverified TOTP factors to keep factor list clean
+        const unverifiedTotp =
+          (factors.totp as unknown as MfaFactorItem[])?.filter((f) => f.status === 'unverified') || [];
+        for (const unv of unverifiedTotp) {
+          await supabase.auth.mfa.unenroll({ factorId: unv.id }).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('Failed to inspect MFA factors on mount:', err);
       }
-    });
+    }
+
+    inspectAndCleanFactors();
+    return () => {
+      isMounted = false;
+    };
   }, [supabase]);
 
   // 1. Avatar Upload (square preview, <=2MB, delete old file on replace)
@@ -265,20 +305,63 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
   async function start2FAEnrollment() {
     setEnrolling2FA(true);
     try {
-      const { data, error } = await supabase.auth.mfa.enroll({
+      // 1. Clean up any stale unverified TOTP factors to avoid duplicate/stale factor conflicts
+      const { data: factorList } = await supabase.auth.mfa.listFactors();
+      const unverified = (factorList?.totp as MfaFactorItem[] | undefined)?.filter((f) => f.status === 'unverified') || [];
+      for (const f of unverified) {
+        await supabase.auth.mfa.unenroll({ factorId: f.id }).catch(() => {});
+      }
+
+      // 2. Enroll with a unique friendly name suffix to avoid collision
+      const uniqueSuffix = Date.now().toString(36).slice(-4).toUpperCase();
+      let enrollRes = await supabase.auth.mfa.enroll({
         factorType: 'totp',
-        friendlyName: 'Wefik World Authenticator',
+        friendlyName: `Wefik Authenticator (${uniqueSuffix})`,
       });
 
-      if (error || !data) throw error || new Error('Failed to start 2FA setup');
+      // Retry defense if a race condition or name collision occurred
+      if (enrollRes.error) {
+        const { data: retryList } = await supabase.auth.mfa.listFactors();
+        const retryTotp = (retryList?.totp as MfaFactorItem[] | undefined) || [];
+        for (const f of retryTotp) {
+          if (f.status === 'unverified') {
+            await supabase.auth.mfa.unenroll({ factorId: f.id }).catch(() => {});
+          }
+        }
+        enrollRes = await supabase.auth.mfa.enroll({
+          factorType: 'totp',
+          friendlyName: `Wefik Authenticator ${Date.now()}`,
+        });
+      }
 
-      setMfaFactorId(data.id);
-      setQrCodeSvg(data.totp.qr_code);
-      setSecretKey(data.totp.secret);
+      if (enrollRes.error || !enrollRes.data) {
+        throw enrollRes.error || new Error('Failed to start 2FA setup');
+      }
+
+      setMfaFactorId(enrollRes.data.id);
+      setQrCodeSvg(enrollRes.data.totp.qr_code);
+      setSecretKey(enrollRes.data.totp.secret);
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : 'Could not initiate 2FA enrollment.');
       setEnrolling2FA(false);
+      setMfaFactorId(null);
     }
+  }
+
+  async function cancel2FAEnrollment() {
+    if (mfaFactorId && !hasMfa) {
+      try {
+        await supabase.auth.mfa.unenroll({ factorId: mfaFactorId });
+      } catch (err) {
+        console.warn('Error cleaning up unverified factor on cancel:', err);
+      }
+    }
+    setMfaFactorId(null);
+    setQrCodeSvg(null);
+    setSecretKey(null);
+    setEnrollTotpCode('');
+    setEnrolling2FA(false);
+    toast.info('2FA setup was cancelled.');
   }
 
   async function verifyAndActivate2FA(e: React.FormEvent) {
@@ -758,10 +841,10 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                     <Button
                       type="button"
                       variant="ghost"
-                      onClick={() => setEnrolling2FA(false)}
+                      onClick={cancel2FAEnrollment}
                       className="text-xs text-slate hover:text-[var(--text)]"
                     >
-                      Cancel
+                      Cancel Setup
                     </Button>
                   </div>
                 </form>
@@ -832,21 +915,48 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
               Used exclusively to reset your password if you lose primary email access, or to reset 2FA if you lose your authenticator device.
             </p>
 
-            {recoveryVerified && recoveryEmail ? (
+            {recoveryEmail ? (
               <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-deep-green" />
+                  {recoveryVerified ? (
+                    <CheckCircle2 className="w-4 h-4 text-deep-green" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 text-amber-500" />
+                  )}
                   <span className="font-mono text-xs font-semibold text-[var(--text)]">{recoveryEmail}</span>
-                  <span className="text-[10px] text-deep-green font-bold bg-deep-green/10 px-2 py-0.5 rounded-full">Verified</span>
+                  {recoveryVerified ? (
+                    <span className="text-[10px] text-deep-green font-bold bg-deep-green/10 px-2 py-0.5 rounded-full">
+                      Verified
+                    </span>
+                  ) : (
+                    <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded-full">
+                      Pending Verification
+                    </span>
+                  )}
                 </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleRemoveRecoveryEmail}
-                  className="text-xs text-red-500 hover:bg-red-500/10 self-start sm:self-auto"
-                >
-                  <Trash2 className="w-3.5 h-3.5 mr-1" /> Remove
-                </Button>
+                <div className="flex items-center gap-2">
+                  {!recoveryVerified && !recoveryOtpStep && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setNewRecoveryEmail(recoveryEmail);
+                        setRecoveryOtpStep(true);
+                      }}
+                      className="text-xs text-[var(--text)]"
+                    >
+                      Verify Code
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleRemoveRecoveryEmail}
+                    className="text-xs text-red-500 hover:bg-red-500/10 self-start sm:self-auto"
+                  >
+                    <Trash2 className="w-3.5 h-3.5 mr-1" /> Remove
+                  </Button>
+                </div>
               </div>
             ) : (
               <div className="space-y-3 pt-2">

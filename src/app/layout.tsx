@@ -256,15 +256,16 @@ export default function RootLayout({
                       <Footer />
                       <BackToTop />
                       <Toaster
-                        position="top-right"
+                        position="bottom-right"
                         toastOptions={{
                           style: {
                             background: "var(--surface)",
                             color: "var(--text)",
                             border: "1px solid var(--border)",
-                            boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)",
+                            boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.4)",
+                            maxWidth: "360px",
                           },
-                          className: "font-sans",
+                          className: "font-sans text-xs",
                         }}
                       />
                       <SpeedInsights />

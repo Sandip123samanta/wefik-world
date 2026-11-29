@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { ShieldAlert, ArrowRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,29 +9,43 @@ interface SecurityNudgeProps {
   hasMfa: boolean;
 }
 
-export function SecurityNudge({ hasMfa }: SecurityNudgeProps) {
-  const [visible, setVisible] = useState(() => {
-    if (hasMfa) return false;
-    if (typeof window === 'undefined') return false;
-    try {
-      const dismissedAt = window.localStorage.getItem('wefik_2fa_nudge_dismissed');
-      if (dismissedAt) {
-        const days = (Date.now() - parseInt(dismissedAt, 10)) / (1000 * 60 * 60 * 24);
-        if (days < 30) {
-          return false;
-        }
-      }
-      return true;
-    } catch {
-      return false;
-    }
-  });
+function subscribe(callback: () => void) {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener('storage', callback);
+  return () => window.removeEventListener('storage', callback);
+}
 
-  if (hasMfa || !visible) return null;
+function getDismissedSnapshot(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const item = window.localStorage.getItem('wefik_2fa_nudge_dismissed');
+    if (!item) return false;
+    const days = (Date.now() - parseInt(item, 10)) / (1000 * 60 * 60 * 24);
+    return days < 30;
+  } catch {
+    return false;
+  }
+}
+
+function getServerSnapshot(): boolean {
+  return false;
+}
+
+export function SecurityNudge({ hasMfa }: SecurityNudgeProps) {
+  const isLocallyDismissed = useSyncExternalStore(subscribe, getDismissedSnapshot, getServerSnapshot);
+  const [sessionDismissed, setSessionDismissed] = useState(false);
+
+  if (hasMfa || isLocallyDismissed || sessionDismissed) {
+    return null;
+  }
 
   function dismiss() {
-    localStorage.setItem('wefik_2fa_nudge_dismissed', Date.now().toString());
-    setVisible(false);
+    try {
+      localStorage.setItem('wefik_2fa_nudge_dismissed', Date.now().toString());
+    } catch {
+      // Ignore storage write failure
+    }
+    setSessionDismissed(true);
   }
 
   return (

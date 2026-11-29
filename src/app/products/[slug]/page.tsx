@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 import { getProductBySlug, getProducts } from '@/lib/data/products';
 import { ProductDetailView } from '@/components/marketplace/product-detail-view';
 import { ProductCard } from '@/components/marketplace/product-card';
-import { ArrowLeft } from 'lucide-react';
+import { PageContainer } from '@/components/layout/page-container';
 import { createClient } from '@/lib/supabase/server';
 
 export const revalidate = 3600;
@@ -188,25 +188,28 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        {/* Breadcrumb Navigation */}
-        <div className="mb-8 flex items-center justify-between">
-          <Link
-            href="/marketplace"
-            className="inline-flex items-center gap-1.5 text-xs text-slate hover:text-ink font-semibold"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Marketplace</span>
-          </Link>
-
-          <div className="flex items-center gap-2 text-xs text-slate">
-            <Link href="/" className="hover:text-ink">Home</Link>
-            <span>/</span>
-            <Link href="/marketplace" className="hover:text-ink">Marketplace</Link>
-            <span>/</span>
-            <span className="text-[var(--text-primary)] font-bold truncate max-w-[160px] sm:max-w-[280px] md:max-w-[400px] inline-block align-bottom" title={product.title}>{product.title}</span>
-          </div>
-        </div>
+      <PageContainer className="py-8 sm:py-12 lg:py-14">
+        {/* Single Unified Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+          <Link href="/" className="hover:text-[var(--text-primary)] transition-colors">Home</Link>
+          <span className="text-[var(--border)]">/</span>
+          <Link href="/marketplace" className="hover:text-[var(--text-primary)] transition-colors">Marketplace</Link>
+          <span className="text-[var(--border)]">/</span>
+          {product.category?.name && (
+            <>
+              <Link
+                href={`/marketplace?category=${product.category.slug}`}
+                className="hover:text-[var(--text-primary)] transition-colors hidden sm:inline"
+              >
+                {product.category.name}
+              </Link>
+              <span className="text-[var(--border)] hidden sm:inline">/</span>
+            </>
+          )}
+          <span className="text-[var(--text-primary)] font-semibold truncate max-w-[200px] sm:max-w-md" title={product.title}>
+            {product.title}
+          </span>
+        </nav>
 
         {/* Interactive Client Product View */}
         <ProductDetailView product={product} initialReviews={initialReviews} />
@@ -251,7 +254,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             ))}
           </div>
         </div>
-      </div>
+      </PageContainer>
     </>
   );
 }

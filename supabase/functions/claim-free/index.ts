@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createAdminClient, getAuthenticatedUser } from "../_shared/supabase.ts";
-import { generateLicenseKey } from "../_shared/keygen.ts";
+import { issueLicense, SafeLicenseError } from "../_shared/license-service.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -52,58 +52,45 @@ serve(async (req: Request) => {
       );
     }
 
-    // Check if user already claimed a license for this product
-    const { data: existingLicense } = await supabase
-      .from("licenses")
-      .select("id, license_key")
-      .eq("user_id", user.id)
-      .eq("product_id", product.id)
-      .eq("status", "active")
-      .maybeSingle();
+    // Issue free license via shared service (handles idempotency & legacy schema)
+    const result = await issueLicense({
+      supabase,
+      userId: user.id,
+      productId: product.id,
+      orderId: null,
+      licenseType: "single",
+    });
 
-    if (existingLicense) {
+    if (result.isExisting) {
       return new Response(
         JSON.stringify({
           success: true,
           message: "You already claimed this product! License key is in your dashboard.",
-          license_key: existingLicense.license_key,
+          license_key: result.licenseKey,
         }),
         { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    // Generate license key and insert
-    const licenseKey = generateLicenseKey();
-    const { error: licErr } = await supabase.from("licenses").insert({
-      license_key: licenseKey,
-      user_id: user.id,
-      product_id: product.id,
-      order_id: null, // No order for free claims
-      license_type: "single",
-      status: "active",
-      max_activations: 1,
-    });
-
-    if (licErr) {
-      throw new Error(`Failed to issue free license: ${licErr.message}`);
-    }
-
-    // Increment download count
-    await supabase.rpc("increment_product_downloads", { p_id: product.id });
-
     return new Response(
       JSON.stringify({
         success: true,
         message: "Free license claimed successfully!",
-        license_key: licenseKey,
+        license_key: result.licenseKey,
         product_id: product.id,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
-  } catch (error) {
+  } catch (error: any) {
     console.error("claim-free error:", error);
+    const refId = error?.refId || `ERR-${Date.now().toString(36).toUpperCase()}`;
+    const userMessage =
+      error?.name === "SafeLicenseError"
+        ? error.message
+        : `Unable to claim license. Please try again or quote reference ${refId}`;
+
     return new Response(
-      JSON.stringify({ error: (error as Error).message }),
+      JSON.stringify({ error: userMessage, reference_id: refId }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
