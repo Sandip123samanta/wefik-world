@@ -19,6 +19,7 @@
     "lint:theme": "node scripts/lint-theme-colors.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "verify:integrations": "node scripts/verify-integrations.mjs",
+    "verify:integrity": "node scripts/verify-repo-integrity.mjs",
     "prepare": "husky"
   },
   "dependencies": {
