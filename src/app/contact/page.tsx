@@ -60,7 +60,7 @@ export default function ContactPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
             Direct Engineering Support
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight mt-2 mb-4">
+          <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-2 mb-4">
             Speak Directly with the People Who Built It
           </h1>
           <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">

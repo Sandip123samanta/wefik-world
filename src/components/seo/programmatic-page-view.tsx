@@ -62,7 +62,7 @@ export function ProgrammaticPageView({
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-deep-green mb-2 px-3 py-1 rounded-full bg-lime/20">
               Verified Marketplace Catalog
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mb-6">
+            <h1 className="text-3xl sm:text-5xl font-semibold text-ink tracking-tight mb-6">
               {data.h1}
             </h1>
             <p className="text-sm sm:text-base text-slate leading-relaxed font-normal mb-8">

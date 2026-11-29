@@ -38,7 +38,7 @@ export default async function DashboardLayout({
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate">
               Customer Account
             </p>
-            <p className="text-sm font-extrabold text-ink truncate mt-0.5">
+            <p className="text-sm font-semibold text-ink truncate mt-0.5">
               {user.profile?.full_name || 'My Account'}
             </p>
             <p className="text-xs text-slate truncate">{user.email}</p>

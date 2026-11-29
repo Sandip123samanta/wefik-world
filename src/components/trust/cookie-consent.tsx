@@ -148,7 +148,7 @@ export function CookieConsent() {
               <Button
                 size="sm"
                 onClick={handleAcceptAll}
-                className="h-8 px-3 rounded-xl bg-[var(--text)] text-[var(--surface)] font-bold text-xs shadow-xs"
+                className="h-9 px-4 rounded-full bg-[var(--surface-inverted)] text-[var(--text-inverted)] hover:opacity-90 text-xs font-semibold"
               >
                 Accept All
               </Button>
@@ -157,7 +157,7 @@ export function CookieConsent() {
                 variant="outline"
                 size="sm"
                 onClick={handleRejectNonEssential}
-                className="h-8 px-3 rounded-xl border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)] text-xs font-semibold"
+                className="h-9 px-4 rounded-full bg-[var(--surface-inverted)] text-[var(--text-inverted)] hover:opacity-90 text-xs font-semibold border-0"
               >
                 Reject Non-Essential
               </Button>

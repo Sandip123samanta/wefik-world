@@ -155,7 +155,7 @@ export function CartDrawer() {
               </div>
               <div className="border-t border-border pt-2 flex justify-between items-baseline text-sm font-bold text-ink">
                 <span>Total Due</span>
-                <span className="text-lg text-ink font-extrabold font-mono tabular-nums">₹{formattedTotal}</span>
+                <span className="text-lg text-ink font-semibold font-mono tabular-nums">₹{formattedTotal}</span>
               </div>
             </div>
 
@@ -168,7 +168,7 @@ export function CartDrawer() {
               <Button
                 asChild
                 onClick={() => setIsOpen(false)}
-                className="w-full bg-deep-green hover:bg-deep-green/90 text-white font-semibold h-11 rounded-xl shadow-sm"
+                className="w-full bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] font-semibold h-11 rounded-xl shadow-sm"
               >
                 <Link href="/checkout" className="flex items-center justify-center gap-2">
                   <span>Proceed to Checkout</span>

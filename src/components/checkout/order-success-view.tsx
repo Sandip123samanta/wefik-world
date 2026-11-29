@@ -95,7 +95,7 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
         <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
           Payment Confirmed
         </span>
-        <h1 className="text-3xl font-extrabold text-ink tracking-tight">
+        <h1 className="text-3xl font-semibold text-ink tracking-tight">
           Thank you for your purchase!
         </h1>
         <p className="text-xs sm:text-sm text-slate max-w-md mx-auto">
@@ -121,7 +121,7 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
         </div>
         <div>
           <span className="text-slate uppercase block font-semibold text-[10px]">Amount Paid</span>
-          <span className="text-base font-black text-deep-green">₹{formattedTotal}</span>
+          <span className="text-base font-semibold text-deep-green">₹{formattedTotal}</span>
         </div>
       </div>
 
@@ -190,7 +190,7 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
 
       {/* Navigation Buttons */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-        <Button asChild className="w-full sm:w-auto h-11 px-6 rounded-xl bg-deep-green hover:bg-deep-green/90 text-white font-semibold text-xs">
+        <Button asChild className="w-full sm:w-auto h-11 px-6 rounded-xl bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] font-semibold text-xs">
           <Link href="/dashboard" className="flex items-center gap-1.5">
             <span>Go to Customer Dashboard</span>
             <ArrowRight className="w-4 h-4" />

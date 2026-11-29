@@ -27,7 +27,7 @@ export default function ThemeForestAlternativePage() {
           <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
             Marketplace Comparison
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mt-2 mb-6">
+          <h1 className="text-3xl sm:text-5xl font-semibold text-ink tracking-tight mt-2 mb-6">
             The ThemeForest Alternative: Why Buying Direct Saves Money & Headaches
           </h1>
           <p className="text-sm sm:text-base text-slate leading-relaxed mb-6 font-normal">

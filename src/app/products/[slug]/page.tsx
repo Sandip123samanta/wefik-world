@@ -218,7 +218,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <div className="mt-20 pt-12 border-t border-border space-y-8">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-extrabold text-ink tracking-tight">
+              <h2 className="text-2xl font-semibold text-ink tracking-tight">
                 Related Digital Products
               </h2>
               <p className="text-xs text-slate mt-1">

@@ -78,7 +78,7 @@ export default async function DashboardOverviewPage() {
           <span className="text-[11px] font-bold uppercase tracking-wider text-deep-green">
             Customer Dashboard
           </span>
-          <h1 className="text-2xl font-black text-ink tracking-tight mt-0.5">
+          <h1 className="text-2xl font-semibold text-ink tracking-tight mt-0.5">
             Welcome back, {user.profile?.full_name || 'Creator'}!
           </h1>
           <p className="text-xs text-slate mt-1">
@@ -98,7 +98,7 @@ export default async function DashboardOverviewPage() {
             <span className="text-xs font-semibold">Active Licenses</span>
             <KeyRound className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">{activeLicenses}</p>
+          <p className="text-2xl font-semibold text-ink">{activeLicenses}</p>
           <Link href="/dashboard/licenses" className="text-[11px] text-deep-green font-semibold hover:underline block">
             View all keys →
           </Link>
@@ -109,7 +109,7 @@ export default async function DashboardOverviewPage() {
             <span className="text-xs font-semibold">Total Downloads</span>
             <Download className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">{totalDownloads}</p>
+          <p className="text-2xl font-semibold text-ink">{totalDownloads}</p>
           <Link href="/dashboard/downloads" className="text-[11px] text-deep-green font-semibold hover:underline block">
             Download files →
           </Link>
@@ -120,7 +120,7 @@ export default async function DashboardOverviewPage() {
             <span className="text-xs font-semibold">Membership</span>
             <Sparkles className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-sm font-extrabold text-ink truncate">
+          <p className="text-sm font-semibold text-ink truncate">
             {membership
               ? membership.plan === 'lifetime'
                 ? 'Lifetime Deal'
@@ -179,7 +179,7 @@ export default async function DashboardOverviewPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="font-extrabold text-ink">
+                  <span className="font-semibold text-ink">
                     ₹{(order.total_amount / 100).toLocaleString('en-IN')}
                   </span>
                   <span

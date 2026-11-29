@@ -2,9 +2,27 @@
 
 > **Version**: 2.0 (Motion/UX v2 Production Reference)  
 > **Engines**: GSAP 3.12 + ScrollTrigger + Lenis (No Three.js / No Framer Motion)  
-> **Fonts**: Space Grotesk (Display) + Inter (Body) + JetBrains Mono (Monospace)  
+> **Fonts**: Geist (Display at weight 500 + Body) + JetBrains Mono (Monospace) — v4  
 > **Theming**: Class-based Dual Themes (Light & Dark) via `next-themes`  
 > **Target Audience**: Humans and Autonomous AI Agents contributing to wefik.world  
+
+> **v4 "Edge" update (Nov 2026)** — layout language modelled on large infrastructure sites, in Wefik lime. Supersedes v3 where they differ.
+> - **Canvas**: warm near-black `--bg` #151413 (dark) / warm cream #FBF8F3 (light). Text #FBF8F3 / #191817.
+> - **Accent panels**: `.accent-panel` = full lime block with dot texture and a soft bottom glow. Used for the hero and the closing CTA only. Text on it uses `--on-primary`; do not put `.marker` inside it.
+> - **Frames**: `<Frame>` (`src/components/layout/frame.tsx`) draws a hairline box with 14px outlined square corner markers; `.cells` makes hairline-divided grids inside it. Use for feature rows, steps, plan tables and FAQs. Horizontal dashed lines appear in one place only: `<EdgeLines />` just above and below the big accent panels (hero and closing CTA), where they cross the vertical rails.
+> - **Backdrop**: `SiteRails` (`src/components/layout/site-rails.tsx`, rendered once in the root layout) draws (md+ only) dashed vertical rails (`.rail-v`, 16px dash / 16px gap, `--rail` colour) on the content edges, plus one gutter strip per side bounded by an outer rail. The faint 12px dot grid lives only inside those strips, never past the outer rail or inside the content column. Strip width is up to 120px and shrinks so the outer rail always stays on screen. `<body>` is `relative isolate` so the backdrop sits at z -1: anything with a background covers it, transparent sections show it. Do not give page-level wrappers a `bg-[var(--bg)]`, or the backdrop disappears.
+> - **Separators**: sections are separated by spacing only — no rules between sections.
+> - **Type**: headings are Geist 500 with tight tracking (-0.035em), centred section headings. Buttons are pills (`rounded-full`) everywhere.
+> - **Cards (inner pages)**: modelled on the reference pricing tiers. `.cf-card` = 8px corners, 1px **dashed** `--rail-strong` border, page-colour fill; add `.cf-card-hover` for a 2px lime ring on hover. Group related cards in `<Frame className="cf-tray">` (raised surface, 8–12px padding, 8px gaps). Tables and FAQ lists use `.cf-table` (8px hairline box with divided rows).
+> - **Global tokens**: `--radius-xl`/`--radius-2xl` are 8px and `--radius-3xl` 12px; `shadow-xs…lg` are flat (only `shadow-xl/2xl` remain, for overlays). `deep-green` now follows `--brand`, so `text-deep-green` stays readable in dark mode. Buttons are always pills: the Button component ignores `rounded-*` overrides.
+> - **Header**: dashed bottom edge (`.rail-h`) matching the rails. Plain text nav with a lime underline for the active page, icon actions, "Sign in" text link and a lime "Start free" pill.
+
+> **v3 "Workbench" update (Nov 2026)** — supersedes the token values in section 1 where they differ.
+> - **Tokens** live in `src/app/globals.css`. New: `--border-strong`, `--brand-soft`, `--grid-line`, `--glow`, `--shadow-card`. Light mode uses a warm paper `--bg` (#F7F7F2) with white `--surface`; dark mode raises `--text-secondary` to #A8B0A3 for AA+ contrast. Light `--brand` is #3F6212, dark `--brand` is lime #A3E635.
+> - **Utilities**: `.bg-grid` + `.bg-grid-fade` (blueprint backdrop), `.bg-glow`, `.marker` (highlighted key phrase; plain lime text in dark mode), `.section` (72px / 112px vertical rhythm), `.shadow-card`, `.meta-chip` (mono tech chips).
+> - **Buttons**: `variant="primary"` is now the lime CTA. Use at most one primary CTA per view; secondary actions use `outline`.
+> - **Page headers**: use `PageHeader` (`src/components/layout/page-header.tsx`) — left-aligned, one short lead. Long SEO copy goes lower on the page.
+> - **Content rule**: each product appears once per page; no unverifiable stats or discount claims.
 
 ---
 

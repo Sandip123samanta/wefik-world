@@ -141,7 +141,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black text-ink tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-semibold text-ink tracking-tight leading-tight">
             {post.title}
           </h1>
 
@@ -213,7 +213,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
                 <Link
                   key={rel.id}
                   href={`/blog/${rel.slug}`}
-                  className="p-5 rounded-2xl bg-[var(--surface)] border border-border hover:border-slate-300 hover:shadow-md transition-all space-y-2 block"
+                  className="p-5 rounded-2xl bg-[var(--surface)] border border-border hover:ring-2 hover:ring-[var(--primary)] hover:shadow-md transition-all space-y-2 block"
                 >
                   <span className="text-[10px] font-bold uppercase text-deep-green block">
                     {rel.category}

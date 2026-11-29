@@ -49,7 +49,7 @@ export function CompareModal() {
                 <Scale className="w-5 h-5" />
               </div>
               <div>
-                <DialogTitle className="text-xl sm:text-2xl font-extrabold text-[var(--text)]">
+                <DialogTitle className="text-xl sm:text-2xl font-semibold text-[var(--text)]">
                   Product Comparison Matrix
                 </DialogTitle>
                 <DialogDescription className="text-xs text-[var(--muted)]">

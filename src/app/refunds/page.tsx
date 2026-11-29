@@ -42,7 +42,7 @@ export default function RefundsPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
                 Customer Protection
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
                 Refund Policy
               </h1>
               <p className="text-xs text-[var(--muted)] mt-2">

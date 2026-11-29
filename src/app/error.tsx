@@ -34,7 +34,7 @@ export default function ErrorBoundary({
           Error Encountered
         </span>
 
-        <h1 className="text-2xl font-extrabold text-[var(--text)] tracking-tight mt-3 mb-2">
+        <h1 className="text-2xl font-semibold text-[var(--text)] tracking-tight mt-3 mb-2">
           Something broke on our end.
         </h1>
 

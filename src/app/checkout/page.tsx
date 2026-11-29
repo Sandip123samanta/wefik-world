@@ -295,7 +295,7 @@ export default function CheckoutPage() {
             <span>/</span>
             <span className="text-ink font-semibold">Checkout</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight flex items-center gap-2">
             <Lock className="w-5 h-5 text-deep-green" />
             <span>Secure Checkout</span>
           </h1>
@@ -348,7 +348,7 @@ export default function CheckoutPage() {
                         </div>
 
                         <div className="text-right">
-                          <span className="text-sm font-black text-ink">₹{priceFormatted}</span>
+                          <span className="text-sm font-semibold text-ink">₹{priceFormatted}</span>
                           <button
                             onClick={() => removeItem(item.productId)}
                             className="block text-slate hover:text-error text-xs mt-1 ml-auto"
@@ -442,9 +442,9 @@ export default function CheckoutPage() {
                     <span className="font-semibold text-deep-green">Included (18%)</span>
                   </div>
 
-                  <div className="flex justify-between text-base font-extrabold text-ink pt-3 border-t border-border items-baseline">
+                  <div className="flex justify-between text-base font-semibold text-ink pt-3 border-t border-border items-baseline">
                     <span>Total Payable</span>
-                    <span className="text-2xl font-black text-ink">₹{formattedTotal}</span>
+                    <span className="text-2xl font-semibold text-ink">₹{formattedTotal}</span>
                   </div>
                 </div>
 
@@ -464,7 +464,7 @@ export default function CheckoutPage() {
                   <Button
                     onClick={handlePayment}
                     disabled={checkoutLoading}
-                    className="w-full h-12 bg-deep-green hover:bg-deep-green/90 text-white font-bold rounded-xl text-sm shadow-md flex items-center justify-center gap-2"
+                    className="w-full h-12 bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] font-bold rounded-xl text-sm shadow-md flex items-center justify-center gap-2"
                   >
                     {checkoutLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

@@ -64,7 +64,7 @@ export default async function AdminOverviewPage() {
           <span className="text-[11px] font-bold uppercase tracking-wider text-deep-green">
             Wefik Single-Vendor Analytics
           </span>
-          <h1 className="text-2xl font-black text-ink tracking-tight mt-0.5">
+          <h1 className="text-2xl font-semibold text-ink tracking-tight mt-0.5">
             Admin Management Console
           </h1>
           <p className="text-xs text-slate mt-1">
@@ -85,7 +85,7 @@ export default async function AdminOverviewPage() {
             <span className="text-xs font-semibold">Gross Revenue</span>
             <IndianRupee className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">₹{formattedRevenue}</p>
+          <p className="text-2xl font-semibold text-ink">₹{formattedRevenue}</p>
           <span className="text-[11px] text-slate block">{paidOrders.length} paid transactions</span>
         </div>
 
@@ -94,7 +94,7 @@ export default async function AdminOverviewPage() {
             <span className="text-xs font-semibold">Active Members</span>
             <Sparkles className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">{subscriberCount ?? 0}</p>
+          <p className="text-2xl font-semibold text-ink">{subscriberCount ?? 0}</p>
           <span className="text-[11px] text-slate block">Monthly & Lifetime passes</span>
         </div>
 
@@ -103,7 +103,7 @@ export default async function AdminOverviewPage() {
             <span className="text-xs font-semibold">Live Products</span>
             <Package className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">{productCount ?? 0}</p>
+          <p className="text-2xl font-semibold text-ink">{productCount ?? 0}</p>
           <Link href="/admin/products" className="text-[11px] text-deep-green font-semibold hover:underline block">
             Manage catalog →
           </Link>
@@ -114,7 +114,7 @@ export default async function AdminOverviewPage() {
             <span className="text-xs font-semibold">Active Licenses</span>
             <KeyRound className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">{licenseCount ?? 0}</p>
+          <p className="text-2xl font-semibold text-ink">{licenseCount ?? 0}</p>
           <span className="text-[11px] text-slate block">Issued to clients</span>
         </div>
       </div>
@@ -147,7 +147,7 @@ export default async function AdminOverviewPage() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <span className="font-extrabold text-ink">
+                  <span className="font-semibold text-ink">
                     ₹{((order.total_amount || 0) / 100).toLocaleString('en-IN')}
                   </span>
                   <span

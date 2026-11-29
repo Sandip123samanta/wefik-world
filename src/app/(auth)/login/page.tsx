@@ -474,7 +474,7 @@ function LoginFormContent() {
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-2">
-            <Button type="submit" disabled={loading || mfaRecoveryCode.length !== 6} className="w-full bg-deep-green text-white hover:bg-deep-green/90">
+            <Button type="submit" disabled={loading || mfaRecoveryCode.length !== 6} className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105">
               {loading && <Loader2 className="w-4 h-4 animate-spin mr-2" />}
               Confirm & Reset 2FA
             </Button>
@@ -527,7 +527,7 @@ function LoginFormContent() {
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-3">
-            <Button type="submit" disabled={loading || totpCode.length !== 6} className="w-full bg-deep-green text-white hover:bg-deep-green/90">
+            <Button type="submit" disabled={loading || totpCode.length !== 6} className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105">
               {loading && <Loader2 className="w-4 h-4 animate-spin mr-2" />}
               Verify Code
             </Button>
@@ -625,7 +625,7 @@ function LoginFormContent() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-deep-green text-white hover:bg-deep-green/90 font-medium"
+              className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 font-medium"
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin mr-2" />
@@ -724,7 +724,7 @@ function LoginFormContent() {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-deep-green text-white hover:bg-deep-green/90 font-medium"
+                  className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 font-medium"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : 'Sign in'}
                 </Button>
@@ -816,7 +816,7 @@ function LoginFormContent() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-deep-green text-white hover:bg-deep-green/90 font-medium"
+              className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 font-medium"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : 'Create Account'}
             </Button>

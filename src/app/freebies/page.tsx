@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { getProducts } from '@/lib/data/products';
 import { FreebieClaimCard } from '@/components/marketplace/freebie-claim-card';
 import { FreebieMagnetKit } from '@/components/freebies/freebie-magnet-kit';
-import { Gift } from 'lucide-react';
+import { PageHeader } from '@/components/layout/page-header';
+import { Frame } from '@/components/layout/frame';
 
 export const revalidate = 3600;
 
@@ -21,92 +22,74 @@ export default async function FreebiesPage() {
   const freebies = allProducts.filter((p) => p.is_free);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[calc(var(--header-height)+2.5rem)] pb-16 space-y-16">
-      {/* Freebies Hero */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/20 text-deep-green text-xs font-bold border border-lime/40">
-          <Gift className="w-3.5 h-3.5" />
-          <span>Zero Cost • Instant Claim • Commercial Rights</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink">
-          100% Free Developer Starters &amp; Templates
-        </h1>
-
-        <div className="text-xs sm:text-sm text-slate max-w-2xl mx-auto leading-relaxed space-y-3 text-left sm:text-center">
-          <p>
-            Experience the engineering quality and speed of Wefik digital assets without spending a single rupee. Our Freebies catalog offers curated WordPress block patterns, semantic HTML5 boilerplates, and developer utilities that you can claim instantly without submitting credit card details or payment information.
-          </p>
-          <p>
-            Unlike typical freemium bait products filled with nagging upsells or disabled core features, our free tools are built to the exact same rigorous coding standards as our premium items. Authored and supported in-house by the team at <a href="https://wefik.in" target="_blank" rel="noreferrer" className="text-deep-green font-semibold underline">Wefik Agency</a>, each freebie generates an authentic cryptographic license key (`WFK-XXXX`) upon claim and includes commercial usage rights under our <Link href="/license" className="underline font-semibold text-deep-green">Commercial License Agreement</Link>. Use them on client projects, learn from the clean architecture, and deploy with confidence.
-          </p>
-        </div>
-      </div>
-
+    <>
+    <PageHeader
+      kicker={`Free downloads · ${freebies.length} available`}
+      title={<>Free tools. <span className="marker">No card needed.</span></>}
+      lead="Claim a free product, get a license key and download it straight away. Same code standards as our paid products, with commercial use allowed."
+    />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 space-y-20">
       {/* Freebies Grid */}
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-ink">Available Freebies ({freebies.length})</h2>
-          <span className="text-xs text-slate font-medium">No credit card or payment required</span>
+      {freebies.length === 0 ? (
+        <div className="p-12 text-center rounded-[var(--radius-2xl)] border border-dashed border-[var(--border-strong)] bg-[var(--surface)]">
+          <p className="text-[var(--text-secondary)]">No free products are available right now. Check back soon.</p>
         </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {freebies.map((product) => (
+            <FreebieClaimCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
 
-        {freebies.length === 0 ? (
-          <div className="p-12 text-center bg-soft rounded-2xl border border-border">
-            <p className="text-sm text-slate">No freebies available right now. Check back soon!</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {freebies.map((product) => (
-              <FreebieClaimCard key={product.id} product={product} />
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* How it Works / Trust Section */}
-      <div className="p-8 sm:p-12 rounded-3xl bg-soft border border-border space-y-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <h3 className="text-xl font-extrabold text-ink">How Our Freebie System Works</h3>
-          <p className="text-xs text-slate mt-1">
-            Free products bypass payment gateways entirely. Claim with one click, get an official WFK key, and download immediately.
+      {/* Longer explanation (kept for search), now below the products */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="lg:col-span-4">
+          <p className="eyebrow text-[var(--brand)]">Why free</p>
+          <h2 className="mt-3 font-display text-[34px] sm:text-[40px] leading-[1.05] font-medium tracking-[-0.035em] text-[var(--text-primary)]">
+            Not a cut-down trial.
+          </h2>
+        </div>
+        <div className="lg:col-span-8 space-y-4 text-[17px] leading-relaxed text-[var(--text-secondary)]">
+          <p>
+            Free products are built to the same standards as our paid ones: no disabled features and no nagging
+            upsells. They are written and supported in-house by the team at{' '}
+            <a href="https://wefik.in" target="_blank" rel="noreferrer" className="text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--brand)]">
+              Wefik Agency
+            </a>
+            .
+          </p>
+          <p>
+            Each claim creates a license key (<code className="font-mono text-[15px]">WFK-XXXX</code>) with commercial
+            usage rights under our{' '}
+            <Link href="/license" className="text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--brand)]">
+              license agreement
+            </Link>
+            . Use them on client projects, learn from the code, and ship with confidence.
           </p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[var(--surface)] p-6 rounded-2xl border border-border space-y-2">
-            <div className="w-8 h-8 rounded-full bg-lime/20 text-deep-green flex items-center justify-center font-bold text-xs">
-              1
-            </div>
-            <h4 className="font-bold text-sm text-ink">Click Claim Free</h4>
-            <p className="text-xs text-slate leading-relaxed">
-              Sign in with your email or Google account and click &quot;Claim Free License&quot;.
-            </p>
-          </div>
-
-          <div className="bg-[var(--surface)] p-6 rounded-2xl border border-border space-y-2">
-            <div className="w-8 h-8 rounded-full bg-lime/20 text-deep-green flex items-center justify-center font-bold text-xs">
-              2
-            </div>
-            <h4 className="font-bold text-sm text-ink">Instant License Key</h4>
-            <p className="text-xs text-slate leading-relaxed">
-              Our Deno Edge Function generates a secure WFK-XXXX license record in your Supabase account.
-            </p>
-          </div>
-
-          <div className="bg-[var(--surface)] p-6 rounded-2xl border border-border space-y-2">
-            <div className="w-8 h-8 rounded-full bg-lime/20 text-deep-green flex items-center justify-center font-bold text-xs">
-              3
-            </div>
-            <h4 className="font-bold text-sm text-ink">Download & Build</h4>
-            <p className="text-xs text-slate leading-relaxed">
-              Access clean zip downloads anytime from your user dashboard with commercial usage rights.
-            </p>
-          </div>
-        </div>
       </div>
+
+      {/* How it Works */}
+      <Frame>
+      <ol className="cells grid-cols-1 md:grid-cols-3">
+        {[
+          { n: '01', t: 'Claim it', d: 'Sign in with email or Google and press "Claim free license".' },
+          { n: '02', t: 'Get your key', d: 'A WFK license key is added to your account straight away.' },
+          { n: '03', t: 'Download and build', d: 'Download the files any time from your dashboard, with commercial use allowed.' },
+        ].map((step) => (
+          <li key={step.n} className="p-8 sm:p-10">
+            <span className="font-mono text-sm text-[var(--text-secondary)]">{step.n}</span>
+            <h3 className="mt-10 text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">{step.t}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)]">{step.d}</p>
+          </li>
+        ))}
+      </ol>
+      </Frame>
 
       {/* Freebie Magnet & Share Kit per Section 10 */}
       <FreebieMagnetKit />
     </div>
+    </>
   );
 }

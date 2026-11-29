@@ -51,7 +51,7 @@ export default async function AccountLayout({ children }: AccountLayoutProps) {
         {/* Account Header / Breadcrumb */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-8">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-[var(--text)]">
+            <h1 className="text-2xl sm:text-3xl font-semibold font-display tracking-tight text-[var(--text)]">
               My Account
             </h1>
             <p className="text-xs sm:text-sm text-slate mt-0.5">

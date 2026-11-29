@@ -309,9 +309,9 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                     </Badge>
                   )}
                   {product.is_free ? (
-                    <Badge className="bg-lime text-ink font-extrabold text-xs">FREE LEAD MAGNET</Badge>
+                    <Badge className="bg-lime text-ink font-semibold text-xs">FREE LEAD MAGNET</Badge>
                   ) : (
-                    <Badge className="bg-deep-green text-white font-bold text-xs">COMMERCIAL READY</Badge>
+                    <Badge className="bg-[var(--primary)] text-[var(--on-primary)] font-bold text-xs">COMMERCIAL READY</Badge>
                   )}
                 </div>
 
@@ -342,7 +342,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                 </div>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                 {product.title}
               </h1>
               <p className="text-xs sm:text-sm text-slate mt-2 leading-relaxed">
@@ -404,7 +404,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                   className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer ${
                     selectedLicense === 'single'
                       ? 'border-deep-green bg-soft/60 ring-2 ring-lime/30'
-                      : 'border-border hover:border-slate-300'
+                      : 'border-border hover:ring-2 hover:ring-[var(--primary)]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -428,7 +428,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                         </p>
                       </div>
                     </div>
-                    <span className="text-base font-extrabold text-ink">₹{formattedSingle}</span>
+                    <span className="text-base font-semibold text-ink">₹{formattedSingle}</span>
                   </div>
                 </div>
 
@@ -438,7 +438,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                   className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer ${
                     selectedLicense === 'unlimited'
                       ? 'border-deep-green bg-soft/60 ring-2 ring-lime/30'
-                      : 'border-border hover:border-slate-300'
+                      : 'border-border hover:ring-2 hover:ring-[var(--primary)]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -462,7 +462,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                         </p>
                       </div>
                     </div>
-                    <span className="text-base font-extrabold text-ink">₹{formattedUnlimited}</span>
+                    <span className="text-base font-semibold text-ink">₹{formattedUnlimited}</span>
                   </div>
                 </div>
 
@@ -476,7 +476,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                       <Sparkles className="w-4 h-4 text-lime" />
                       All-Access Membership
                     </span>
-                    <span className="text-xs font-extrabold text-[var(--text-primary)]">From ₹999/mo</span>
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">From ₹999/mo</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-1">
                     Get this product PLUS every theme, plugin & template with lifetime updates.
@@ -489,9 +489,9 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
             <div className="pt-2 space-y-3">
               <div className="flex items-baseline justify-between">
                 <span className="text-xs font-semibold text-slate uppercase">Total Amount</span>
-                <div className="text-2xl sm:text-3xl font-black text-ink">
+                <div className="text-2xl sm:text-3xl font-semibold text-ink">
                   {product.is_free ? (
-                    <span className="text-deep-green font-extrabold">₹0 (Free)</span>
+                    <span className="text-deep-green font-semibold">₹0 (Free)</span>
                   ) : (
                     `₹${formattedCurrent}`
                   )}
@@ -502,7 +502,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                 <Button
                   onClick={handleClaimFree}
                   disabled={claimLoading}
-                  className="w-full h-12 bg-deep-green hover:bg-deep-green/90 text-white font-bold rounded-xl text-sm shadow-md"
+                  className="w-full h-12 bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] font-bold rounded-xl text-sm shadow-md"
                 >
                   {claimLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />
@@ -556,7 +556,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
         <section className="space-y-4 bg-[var(--surface)] p-8 sm:p-10 rounded-3xl border border-border">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-border">
             <div>
-              <h2 className="text-xl font-extrabold text-ink tracking-tight">
+              <h2 className="text-xl font-semibold text-ink tracking-tight">
                 Visual Transformation & Layout Comparison
               </h2>
               <p className="text-xs text-slate mt-0.5">
@@ -581,7 +581,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Markdown Description (8 cols) */}
         <div className="lg:col-span-8 bg-[var(--surface)] p-8 sm:p-10 rounded-3xl border border-border shadow-xs space-y-6">
-          <h2 className="text-xl font-extrabold text-ink tracking-tight pb-3 border-b border-border">
+          <h2 className="text-xl font-semibold text-ink tracking-tight pb-3 border-b border-border">
             Product Documentation & Highlights
           </h2>
           <ProductMarkdownDocs content={product.description} />
@@ -627,7 +627,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
       <div className="bg-[var(--surface)] p-8 sm:p-10 rounded-3xl border border-border shadow-xs space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
           <div>
-            <h2 className="text-xl font-extrabold text-ink tracking-tight">
+            <h2 className="text-xl font-semibold text-ink tracking-tight">
               Customer Reviews ({reviews.length})
             </h2>
             <p className="text-xs text-slate mt-0.5">

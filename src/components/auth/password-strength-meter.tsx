@@ -30,7 +30,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
                     ? 'bg-amber-500'
                     : analysis.score === 3
                     ? 'bg-lime'
-                    : 'bg-deep-green'
+                    : 'bg-[var(--primary)]'
                   : 'bg-[var(--border)]'
               }`}
             />

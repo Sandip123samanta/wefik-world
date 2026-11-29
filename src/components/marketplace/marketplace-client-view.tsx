@@ -258,7 +258,7 @@ export function MarketplaceClientView({
           <span className="text-[var(--text-primary)] font-semibold">Marketplace</span>
         </nav>
 
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] text-balance">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)] text-balance">
           Marketplace
         </h1>
 
@@ -274,7 +274,7 @@ export function MarketplaceClientView({
       </header>
 
       {/* Search & Filter Controls */}
-      <section aria-label="Search and filters" className="bg-[var(--surface)] p-4 rounded-2xl border border-[var(--border)] mb-6 space-y-4">
+      <section aria-label="Search and filters" className="cf-card !bg-[var(--surface)] p-4 sm:p-5 mb-8 space-y-4">
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           {/* Single Source of Truth Search Input */}
           <form
@@ -305,7 +305,7 @@ export function MarketplaceClientView({
               }}
               placeholder="Search products"
               aria-label="Search products"
-              className="w-full pl-10 pr-9 py-2.5 bg-[var(--bg)] border border-[var(--border)] rounded-xl text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]"
+              className="w-full pl-10 pr-9 py-2.5 bg-[var(--bg)] border border-[var(--rail-strong)] rounded-full text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]"
             />
             {searchInput && (
               <button
@@ -331,7 +331,7 @@ export function MarketplaceClientView({
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label={`Open filters${activeFilters.length > 0 ? ` (${activeFilters.length} active)` : ''}`}
-              className="md:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-xl text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-[var(--bg)] border border-[var(--rail-strong)] rounded-full text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
               <span>Filters</span>
@@ -353,7 +353,7 @@ export function MarketplaceClientView({
                     id="filter-price"
                     value={priceRange}
                     onChange={(e) => updateUrlParams({ price: e.target.value })}
-                    className="bg-[var(--bg)] border border-[var(--border)] text-sm rounded-xl px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
+                    className="bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
                   >
                     <option value="all">All prices</option>
                     <option value="free">Free</option>
@@ -371,7 +371,7 @@ export function MarketplaceClientView({
                     id="filter-type"
                     value={type}
                     onChange={(e) => updateUrlParams({ type: e.target.value })}
-                    className="bg-[var(--bg)] border border-[var(--border)] text-sm rounded-xl px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
+                    className="bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
                   >
                     <option value="all">All types</option>
                     <option value="paid">Paid</option>
@@ -391,7 +391,7 @@ export function MarketplaceClientView({
                 id="filter-sort"
                 value={sort}
                 onChange={(e) => updateUrlParams({ sort: e.target.value })}
-                className="bg-[var(--bg)] border border-[var(--border)] text-sm rounded-xl px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
+                className="bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="price-low">Sort: Price low to high</option>
@@ -412,10 +412,10 @@ export function MarketplaceClientView({
               <button
                 type="button"
                 onClick={() => updateUrlParams({ category: null })}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                   category === 'all'
-                    ? 'bg-[var(--surface-inverted)] text-[var(--text-inverted)]'
-                    : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
+                    ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                    : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--rail-strong)]'
                 }`}
               >
                 All categories
@@ -427,10 +427,10 @@ export function MarketplaceClientView({
                     key={cat.slug}
                     type="button"
                     onClick={() => updateUrlParams({ category: isActive ? null : cat.slug })}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[var(--surface-inverted)] text-[var(--text-inverted)]'
-                        : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
+                        ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                        : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--rail-strong)]'
                     }`}
                   >
                     {cat.label}
@@ -451,10 +451,10 @@ export function MarketplaceClientView({
               <button
                 type="button"
                 onClick={() => updateUrlParams({ tech: null })}
-                className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                   tech === 'all'
-                    ? 'bg-[var(--surface-inverted)] text-[var(--text-inverted)]'
-                    : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
+                    ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                    : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--rail-strong)]'
                 }`}
               >
                 All platforms
@@ -466,10 +466,10 @@ export function MarketplaceClientView({
                     key={platform}
                     type="button"
                     onClick={() => updateUrlParams({ tech: isActive ? null : platform })}
-                    className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                    className={`px-3 py-1 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[var(--brand)] text-[var(--text-on-brand)]'
-                        : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
+                        : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--rail-strong)]'
                     }`}
                   >
                     {platform}
@@ -516,10 +516,10 @@ export function MarketplaceClientView({
                   <button
                     type="button"
                     onClick={() => updateUrlParams({ category: null })}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer ${
                       category === 'all'
-                        ? 'bg-[var(--surface-inverted)] text-[var(--text-inverted)]'
-                        : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--border)]'
+                        ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                        : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--rail-strong)]'
                     }`}
                   >
                     All categories
@@ -531,10 +531,10 @@ export function MarketplaceClientView({
                         key={cat.slug}
                         type="button"
                         onClick={() => updateUrlParams({ category: isActive ? null : cat.slug })}
-                        className={`px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer ${
                           isActive
-                            ? 'bg-[var(--surface-inverted)] text-[var(--text-inverted)]'
-                            : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--border)]'
+                            ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                            : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--rail-strong)]'
                         }`}
                       >
                         {cat.label}
@@ -555,7 +555,7 @@ export function MarketplaceClientView({
                     id="mobile-filter-price"
                     value={priceRange}
                     onChange={(e) => updateUrlParams({ price: e.target.value })}
-                    className="w-full bg-[var(--bg)] border border-[var(--border)] text-sm rounded-xl px-3 py-2.5 text-[var(--text-primary)]"
+                    className="w-full bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2.5 text-[var(--text-primary)]"
                   >
                     <option value="all">All prices</option>
                     <option value="free">Free</option>
@@ -573,7 +573,7 @@ export function MarketplaceClientView({
                     id="mobile-filter-type"
                     value={type}
                     onChange={(e) => updateUrlParams({ type: e.target.value })}
-                    className="w-full bg-[var(--bg)] border border-[var(--border)] text-sm rounded-xl px-3 py-2.5 text-[var(--text-primary)]"
+                    className="w-full bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2.5 text-[var(--text-primary)]"
                   >
                     <option value="all">All types</option>
                     <option value="paid">Paid</option>
@@ -591,10 +591,10 @@ export function MarketplaceClientView({
                       <button
                         type="button"
                         onClick={() => updateUrlParams({ tech: null })}
-                        className={`px-3 py-1 rounded-lg text-sm font-medium cursor-pointer ${
+                        className={`px-3 py-1 rounded-full text-sm font-medium cursor-pointer ${
                           tech === 'all'
-                            ? 'bg-[var(--surface-inverted)] text-[var(--text-inverted)]'
-                            : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--border)]'
+                            ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                            : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--rail-strong)]'
                         }`}
                       >
                         All platforms
@@ -606,10 +606,10 @@ export function MarketplaceClientView({
                             key={platform}
                             type="button"
                             onClick={() => updateUrlParams({ tech: isActive ? null : platform })}
-                            className={`px-3 py-1 rounded-lg text-sm font-medium cursor-pointer ${
+                            className={`px-3 py-1 rounded-full text-sm font-medium cursor-pointer ${
                               isActive
                                 ? 'bg-[var(--brand)] text-[var(--text-on-brand)]'
-                                : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--border)]'
+                                : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--rail-strong)]'
                             }`}
                           >
                             {platform}
@@ -648,7 +648,7 @@ export function MarketplaceClientView({
 
       {/* Typo-Tolerance Notice */}
       {isTypoFallback && (
-        <div className="p-3 mb-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--text-primary)] flex items-center justify-between">
+        <div className="cf-card p-3 mb-6 text-sm text-[var(--text-primary)] flex items-center justify-between">
           <span>
             No exact matches for &quot;<strong>{q}</strong>&quot;. Showing closest matches:
           </span>
@@ -695,7 +695,7 @@ export function MarketplaceClientView({
 
       {/* Products Grid */}
       {paginatedProducts.length === 0 ? (
-        <div className="p-12 sm:p-16 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-center space-y-4">
+        <div className="cf-card p-12 sm:p-16 text-center space-y-4">
           <div className="w-14 h-14 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[var(--brand)] mx-auto">
             <PackageX className="w-7 h-7" aria-hidden="true" />
           </div>
@@ -755,7 +755,7 @@ export function MarketplaceClientView({
                 aria-current={isCurrent ? 'page' : undefined}
                 className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold transition-colors cursor-pointer ${
                   isCurrent
-                    ? 'bg-[var(--surface-inverted)] text-[var(--text-inverted)]'
+                    ? 'bg-[var(--primary)] text-[var(--on-primary)]'
                     : 'bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border)] hover:text-[var(--text-primary)]'
                 }`}
               >

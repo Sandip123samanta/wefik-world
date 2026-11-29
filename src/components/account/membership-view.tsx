@@ -65,7 +65,7 @@ export function MembershipView({ membership }: MembershipViewProps) {
           </p>
           <div className="pt-2">
             <Link href="/pricing">
-              <Button className="bg-deep-green hover:bg-deep-green/90 text-white text-xs font-semibold px-6 py-2.5">
+              <Button className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] text-xs font-semibold px-6 py-2.5">
                 View All-Access Plans &amp; Pricing <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
@@ -222,7 +222,7 @@ export function MembershipView({ membership }: MembershipViewProps) {
 
           {!isLifetime && isCancelled && (
             <Link href="/pricing">
-              <Button size="sm" className="bg-deep-green text-white text-xs hover:bg-deep-green/90">
+              <Button size="sm" className="bg-[var(--primary)] text-[var(--on-primary)] text-xs hover:brightness-105">
                 Resubscribe
               </Button>
             </Link>

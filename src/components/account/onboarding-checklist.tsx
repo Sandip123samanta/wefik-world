@@ -68,7 +68,7 @@ export function OnboardingChecklist({
         <div className="flex items-center gap-2">
           <div className="w-24 sm:w-32 h-2 rounded-full bg-[var(--surface-2)] overflow-hidden">
             <div
-              className="h-full bg-deep-green transition-all duration-500 rounded-full"
+              className="h-full bg-[var(--primary)] transition-all duration-500 rounded-full"
               style={{ width: `${progressPercent}%` }}
             />
           </div>

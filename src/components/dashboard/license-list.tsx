@@ -146,7 +146,7 @@ export function LicenseList({ initialLicenses }: { initialLicenses: LicenseItem[
               <span className="text-[10px] uppercase font-bold text-slate block leading-tight">
                 Cryptographic License Key
               </span>
-              <span className="font-mono text-xs sm:text-sm font-black text-ink tracking-wider truncate block pt-0.5">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-ink tracking-wider truncate block pt-0.5">
                 {lic.license_key}
               </span>
             </div>

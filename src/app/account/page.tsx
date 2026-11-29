@@ -98,7 +98,7 @@ export default async function AccountOverviewPage() {
                   {membership ? 'Active' : 'Free Member'}
                 </span>
               </div>
-              <h3 className="text-xl font-extrabold text-[var(--text)] font-display mt-0.5">
+              <h3 className="text-xl font-semibold text-[var(--text)] font-display mt-0.5">
                 {membership?.plan === 'lifetime'
                   ? 'All-Access Lifetime Deal'
                   : membership?.plan === 'monthly'
@@ -124,7 +124,7 @@ export default async function AccountOverviewPage() {
               </Link>
             ) : (
               <Link href="/pricing">
-                <Button size="sm" className="bg-deep-green hover:bg-deep-green/90 text-white text-xs font-semibold">
+                <Button size="sm" className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] text-xs font-semibold">
                   Upgrade to All-Access <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                 </Button>
               </Link>
@@ -138,7 +138,7 @@ export default async function AccountOverviewPage() {
             <span className="text-xs font-semibold uppercase tracking-wider">Products Owned</span>
             <Package className="w-4 h-4 text-deep-green" />
           </div>
-          <div className="text-3xl font-extrabold font-display text-[var(--text)] tabular-nums">
+          <div className="text-3xl font-semibold font-display text-[var(--text)] tabular-nums">
             {uniqueProductsCount}
           </div>
           <p className="text-[11px] text-slate mt-1">Themes, plugins &amp; starters</p>
@@ -150,7 +150,7 @@ export default async function AccountOverviewPage() {
             <span className="text-xs font-semibold uppercase tracking-wider">Active Licenses</span>
             <Key className="w-4 h-4 text-deep-green" />
           </div>
-          <div className="text-3xl font-extrabold font-display text-[var(--text)] tabular-nums">
+          <div className="text-3xl font-semibold font-display text-[var(--text)] tabular-nums">
             {activeLicensesCount}
           </div>
           <p className="text-[11px] text-slate mt-1">Cryptographic WFK keys</p>
@@ -162,7 +162,7 @@ export default async function AccountOverviewPage() {
             <span className="text-xs font-semibold uppercase tracking-wider">Total Orders</span>
             <Receipt className="w-4 h-4 text-deep-green" />
           </div>
-          <div className="text-3xl font-extrabold font-display text-[var(--text)] tabular-nums">
+          <div className="text-3xl font-semibold font-display text-[var(--text)] tabular-nums">
             {totalOrdersCount}
           </div>
           <p className="text-[11px] text-slate mt-1">Purchases and ₹0 free claims</p>
@@ -238,7 +238,7 @@ export default async function AccountOverviewPage() {
             </p>
             <div className="pt-2">
               <Link href="/marketplace">
-                <Button size="sm" className="bg-deep-green hover:bg-deep-green/90 text-white text-xs font-semibold">
+                <Button size="sm" className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] text-xs font-semibold">
                   Browse Marketplace
                 </Button>
               </Link>

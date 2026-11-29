@@ -68,7 +68,7 @@ export default function AboutPage() {
             <span>The Official Marketplace of Wefik Agency</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight mb-6">
+          <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mb-6">
             Built by Engineers Who Ship Client Work Every Day
           </h1>
 
@@ -99,7 +99,7 @@ export default function AboutPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
             The Single-Vendor Difference
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight mt-1 mb-6">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--text)] tracking-tight mt-1 mb-6">
             What Single-Vendor Means for You
           </h2>
 
@@ -151,7 +151,7 @@ export default function AboutPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
             Agency Track Record
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight mt-1 mb-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--text)] tracking-tight mt-1 mb-4">
             Proven Commercial Experience
           </h2>
           <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed mb-6">

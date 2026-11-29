@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -8,6 +8,7 @@ import { CartProvider } from "@/lib/cart-context";
 import { WishlistProvider } from "@/lib/wishlist-context";
 import { CompareProvider } from "@/lib/compare-context";
 import { Header } from "@/components/layout/header";
+import { SiteRails } from "@/components/layout/site-rails";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { TransitionProvider } from "@/components/transitions/transition-provider";
 import dynamic from 'next/dynamic';
@@ -43,26 +44,18 @@ const CommandPalette = dynamic(
   () => import('@/components/search/command-palette').then((m) => m.CommandPalette)
 );
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: true,
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const monoFont = JetBrains_Mono({
+  variable: "--font-mono-face",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  preload: false,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["500"],
+  weight: ["400", "500"],
   display: "swap",
   preload: false,
 });
@@ -185,7 +178,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans h-full antialiased`}
+      className={`${geist.variable} ${monoFont.variable} font-sans h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -236,7 +229,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
+      <body className="relative isolate min-h-full flex flex-col bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <PostHogProvider>
             <CartProvider>
@@ -244,6 +237,7 @@ export default function RootLayout({
                 <CompareProvider>
                   <SmoothScrollProvider>
                     <TransitionProvider>
+                      <SiteRails />
                       <UnboxingPreloader />
                       <CommandPalette />
                       <Header />

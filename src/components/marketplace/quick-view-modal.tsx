@@ -126,7 +126,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             {/* Right: Info, License Picker & Add to Cart */}
             <div className="space-y-4 flex flex-col justify-between h-full">
               <div className="space-y-2">
-                <h3 className="text-xl font-extrabold text-[var(--text)] tracking-tight">
+                <h3 className="text-xl font-semibold text-[var(--text)] tracking-tight">
                   {product.title}
                 </h3>
                 <p className="text-xs text-[var(--muted)] leading-relaxed">
@@ -183,7 +183,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                           <span className="text-xs font-bold text-[var(--text)] flex items-center gap-1">
                             <Globe className="w-3.5 h-3.5" /> Single
                           </span>
-                          <span className="text-xs font-extrabold text-[var(--text)]">
+                          <span className="text-xs font-semibold text-[var(--text)]">
                             ₹{(singlePrice / 100).toLocaleString('en-IN')}
                           </span>
                         </div>
@@ -203,7 +203,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                           <span className="text-xs font-bold text-[var(--text)] flex items-center gap-1">
                             <InfinityIcon className="w-3.5 h-3.5" /> Unlimited
                           </span>
-                          <span className="text-xs font-extrabold text-[var(--text)]">
+                          <span className="text-xs font-semibold text-[var(--text)]">
                             ₹{(unlimitedPrice / 100).toLocaleString('en-IN')}
                           </span>
                         </div>
@@ -218,7 +218,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
               <div className="pt-4 border-t border-[var(--border)] space-y-2">
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs text-[var(--muted)] font-medium">Total</span>
-                  <span className="text-xl font-black text-[var(--text)]">
+                  <span className="text-xl font-semibold text-[var(--text)]">
                     {product.is_free ? (
                       <span className="text-[var(--accent)]">Free</span>
                     ) : (

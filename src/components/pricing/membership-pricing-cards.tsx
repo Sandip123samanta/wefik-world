@@ -7,6 +7,7 @@ import { CheckCircle2, Sparkles, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
+import { Frame } from '@/components/layout/frame';
 
 interface RazorpayPaymentResponse {
   razorpay_payment_id?: string;
@@ -176,127 +177,96 @@ export function MembershipPricingCards({ plans }: MembershipPricingCardsProps) {
     ],
   };
 
+  const tiers = [
+    {
+      key: 'free',
+      name: 'Free',
+      blurb: 'For trying our products before you buy anything.',
+      price: '₹0',
+      unit: 'forever',
+      note: 'No card required.',
+      features: ['Every free product', 'License key on claim', 'Commercial use allowed'],
+    },
+    {
+      key: monthlyPlan.plan,
+      name: monthlyPlan.name,
+      blurb: monthlyPlan.description,
+      price: `₹${(monthlyPlan.price_inr / 100).toLocaleString('en-IN')}`,
+      unit: '/month',
+      note: 'Cancel anytime. Covered by our 7-day defect guarantee.',
+      features: monthlyPlan.features,
+      plan: monthlyPlan,
+      cta: 'Become a monthly member',
+    },
+    {
+      key: lifetimePlan.plan,
+      name: lifetimePlan.name,
+      blurb: lifetimePlan.description,
+      price: `₹${(lifetimePlan.price_inr / 100).toLocaleString('en-IN')}`,
+      unit: 'one-time',
+      note: 'Pay once. Covered by our 7-day defect guarantee.',
+      features: lifetimePlan.features,
+      plan: lifetimePlan,
+      cta: 'Choose lifetime access',
+      badge: 'Best value',
+    },
+  ];
+
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
-      {/* Free Tier Row First: Generosity Anchor per Part C2 */}
-      <div className="max-w-5xl mx-auto mb-10 p-6 sm:p-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="space-y-1 text-left">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-lime/20 text-deep-green text-[11px] font-bold">
-            <span>Free Tier</span>
-          </div>
-          <h3 className="text-lg sm:text-xl font-bold text-[var(--text)]">
-            Free forever — every free product, no card required.
-          </h3>
-          <p className="text-xs text-[var(--muted)]">
-            Download our free themes, utilities, and starters to test code quality on your local machine.
-          </p>
+      <Frame className="cf-tray">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+          {tiers.map((tier) => (
+            <div key={tier.key} className="cf-card cf-card-hover flex flex-col p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="text-[19px] font-medium text-[var(--text-primary)]">{tier.name}</h3>
+                {'badge' in tier && tier.badge && (
+                  <span className="shrink-0 inline-flex items-center gap-1 h-6 px-2 rounded-full bg-[var(--primary)] text-[var(--on-primary)] text-[11px] font-semibold">
+                    <Sparkles className="w-3 h-3" aria-hidden="true" />
+                    {tier.badge}
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-[15px] leading-snug text-[var(--text-secondary)] min-h-[2.75rem]">{tier.blurb}</p>
+
+              <p className="mt-6 flex items-baseline gap-1.5 text-[var(--text-primary)]">
+                <span className="text-4xl font-medium tracking-[-0.03em] font-mono tabular-nums">{tier.price}</span>
+                <span className="text-sm text-[var(--text-secondary)]">{tier.unit}</span>
+              </p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">{tier.note}</p>
+
+              <div className="mt-6">
+                {'plan' in tier && tier.plan ? (
+                  <Button
+                    onClick={() => handleSelectPlan(tier.plan)}
+                    disabled={loadingPlan === tier.plan.plan}
+                    variant={'badge' in tier ? 'primary' : 'outline'}
+                    className="w-full h-11"
+                  >
+                    {loadingPlan === tier.plan.plan && <Loader2 className="w-4 h-4 animate-spin" />}
+                    {tier.cta}
+                  </Button>
+                ) : (
+                  <Button asChild variant="outline" className="w-full h-11">
+                    <a href="/freebies">Get free products</a>
+                  </Button>
+                )}
+              </div>
+
+              <ul className="mt-6 pt-5 border-t border-dashed border-[var(--rail-strong)] space-y-3">
+                {tier.features.map((feature) => (
+                  <li key={feature} className="flex gap-2.5 text-[15px] text-[var(--text-secondary)]">
+                    <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <Button asChild variant="outline" className="h-11 px-6 rounded-xl font-semibold text-xs whitespace-nowrap border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface-2)]">
-          <a href="/freebies">Explore Free Products</a>
-        </Button>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
-        {/* Monthly Plan Card */}
-        <div className="bg-[var(--surface)] p-8 sm:p-10 rounded-3xl border border-border hover:border-slate-300 dark:hover:border-slate-600 shadow-sm transition-all flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold uppercase text-slate tracking-wider">
-                Monthly Membership
-              </span>
-              <span className="px-2 py-0.5 text-[10px] font-bold bg-soft text-slate rounded-full border border-border">
-                Cancel Anytime
-              </span>
-            </div>
-
-            <h3 className="text-2xl font-extrabold text-ink">{monthlyPlan.name}</h3>
-            <p className="text-xs text-slate mt-2 leading-relaxed">{monthlyPlan.description}</p>
-
-            <div className="mt-6 mb-4 flex items-baseline gap-1">
-              <span className="text-4xl sm:text-5xl font-black text-ink font-mono tabular-nums">
-                ₹{(monthlyPlan.price_inr / 100).toLocaleString('en-IN')}
-              </span>
-              <span className="text-xs font-semibold text-slate">/ month</span>
-            </div>
-
-            <p className="text-[11px] text-slate mb-6">
-              Covered by our <a href="/refunds" className="text-deep-green underline font-medium">7-day defect guarantee</a>. No lock-in.
-            </p>
-
-            <ul className="space-y-3.5 text-xs text-slate">
-              {monthlyPlan.features.map((feature, i) => (
-                <li key={i} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-deep-green flex-shrink-0" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <Button
-            onClick={() => handleSelectPlan(monthlyPlan)}
-            disabled={loadingPlan === 'monthly'}
-            className="w-full mt-10 bg-[var(--surface-inverted)] text-[var(--text-inverted)] hover:opacity-90 h-12 rounded-xl font-bold text-xs shadow-sm transition-all"
-          >
-            {loadingPlan === 'monthly' ? (
-              <Loader2 className="w-4 h-4 animate-spin mr-2" />
-            ) : null}
-            Become a Monthly Member
-          </Button>
-        </div>
-
-        {/* Lifetime Deal Card (Highlighted) */}
-        <div className="bg-[#141714] text-white p-8 sm:p-10 rounded-3xl border-2 border-lime/60 shadow-2xl transition-all flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute top-4 right-4 bg-lime text-[#0a0f0a] text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
-            <Sparkles className="w-3 h-3" />
-            <span>Perpetual</span>
-          </div>
-
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold uppercase text-lime tracking-wider">
-                Single One-Time Investment
-              </span>
-            </div>
-
-            <h3 className="text-2xl font-extrabold text-white">{lifetimePlan.name}</h3>
-            <p className="text-xs text-slate-300 mt-2 leading-relaxed">{lifetimePlan.description}</p>
-
-            <div className="mt-6 mb-4 flex items-baseline gap-1">
-              <span className="text-4xl sm:text-5xl font-black text-white font-mono tabular-nums">
-                ₹{(lifetimePlan.price_inr / 100).toLocaleString('en-IN')}
-              </span>
-              <span className="text-xs font-semibold text-slate-400">one-time payment</span>
-            </div>
-
-            <p className="text-[11px] text-slate-400 mb-6">
-              Includes lifetime updates. Covered by our <a href="/refunds" className="text-lime underline font-medium">7-day guarantee</a>.
-            </p>
-
-            <ul className="space-y-3.5 text-xs text-slate-200">
-              {lifetimePlan.features.map((feature, i) => (
-                <li key={i} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-lime flex-shrink-0" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <Button
-            onClick={() => handleSelectPlan(lifetimePlan)}
-            disabled={loadingPlan === 'lifetime'}
-            className="w-full mt-10 bg-lime hover:bg-[#8fd32b] text-[#0a0f0a] h-12 rounded-xl font-bold text-xs shadow-lg transition-all"
-          >
-            {loadingPlan === 'lifetime' ? (
-              <Loader2 className="w-4 h-4 animate-spin mr-2" />
-            ) : null}
-            Choose Lifetime Access
-          </Button>
-        </div>
-      </div>
+      </Frame>
     </>
   );
 }

@@ -37,7 +37,7 @@ export default async function AdminLayout({
                 Admin Console
               </p>
             </div>
-            <p className="text-sm font-black text-white truncate">
+            <p className="text-sm font-semibold text-white truncate">
               {user.profile?.full_name || 'System Admin'}
             </p>
             <p className="text-[11px] text-slate-300 truncate">{user.email}</p>

@@ -90,7 +90,7 @@ function ResetPasswordContent() {
         <CardFooter>
           <Button
             onClick={() => router.push('/account')}
-            className="w-full bg-deep-green text-white hover:bg-deep-green/90 font-medium"
+            className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 font-medium"
           >
             Continue to Account <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
@@ -151,7 +151,7 @@ function ResetPasswordContent() {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-deep-green text-white hover:bg-deep-green/90 font-medium"
+            className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 font-medium"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Lock className="w-4 h-4 mr-2" />}
             Update Password

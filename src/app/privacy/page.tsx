@@ -45,7 +45,7 @@ export default function PrivacyPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
                 Data Protection
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
                 Privacy Policy
               </h1>
               <p className="text-xs text-[var(--muted)] mt-2">

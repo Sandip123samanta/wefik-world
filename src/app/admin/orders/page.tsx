@@ -41,7 +41,7 @@ export default async function AdminOrdersPage() {
     <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-border">
         <div>
-          <h1 className="text-xl font-black text-ink tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-ink tracking-tight flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-deep-green" />
             <span>Orders & Payment Transactions</span>
           </h1>
@@ -80,7 +80,7 @@ export default async function AdminOrdersPage() {
                   <td className="py-3.5 px-4 text-ink max-w-[180px] truncate">
                     {(order.order_items || []).map((i) => i.product?.title).filter(Boolean).join(', ') || 'Item'}
                   </td>
-                  <td className="py-3.5 px-4 font-extrabold text-ink">
+                  <td className="py-3.5 px-4 font-semibold text-ink">
                     ₹{((order.total_amount || 0) / 100).toLocaleString('en-IN')}
                   </td>
                   <td className="py-3.5 px-4 font-mono text-[11px] text-slate">

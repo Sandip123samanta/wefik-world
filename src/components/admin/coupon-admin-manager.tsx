@@ -160,7 +160,7 @@ export function CouponAdminManager({ initialCoupons }: { initialCoupons: CouponI
                 <td className="py-3.5 px-4 font-mono font-bold text-ink">
                   {c.code}
                 </td>
-                <td className="py-3.5 px-4 font-black text-deep-green">
+                <td className="py-3.5 px-4 font-semibold text-deep-green">
                   {c.discount_percent}% OFF
                 </td>
                 <td className="py-3.5 px-4 font-semibold text-slate">

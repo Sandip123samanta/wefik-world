@@ -45,7 +45,7 @@ export default function LicensePage() {
               <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
                 Commercial Software Agreement
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
                 License Agreement (EULA)
               </h1>
               <p className="text-xs text-[var(--muted)] mt-2">

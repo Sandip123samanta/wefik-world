@@ -68,7 +68,7 @@ export default async function GlossaryTermPage({ params }: Props) {
             <span>Developer Glossary & Guide</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mb-6">
+          <h1 className="text-3xl sm:text-5xl font-semibold text-ink tracking-tight mb-6">
             {term.term}
           </h1>
 

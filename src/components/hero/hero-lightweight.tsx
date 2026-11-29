@@ -2,12 +2,12 @@
 
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
-import { Button } from '@/components/ui/button';
 import { TransitionLink } from '@/components/transitions/transition-link';
-import { ProductCard, ProductCardSkeleton } from '@/components/marketplace/product-card';
+import { Frame } from '@/components/layout/frame';
+import { EdgeLines } from '@/components/layout/site-rails';
 import { useMotionGates } from '@/hooks/use-reduced-motion';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
-import { Code2, Shield, RefreshCw, ArrowRight } from 'lucide-react';
+import { ArrowRight, Store, IndianRupee, FileCheck2 } from 'lucide-react';
 import type { ProductData } from '@/lib/data/products';
 
 interface HeroLightweightProps {
@@ -16,193 +16,102 @@ interface HeroLightweightProps {
   error?: string | null;
 }
 
-/**
- * Category links displayed as a clean horizontal pill bar below the hero copy.
- */
-const CATEGORIES = [
-  { name: 'WordPress Themes', href: '/marketplace?category=wordpress-themes' },
-  { name: 'WordPress Plugins', href: '/marketplace?category=wordpress-plugins' },
-  { name: 'HTML Templates', href: '/marketplace?category=templates-starters' },
-  { name: 'Next.js Starters', href: '/marketplace?tech=Next.js' },
+/* Facts only — each one is backed by the FAQ / licensing pages. */
+const FACTS = [
+  {
+    icon: Store,
+    title: 'One vendor, one team',
+    body: 'Every product is built, used and maintained in-house by the Wefik agency team.',
+  },
+  {
+    icon: IndianRupee,
+    title: 'Priced in rupees',
+    body: 'Pay with UPI, RuPay, cards or NetBanking through Razorpay. No foreign exchange fees.',
+  },
+  {
+    icon: FileCheck2,
+    title: 'Licensed for client work',
+    body: 'Single-site or unlimited-site licenses with full commercial rights.',
+  },
 ] as const;
 
-export function HeroLightweight({
-  products = [],
-  isLoading = false,
-  error = null,
-}: HeroLightweightProps) {
-  const showcaseRef = useRef<HTMLDivElement | null>(null);
+export function HeroLightweight({ products = [] }: HeroLightweightProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const { disableHeavyMotion } = useMotionGates();
+  const freeCount = products.filter((p) => p.is_free || p.price_inr <= 0).length;
 
-  /* Pick up to 3 real products (featured first) */
-  const showcaseProducts = [...products]
-    .sort((a, b) => Number(b.is_featured) - Number(a.is_featured))
-    .slice(0, 3);
-
-  const hasShowcase = showcaseProducts.length >= 3;
-
-  /* Subtle entrance for showcase cards */
   useEffect(() => {
-    const el = showcaseRef.current;
-    if (!el || disableHeavyMotion || typeof window === 'undefined') return;
-
-    const cards = el.querySelectorAll('.hero-showcase-card');
-    if (cards.length === 0) return;
+    const el = rootRef.current;
+    if (!el || disableHeavyMotion) return;
+    const items = el.querySelectorAll('[data-hero-reveal]');
+    if (items.length === 0) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        cards,
-        { y: 12, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: MOTION_DURATION.base,
-          stagger: 0.06,
-          ease: MOTION_EASE.out,
-        }
+        items,
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: MOTION_DURATION.slow, stagger: 0.08, ease: MOTION_EASE.out }
       );
     }, el);
-
     return () => ctx.revert();
-  }, [disableHeavyMotion, hasShowcase, isLoading]);
+  }, [disableHeavyMotion]);
 
   return (
-    <div className="relative w-full pt-6 sm:pt-8 lg:pt-10 pb-8 lg:pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Hero 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Decluttered Copy & CTAs */}
-          <div className="lg:col-span-5 space-y-5 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--brand)]">
-              <span>Wefik Agency Digital Assets</span>
-            </div>
+    <div ref={rootRef} className="relative">
+      {/* ── Accent panel ── */}
+      <div className="relative px-2 sm:px-3 py-2 sm:py-3">
+        <EdgeLines top={false} />
+        <div className="accent-panel rounded-[20px] sm:rounded-[28px] min-h-[560px] sm:min-h-[640px] flex flex-col items-center justify-center text-center px-6 py-24">
+          <p
+            data-hero-reveal
+            className="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-[var(--on-primary)]/10 text-[13px] font-medium"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--on-primary)]" />
+            {products.length > 0
+              ? `${products.length} product${products.length === 1 ? '' : 's'} live${freeCount > 0 ? ` · ${freeCount} free` : ''}`
+              : 'From the Wefik agency'}
+          </p>
 
-            <h1 className="text-[clamp(2.1rem,3.8vw,3.25rem)] font-display font-bold tracking-tight leading-[1.1] text-[var(--text-primary)] [text-wrap:balance]">
-              Themes, plugins and starters for production sites
-            </h1>
+          <h1 data-hero-reveal className="display-xl mt-7 max-w-[17ch]">
+            Tools we built for client work — yours by default
+          </h1>
 
-            <p className="text-base sm:text-lg leading-relaxed text-[var(--text-secondary)] max-w-[46ch] [text-wrap:pretty]">
-              Hand-crafted WordPress themes, plugins, and web templates built and maintained by our agency engineering team.
-            </p>
+          <p data-hero-reveal className="mt-6 max-w-[52ch] text-lg sm:text-xl leading-relaxed opacity-80">
+            WordPress plugins, themes, starters and developer tools from the team behind wefik.in. Start free.
+            License when you&apos;re ready.
+          </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <Button
-                asChild
-                variant="primary"
-                className="h-11 px-6 rounded-full font-semibold text-sm"
-              >
-                <TransitionLink href="/marketplace">Browse the marketplace</TransitionLink>
-              </Button>
-
-              <TransitionLink
-                href="/freebies"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors px-3 py-2"
-              >
-                <span>Free products</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </TransitionLink>
-            </div>
-          </div>
-
-          {/* Right Column: Balanced Showcase */}
-          <div ref={showcaseRef} className="lg:col-span-7 relative">
-            {isLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="sm:col-span-2">
-                  <ProductCardSkeleton layout="horizontal" />
-                </div>
-                <ProductCardSkeleton />
-                <ProductCardSkeleton />
-              </div>
-            ) : error ? (
-              <div className="p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-center space-y-3">
-                <p className="text-sm font-medium text-[var(--text-primary)]">
-                  Unable to load featured products right now.
-                </p>
-                <p className="text-sm text-[var(--text-secondary)]">{error}</p>
-                <Button asChild variant="outline" size="sm">
-                  <TransitionLink href="/marketplace">Open marketplace</TransitionLink>
-                </Button>
-              </div>
-            ) : hasShowcase ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Featured card — horizontal layout */}
-                <div className="hero-showcase-card sm:col-span-2">
-                  <ProductCard
-                    {...showcaseProducts[0]}
-                    layout="horizontal"
-                    priority={true}
-                  />
-                </div>
-
-                {/* Secondary cards — vertical layout */}
-                {showcaseProducts.slice(1, 3).map((product) => (
-                  <div key={product.id} className="hero-showcase-card">
-                    <ProductCard {...product} />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              /* Fallback categories if catalog is still populating */
-              <div className="grid grid-cols-2 gap-4">
-                {CATEGORIES.map((cat) => (
-                  <TransitionLink
-                    key={cat.name}
-                    href={cat.href}
-                    className="hero-showcase-card group p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--brand)] transition-colors"
-                  >
-                    <h2 className="text-base font-display font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
-                      {cat.name}
-                    </h2>
-                  </TransitionLink>
-                ))}
-              </div>
-            )}
+          <div data-hero-reveal className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <TransitionLink
+              href="/marketplace"
+              className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-[var(--on-primary)] text-[var(--primary)] text-[15px] font-semibold hover:opacity-90 transition-opacity"
+            >
+              Browse products
+              <ArrowRight className="w-4 h-4" />
+            </TransitionLink>
+            <TransitionLink
+              href="/freebies"
+              className="inline-flex items-center h-12 px-7 rounded-full border border-[var(--on-primary)]/25 text-[15px] font-semibold hover:bg-[var(--on-primary)]/5 transition-colors"
+            >
+              Free downloads
+            </TransitionLink>
           </div>
         </div>
+      </div>
 
-        {/* Category Navigation Bar (Below 2-column hero) */}
-        <div className="mt-10 pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
-            Popular Categories:
-          </span>
-          <div className="flex flex-wrap items-center gap-2">
-            {CATEGORIES.map((cat) => (
-              <TransitionLink
-                key={cat.name}
-                href={cat.href}
-                className="px-3.5 py-1.5 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] transition-colors"
-              >
-                {cat.name}
-              </TransitionLink>
+      {/* ── Facts row: hairline cells with corner nodes ── */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <Frame>
+          <ul className="cells grid-cols-1 md:grid-cols-3">
+            {FACTS.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="p-7 sm:p-8">
+                <Icon className="w-5 h-5 text-[var(--text-primary)]" aria-hidden="true" />
+                <h2 className="mt-6 text-[17px] font-semibold text-[var(--text-primary)]">{title}</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)]">{body}</p>
+              </li>
             ))}
-          </div>
-        </div>
-
-        {/* Compact 3-Column Commercial Benefits Bar */}
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 pt-3">
-          <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-start gap-3">
-            <Code2 className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
-            <div className="text-xs">
-              <span className="font-semibold text-[var(--text-primary)] block">Full Source Code</span>
-              <span className="text-[var(--text-secondary)]">Modify PHP, TypeScript, CSS &amp; HTML freely</span>
-            </div>
-          </div>
-          <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-start gap-3">
-            <Shield className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
-            <div className="text-xs">
-              <span className="font-semibold text-[var(--text-primary)] block">Commercial Rights</span>
-              <span className="text-[var(--text-secondary)]">Deploy to single or unlimited client domains</span>
-            </div>
-          </div>
-          <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-start gap-3">
-            <RefreshCw className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
-            <div className="text-xs">
-              <span className="font-semibold text-[var(--text-primary)] block">Lifetime Updates</span>
-              <span className="text-[var(--text-secondary)]">Security patches &amp; version compatibility included</span>
-            </div>
-          </div>
-        </div>
+          </ul>
+        </Frame>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import React from 'react';
 import { TransitionLink } from '@/components/transitions/transition-link';
 import { SafeImage } from '@/components/ui/safe-image';
 import { DEFAULT_BLUR_DATA_URL } from '@/lib/image-placeholder';
-import { Layout, Plug, Code2, Layers, Package } from 'lucide-react';
+import { Layout, Plug, Code2, Layers, Package, ArrowUpRight } from 'lucide-react';
 
 export interface ProductCardProps {
   id: string;
@@ -66,27 +66,34 @@ export function ProductCard({
   tagline = '',
   price_inr,
   is_free = false,
+  is_bundle = false,
   thumbnail_url,
   category,
+  tech_stack = [],
   layout = 'vertical',
   priority = false,
   sizes,
   className = '',
 }: ProductCardProps) {
   const showImage = isUsableImageUrl(thumbnail_url);
-  const categoryLabel = category?.name || 'Digital Product';
+  const categoryLabel = category?.name || (is_bundle ? 'Bundle' : 'Digital Product');
   const cleanTagline = tagline.trim();
   const priceText = formatPrice(price_inr, is_free);
+  const isFreeProduct = is_free || price_inr <= 0;
+  const chips = tech_stack.filter(Boolean).slice(0, layout === 'horizontal' ? 4 : 3);
+  const isHorizontal = layout === 'horizontal';
   const imageSizes =
     sizes ||
-    (layout === 'horizontal'
-      ? '(max-width: 1024px) 100vw, 40vw'
+    (isHorizontal
+      ? '(max-width: 1024px) 100vw, 55vw'
       : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw');
 
   const mediaBlock = (
     <div
-      className={`relative aspect-[16/10] w-full overflow-hidden bg-[var(--surface-2)] ${
-        layout === 'horizontal' ? 'sm:col-span-7 sm:h-full' : ''
+      className={`relative w-full overflow-hidden bg-[var(--surface)] border-b border-dashed border-[var(--rail-strong)] ${
+        isHorizontal
+          ? 'aspect-[16/10] sm:aspect-auto sm:min-h-[300px] sm:col-span-7 sm:h-full sm:border-b-0 sm:border-r sm:border-dashed'
+          : 'aspect-[16/10]'
       }`}
     >
       {showImage ? (
@@ -98,54 +105,76 @@ export function ProductCard({
           placeholder="blur"
           blurDataURL={DEFAULT_BLUR_DATA_URL}
           sizes={imageSizes}
-          className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-start justify-between p-5 bg-[var(--surface-2)]">
-          <div className="w-10 h-10 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center">
+        <div className="bg-grid w-full h-full flex flex-col items-start justify-between p-5">
+          <div className="w-11 h-11 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center">
             <CategoryIcon slug={category?.slug} />
           </div>
-          <p className="text-sm font-display font-semibold text-[var(--text-primary)] line-clamp-2">
+          <p className="font-display text-lg font-semibold tracking-tight text-[var(--text-primary)] line-clamp-2">
             {title}
           </p>
         </div>
       )}
+
+      {/* Price tag floats on the media so it is visible at a glance */}
+      <span
+        className={`absolute top-3 left-3 inline-flex items-center h-7 px-2.5 rounded-full text-xs font-semibold font-mono tabular-nums backdrop-blur-md ${
+          isFreeProduct
+            ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+            : 'bg-[var(--surface)]/90 text-[var(--text-primary)] border border-[var(--border)]'
+        }`}
+      >
+        {priceText}
+      </span>
     </div>
   );
 
   const bodyBlock = (
-    <div
-      className={`p-5 flex flex-col flex-1 ${
-        layout === 'horizontal' ? 'sm:col-span-5' : ''
-      }`}
-    >
-      {/* 1. Category label (>= 13px, AA contrast) */}
-      <span className="text-[13px] font-medium text-[var(--brand)] truncate mb-1.5">
-        {categoryLabel}
-      </span>
+    <div className={`p-5 sm:p-6 flex flex-col flex-1 ${isHorizontal ? 'sm:col-span-5 sm:justify-center' : ''}`}>
+      <span className="eyebrow text-[var(--brand)] truncate mb-2">{categoryLabel}</span>
 
-      {/* 2. Title (max 2 lines, strongest text on card) */}
-      <h3 className="text-base sm:text-lg font-display font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-2 leading-snug mb-1.5">
+      <h3
+        className={`font-display font-medium tracking-[-0.02em] text-[var(--text-primary)] leading-[1.15] mb-2 line-clamp-2 ${
+          isHorizontal ? 'text-2xl sm:text-[28px]' : 'text-xl'
+        }`}
+      >
         {title}
       </h3>
 
-      {/* 3. One-line description clamp (empty spacer preserves baseline alignment) */}
       {cleanTagline ? (
-        <p className="text-sm text-[var(--text-secondary)] line-clamp-1 leading-snug mb-4">
+        <p
+          className={`text-[15px] leading-relaxed text-[var(--text-secondary)] mb-5 ${
+            isHorizontal ? 'line-clamp-4' : 'line-clamp-2'
+          }`}
+        >
           {cleanTagline}
         </p>
       ) : (
-        <div className="min-h-[1.25rem] mb-4" aria-hidden="true" />
+        <div className="min-h-[1.5rem] mb-5" aria-hidden="true" />
       )}
 
-      {/* 4. Price (pinned to bottom on shared baseline) */}
-      <div className="mt-auto pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
-        <span
-          className={`text-[15px] font-display font-semibold tabular-nums ${
-            is_free || price_inr <= 0 ? 'text-[var(--brand)]' : 'text-[var(--text-primary)]'
-          }`}
-        >
-          {priceText}
+      {chips.length > 0 && (
+        <ul className="flex flex-wrap gap-1.5 mb-5" aria-label="Tech stack">
+          {chips.map((chip) => (
+            <li key={chip} className="meta-chip">
+              {chip}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="mt-auto pt-4 border-t border-dashed border-[var(--rail-strong)] flex items-center justify-between gap-2">
+        <span className="text-sm font-medium text-[var(--text-secondary)]">
+          {isFreeProduct ? 'Free download' : 'Commercial license'}
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
+          {isFreeProduct ? 'Get it' : 'View'}
+          <ArrowUpRight
+            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </span>
       </div>
     </div>
@@ -154,10 +183,8 @@ export function ProductCard({
   return (
     <TransitionLink
       href={`/products/${slug}`}
-      className={`group rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--brand)]/60 overflow-hidden transition-colors ${
-        layout === 'horizontal'
-          ? 'grid grid-cols-1 sm:grid-cols-12'
-          : 'flex flex-col h-full'
+      className={`group cf-card cf-card-hover overflow-hidden ${
+        isHorizontal ? 'grid grid-cols-1 sm:grid-cols-12' : 'flex flex-col h-full'
       } ${className}`}
     >
       {mediaBlock}
@@ -170,7 +197,7 @@ export function ProductCardSkeleton({ layout = 'vertical' }: { layout?: 'vertica
   return (
     <div
       aria-hidden="true"
-      className={`rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden ${
+      className={`cf-card overflow-hidden ${
         layout === 'horizontal' ? 'grid grid-cols-1 sm:grid-cols-12' : 'flex flex-col h-full'
       }`}
     >

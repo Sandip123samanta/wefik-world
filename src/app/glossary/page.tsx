@@ -28,7 +28,7 @@ export default function GlossaryIndexPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
             Developer Knowledge Base
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mt-2 mb-4">
+          <h1 className="text-3xl sm:text-5xl font-semibold text-ink tracking-tight mt-2 mb-4">
             Web Development & WordPress Glossary
           </h1>
           <p className="text-sm sm:text-base text-slate max-w-2xl mx-auto leading-relaxed">

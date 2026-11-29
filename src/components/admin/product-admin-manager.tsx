@@ -207,7 +207,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
             <Button
               type="submit"
               disabled={uploading}
-              className="bg-deep-green hover:bg-deep-green/90 text-white text-xs h-10 px-5 rounded-xl font-bold"
+              className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] text-xs h-10 px-5 rounded-xl font-bold"
             >
               {uploading ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
@@ -318,7 +318,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
             <Button
               type="submit"
               disabled={savingSeo}
-              className="bg-deep-green hover:bg-deep-green/90 text-white text-xs h-10 px-5 rounded-xl font-bold"
+              className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] text-xs h-10 px-5 rounded-xl font-bold"
             >
               {savingSeo ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
@@ -362,7 +362,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
                   </td>
                   <td className="py-3.5 px-4 font-bold text-ink">
                     {p.is_free ? (
-                      <span className="text-deep-green uppercase text-[10px] font-extrabold">Free</span>
+                      <span className="text-deep-green uppercase text-[10px] font-semibold">Free</span>
                     ) : (
                       `₹${(p.price_inr / 100).toLocaleString('en-IN')}`
                     )}

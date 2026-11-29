@@ -129,7 +129,7 @@ export default async function AccountOrdersPage() {
           </p>
           <div className="pt-2">
             <Link href="/marketplace">
-              <Button size="sm" className="bg-deep-green hover:bg-deep-green/90 text-white text-xs font-semibold">
+              <Button size="sm" className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] text-xs font-semibold">
                 Browse Marketplace <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
               </Button>
             </Link>

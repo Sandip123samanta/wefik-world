@@ -669,7 +669,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
               <Button
                 type="submit"
                 disabled={profileSaving}
-                className="bg-deep-green text-white hover:bg-deep-green/90 text-xs font-semibold"
+                className="bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 text-xs font-semibold"
               >
                 {profileSaving && <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />}
                 Save Changes
@@ -763,7 +763,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                 <Button
                   size="sm"
                   onClick={start2FAEnrollment}
-                  className="bg-deep-green text-white hover:bg-deep-green/90 text-xs font-semibold shrink-0"
+                  className="bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 text-xs font-semibold shrink-0"
                 >
                   Set up 2FA
                 </Button>
@@ -834,7 +834,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                     <Button
                       type="submit"
                       disabled={enrollTotpCode.length !== 6}
-                      className="bg-deep-green text-white hover:bg-deep-green/90 text-xs font-semibold flex-1 sm:flex-initial"
+                      className="bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 text-xs font-semibold flex-1 sm:flex-initial"
                     >
                       Verify &amp; Enable
                     </Button>
@@ -976,7 +976,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                     <Button
                       type="submit"
                       disabled={recoveryLoading || !newRecoveryEmail}
-                      className="bg-deep-green text-white hover:bg-deep-green/90 text-xs font-semibold shrink-0"
+                      className="bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 text-xs font-semibold shrink-0"
                     >
                       {recoveryLoading && <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />}
                       Send Verification Code
@@ -1000,7 +1000,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                       <Button
                         type="submit"
                         disabled={recoveryLoading || recoveryOtpCode.length !== 6}
-                        className="bg-deep-green text-white hover:bg-deep-green/90 text-xs font-semibold shrink-0"
+                        className="bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 text-xs font-semibold shrink-0"
                       >
                         {recoveryLoading && <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />}
                         Verify &amp; Save
@@ -1070,7 +1070,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
               <Button
                 type="submit"
                 disabled={passwordSaving}
-                className="bg-deep-green text-white hover:bg-deep-green/90 text-xs font-semibold"
+                className="bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 text-xs font-semibold"
               >
                 {passwordSaving && <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />}
                 Update Password
@@ -1100,7 +1100,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
             <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-deep-green" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--primary)]" />
                   <span className="text-xs font-bold text-[var(--text)]">Current Session</span>
                 </div>
                 <p className="text-[11px] font-mono text-slate truncate max-w-md mt-1">

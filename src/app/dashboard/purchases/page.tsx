@@ -45,7 +45,7 @@ export default async function PurchasesPage() {
     <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-border">
         <div>
-          <h1 className="text-xl font-black text-ink tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-ink tracking-tight flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-deep-green" />
             <span>Order History & Receipts</span>
           </h1>
@@ -93,7 +93,7 @@ export default async function PurchasesPage() {
                       .map((i) => i.product?.title || 'Product')
                       .join(', ')}
                   </td>
-                  <td className="py-3.5 px-4 font-extrabold text-ink">
+                  <td className="py-3.5 px-4 font-semibold text-ink">
                     ₹{(order.total_amount / 100).toLocaleString('en-IN')}
                   </td>
                   <td className="py-3.5 px-4">

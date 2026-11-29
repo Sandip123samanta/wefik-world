@@ -48,7 +48,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[var(--surface)] border-t border-[var(--border)] mt-auto pt-16 pb-12 transition-colors duration-200">
+    <footer className="w-full bg-[var(--surface)] border-t border-[var(--border)] mt-auto pt-16 pb-10 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Brand & Newsletter Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[var(--border)] items-start">
@@ -67,7 +67,7 @@ export function Footer() {
               >
                 Wefik Agency <ExternalLink className="w-3 h-3" />
               </a>
-              . Fast, semantic WordPress themes, plugins, and web templates crafted with zero page builder bloat.
+              . Tools, plugins and starters we use on our own client work.
             </p>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1 text-xs text-[var(--muted)]">
               <a
@@ -89,10 +89,10 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-3">
-            <span className="eyebrow text-[var(--text)]">Stay Ahead</span>
+          <div className="lg:col-span-5 lg:col-start-8 space-y-3 p-6 rounded-[var(--radius-2xl)] bg-[var(--surface-2)] border border-[var(--border)]">
+            <p className="font-display text-2xl font-semibold tracking-tight text-[var(--text)]">Get release notes, not spam.</p>
             <p className="body-small text-[var(--muted)]">
-              Get notified of new WordPress block patterns, speed plugins, and limited lifetime deals.
+              One short email when we ship a new product or a major update.
             </p>
             <form onSubmit={handleNewsletterSubmit} className="flex gap-2 max-w-md">
               <Input
@@ -102,13 +102,13 @@ export function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={loading}
-                className="h-10 text-xs bg-[var(--surface-2)] border-[var(--border)] text-[var(--text)] rounded-xl"
+                className="h-11 text-sm bg-[var(--bg)] border-[var(--border)] text-[var(--text)] rounded-full px-4"
               />
               <Button
                 type="submit"
                 variant="primary"
                 disabled={loading}
-                className="h-10 px-4 rounded-xl flex-shrink-0 text-xs font-semibold shadow-xs"
+                className="h-11 px-5 rounded-full flex-shrink-0 text-sm font-semibold"
                 aria-label="Subscribe to newsletter"
               >
                 {loading ? (
@@ -129,11 +129,11 @@ export function Footer() {
         </div>
 
         {/* 4 Columns (Marketplace / Company / Resources / Legal per Section 9) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 text-xs">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 py-14 text-sm">
           {/* Col 1: Marketplace */}
           <div className="space-y-3">
-            <h4 className="eyebrow text-[var(--text)]">Marketplace</h4>
-            <ul className="space-y-2 text-[var(--muted)]">
+            <h4 className="eyebrow text-[var(--text-secondary)] opacity-80">Marketplace</h4>
+            <ul className="space-y-2.5 text-[var(--muted)]">
               <li>
                 <Link href="/marketplace" className="hover:text-[var(--text)] transition-colors">
                   All Products
@@ -156,7 +156,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/bundles" className="hover:text-[var(--text)] transition-colors">
-                  Curated Bundles (-60%)
+                  Bundles
                 </Link>
               </li>
               <li>
@@ -169,8 +169,8 @@ export function Footer() {
 
           {/* Col 2: Company */}
           <div className="space-y-3">
-            <h4 className="eyebrow text-[var(--text)]">Company</h4>
-            <ul className="space-y-2 text-[var(--muted)]">
+            <h4 className="eyebrow text-[var(--text-secondary)] opacity-80">Company</h4>
+            <ul className="space-y-2.5 text-[var(--muted)]">
               <li>
                 <a href="https://wefik.in" target="_blank" rel="noreferrer" className="hover:text-[var(--text)] transition-colors flex items-center gap-1">
                   Wefik Agency <ExternalLink className="w-3 h-3" />
@@ -207,8 +207,8 @@ export function Footer() {
 
           {/* Col 3: Resources */}
           <div className="space-y-3">
-            <h4 className="eyebrow text-[var(--text)]">Resources</h4>
-            <ul className="space-y-2 text-[var(--muted)]">
+            <h4 className="eyebrow text-[var(--text-secondary)] opacity-80">Resources</h4>
+            <ul className="space-y-2.5 text-[var(--muted)]">
               <li>
                 <Link href="/blog" className="hover:text-[var(--text)] transition-colors">
                   Engineering Blog
@@ -234,8 +234,8 @@ export function Footer() {
 
           {/* Col 4: Legal (All 7 Pages) */}
           <div className="space-y-3">
-            <h4 className="eyebrow text-[var(--text)]">Legal & Policies</h4>
-            <ul className="space-y-2 text-[var(--muted)]">
+            <h4 className="eyebrow text-[var(--text-secondary)] opacity-80">Legal & Policies</h4>
+            <ul className="space-y-2.5 text-[var(--muted)]">
               <li>
                 <Link href="/terms" className="hover:text-[var(--text)] transition-colors">
                   Terms & Conditions

@@ -13,7 +13,7 @@ export function HeroPoster() {
 
       {/* Top Floating Badges */}
       <div className="relative z-10 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime/20 text-lime text-[11px] font-extrabold border border-lime/30 backdrop-blur-md">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime/20 text-lime text-[11px] font-semibold border border-lime/30 backdrop-blur-md">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Next-Gen Gutenberg FSE & Clean CSS</span>
         </span>
@@ -34,7 +34,7 @@ export function HeroPoster() {
         <div className="relative w-72 sm:w-96 p-5 sm:p-6 rounded-2xl bg-[#202124]/90 border border-lime/40 backdrop-blur-xl shadow-2xl shadow-lime/10 space-y-3">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-lime text-ink flex items-center justify-center font-black text-xs">
+              <div className="w-7 h-7 rounded-lg bg-lime text-ink flex items-center justify-center font-semibold text-xs">
                 W
               </div>
               <div>
@@ -42,7 +42,7 @@ export function HeroPoster() {
                 <span className="text-[10px] text-slate-400 font-mono">v1.2.0 • Gutenberg Native</span>
               </div>
             </div>
-            <span className="text-xs font-mono font-extrabold text-lime">₹999</span>
+            <span className="text-xs font-mono font-semibold text-lime">₹999</span>
           </div>
 
           <p className="text-xs text-slate-300 leading-relaxed">

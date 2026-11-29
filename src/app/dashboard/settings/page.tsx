@@ -22,7 +22,7 @@ export default async function SettingsPage() {
     <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-border">
         <div>
-          <h1 className="text-xl font-black text-ink tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-ink tracking-tight flex items-center gap-2">
             <Settings className="w-5 h-5 text-deep-green" />
             <span>Account Settings</span>
           </h1>

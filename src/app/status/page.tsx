@@ -83,7 +83,7 @@ export default function StatusPage() {
             <CheckCircle2 className="w-7 h-7" />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-black text-[var(--text)] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-semibold text-[var(--text)] tracking-tight">
               All Systems Operational
             </h1>
             <p className="text-xs text-[var(--muted)] mt-1">
@@ -96,7 +96,7 @@ export default function StatusPage() {
           <span className="text-[10px] uppercase font-bold text-[var(--muted)] tracking-wider block">
             Uptime (Last 30 Days)
           </span>
-          <span className="text-2xl font-black text-lime font-mono">99.98%</span>
+          <span className="text-2xl font-semibold text-lime font-mono">99.98%</span>
         </div>
       </div>
 

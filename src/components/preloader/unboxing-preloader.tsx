@@ -283,12 +283,12 @@ export function UnboxingPreloader() {
         {/* 3D Package / Gift Box */}
         <div
           ref={boxRef}
-          className="relative w-32 h-24 rounded-2xl bg-[var(--surface)] dark:bg-[#141714] border border-[var(--border)] shadow-xl flex items-center justify-center z-10 will-change-transform"
+          className="relative w-32 h-24 rounded-2xl bg-[var(--surface)] dark:bg-[#1B1A18] border border-[var(--border)] shadow-xl flex items-center justify-center z-10 will-change-transform"
           style={{ transformStyle: 'preserve-3d' }}
         >
           {/* Vertical Lime Tape Stripe */}
           <div className="absolute inset-y-0 w-7 bg-lime/90 flex items-center justify-center">
-            <span className="text-[8px] font-mono font-black text-[#0a0f0a] tracking-widest rotate-90 uppercase">
+            <span className="text-[8px] font-mono font-semibold text-[#0a0f0a] tracking-widest rotate-90 uppercase">
               WEFIK
             </span>
           </div>

@@ -6,7 +6,6 @@ import { SafeImage } from '@/components/ui/safe-image';
 import { useRouter } from 'next/navigation';
 import { Download, Loader2, ArrowUpRight, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { sanitizeUserFacingError } from '@/lib/sanitize';
@@ -61,8 +60,8 @@ export function FreebieClaimCard({ product }: { product: ProductData }) {
   };
 
   return (
-    <div className="flex flex-col bg-[var(--surface)] rounded-2xl border border-[var(--border)] overflow-hidden hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-xl transition-all duration-300">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--surface-2)]">
+    <div className="group cf-card cf-card-hover flex flex-col overflow-hidden">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--surface)] border-b border-dashed border-[var(--rail-strong)]">
         <Link href={`/products/${product.slug}`} className="block w-full h-full">
           <SafeImage
             src={product.thumbnail_url}
@@ -71,68 +70,40 @@ export function FreebieClaimCard({ product }: { product: ProductData }) {
             placeholder="blur"
             blurDataURL={DEFAULT_BLUR_DATA_URL}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover hover:scale-105 transition-transform duration-500"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </Link>
-        <div className="absolute top-3 left-3 flex gap-2">
-          <Badge className="bg-lime text-ink font-extrabold text-[10px] border-0">
-            100% FREE
-          </Badge>
-          {product.category && (
-            <Badge variant="secondary" className="bg-[var(--surface)]/90 backdrop-blur-sm text-[var(--text)] text-[10px] border border-[var(--border)]">
-              {product.category.name}
-            </Badge>
-          )}
-        </div>
+        <span className="absolute top-3 left-3 inline-flex items-center h-7 px-2.5 rounded-full bg-[var(--primary)] text-[var(--on-primary)] text-xs font-semibold font-mono">
+          Free
+        </span>
       </div>
 
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-        <div>
-          <div className="flex items-center gap-1.5 text-xs text-[var(--muted)] mb-1.5">
-            {product.rating_count > 0 ? (
-              <>
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                <span className="font-bold text-[var(--text)]">{product.rating_avg.toFixed(1)}</span>
-                <span className="text-[var(--muted)] opacity-60">({product.rating_count} ratings)</span>
-              </>
-            ) : (
-              <span className="text-[11px] italic">No reviews yet</span>
-            )}
-            <span className="text-[var(--muted)] opacity-40">•</span>
-            <span className="text-deep-green font-semibold">{product.download_count} claims</span>
-          </div>
-
+      <div className="p-5 flex-1 flex flex-col gap-4">
+        <div className="flex-1">
+          <p className="eyebrow text-[var(--brand)] truncate">{product.category?.name || 'Free download'}</p>
           <Link href={`/products/${product.slug}`}>
-            <h3 className="font-bold text-base text-ink hover:text-deep-green transition-colors">
+            <h3 className="mt-2 text-xl font-medium tracking-[-0.02em] text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-2">
               {product.title}
             </h3>
           </Link>
-          <p className="text-xs text-slate mt-1 line-clamp-2">
-            {product.tagline}
-          </p>
+          {product.tagline && (
+            <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)] line-clamp-2">{product.tagline}</p>
+          )}
+          {product.rating_count > 0 && (
+            <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)]">
+              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+              <span className="font-semibold text-[var(--text-primary)]">{product.rating_avg.toFixed(1)}</span>
+              <span>({product.rating_count})</span>
+            </p>
+          )}
         </div>
 
-        <div className="pt-3 border-t border-border flex items-center justify-between gap-2">
-          <Button
-            onClick={handleClaim}
-            disabled={loading}
-            className="flex-1 bg-deep-green hover:bg-deep-green/90 text-white text-xs h-10 rounded-xl font-bold shadow-sm"
-          >
-            {loading ? (
-              <Loader2 className="w-4 h-4 animate-spin mr-1.5" />
-            ) : (
-              <Download className="w-4 h-4 mr-1.5" />
-            )}
-            Claim Free License
+        <div className="flex items-center gap-2">
+          <Button onClick={handleClaim} disabled={loading} variant="primary" className="flex-1 h-11">
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+            Claim free license
           </Button>
-
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="h-10 w-10 p-0 rounded-xl border-border text-slate hover:text-ink"
-            aria-label={`View ${product.title}`}
-          >
+          <Button asChild variant="outline" className="h-11 w-11 p-0" aria-label={`View ${product.title}`}>
             <Link href={`/products/${product.slug}`}>
               <ArrowUpRight className="w-4 h-4" />
             </Link>

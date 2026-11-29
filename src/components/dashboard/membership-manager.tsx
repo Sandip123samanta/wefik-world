@@ -59,7 +59,7 @@ export function MembershipManager({ membership }: MembershipProps) {
             Upgrade to All-Access Monthly (₹999/mo) or Lifetime Deal (₹9,999) for unlimited downloads of every theme, plugin, and template in our catalog.
           </p>
         </div>
-        <Button asChild className="bg-deep-green hover:bg-deep-green/90 text-white font-bold text-xs h-10 px-6 rounded-xl">
+        <Button asChild className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] font-bold text-xs h-10 px-6 rounded-xl">
           <Link href="/pricing">View Membership Plans</Link>
         </Button>
       </div>
@@ -83,7 +83,7 @@ export function MembershipManager({ membership }: MembershipProps) {
             <span className="text-[11px] font-bold uppercase tracking-wider text-deep-green">
               Active Tier
             </span>
-            <h2 className="text-2xl font-black text-ink mt-0.5">
+            <h2 className="text-2xl font-semibold text-ink mt-0.5">
               {isLifetime ? 'Lifetime Deal — All-Access Pass' : 'All-Access Monthly Subscription'}
             </h2>
           </div>

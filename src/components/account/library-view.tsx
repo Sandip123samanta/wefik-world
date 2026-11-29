@@ -280,7 +280,7 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
                     size="sm"
                     onClick={() => handleDownload(item.productId, item.licenseKey)}
                     disabled={isDownloading}
-                    className="bg-deep-green text-white hover:bg-deep-green/90 text-xs font-semibold"
+                    className="bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 text-xs font-semibold"
                   >
                     {isDownloading ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
@@ -313,7 +313,7 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
               </Button>
             </Link>
             <Link href="/marketplace">
-              <Button size="sm" className="bg-deep-green hover:bg-deep-green/90 text-white text-xs font-semibold">
+              <Button size="sm" className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] text-xs font-semibold">
                 Browse Marketplace
               </Button>
             </Link>

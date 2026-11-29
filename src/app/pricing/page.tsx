@@ -2,10 +2,40 @@ import React from 'react';
 import Link from 'next/link';
 import { createStaticClient } from '@/lib/supabase/static';
 import { MembershipPricingCards } from '@/components/pricing/membership-pricing-cards';
-import { Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PageHeader } from '@/components/layout/page-header';
+import { Frame } from '@/components/layout/frame';
+import { Check, ChevronUp } from 'lucide-react';
 
 export const revalidate = 3600;
+
+/* Comparison rows — only facts stated in the plan copy and FAQ. */
+const COMPARE_COLUMNS = ['Free', 'Monthly', 'Lifetime'] as const;
+const COMPARE_GROUPS: { title: string; rows: { label: string; values: (boolean | string)[] }[] }[] = [
+  {
+    title: 'Access',
+    rows: [
+      { label: 'Free products', values: [true, true, true] },
+      { label: 'Every paid product', values: [false, true, true] },
+      { label: 'Products released later', values: [false, 'While active', true] },
+    ],
+  },
+  {
+    title: 'Licensing',
+    rows: [
+      { label: 'Commercial use on client sites', values: [true, true, true] },
+      { label: 'Unlimited projects', values: [false, true, true] },
+    ],
+  },
+  {
+    title: 'Support and billing',
+    rows: [
+      { label: 'Priority support', values: [false, true, true] },
+      { label: 'Billing', values: ['Free', 'Monthly, cancel anytime', 'One-time'] },
+    ],
+  },
+];
+
 
 export const metadata = {
   title: 'All-Access Memberships & Pricing — wefik.world',
@@ -102,82 +132,114 @@ export default async function PricingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[calc(var(--header-height)+2.5rem)] pb-20 space-y-20">
-        {/* Header with Substantive Copy */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/20 text-deep-green text-xs font-bold border border-lime/40">
-            <Zap className="w-3.5 h-3.5" />
-            <span>Single-Vendor All-Access Pass • Zero Renewal Traps</span>
+      <PageHeader
+        kicker="All-Access membership"
+        title={<>One plan. <span className="marker">Every product.</span></>}
+        lead="Download every current and future product with commercial licenses. Pay monthly and cancel anytime, or pay once for lifetime access."
+        actions={
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+            <Link href="/membership-terms" className="text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--brand)]">
+              Membership terms
+            </Link>
+            <Link href="/license" className="text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--brand)]">
+              License agreement
+            </Link>
+            <Link href="/refunds" className="text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--brand)]">
+              Refund policy
+            </Link>
           </div>
+        }
+      />
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-ink">
-            One Membership. Every Current &amp; Future Asset.
-          </h1>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 space-y-24">
+        {/* Plan tiers + comparison share one frame tray, like the reference pricing page */}
+        <div className="space-y-2">
+          <MembershipPricingCards plans={plans} />
 
-          <div className="text-xs sm:text-sm text-slate max-w-2xl mx-auto leading-relaxed space-y-3 text-left sm:text-center">
-            <p>
-              The Wefik World All-Access Membership is built specifically for freelance web developers, creative agencies, and indie founders who need high-performance digital tools without subscription bloat. Instead of paying thousands of dollars across fragmented marketplaces for single themes and plugins that get abandoned after six months, you get an all-inclusive passport to everything our engineering studio builds.
-            </p>
-            <p>
-              Every WordPress block theme, utility plugin, and Next.js starter in our catalog is authored, battle-tested on commercial client installations, and supported directly by the core engineering team at <a href="https://wefik.in" target="_blank" rel="noreferrer" className="text-deep-green font-semibold underline">Wefik Agency</a>. You receive unrestricted commercial usage rights to build and deploy paying client sites, backed by transparent policies: one-click monthly cancellation at the end of your billing period, and perpetual legal rights for every client site launched while your membership was active.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-semibold text-deep-green">
-              <Link href="/membership-terms" className="underline hover:text-ink">
-                Review Membership Terms &rarr;
-              </Link>
-              <span>•</span>
-              <Link href="/license" className="underline hover:text-ink">
-                Commercial License EULA &rarr;
-              </Link>
-              <span>•</span>
-              <Link href="/refunds" className="underline hover:text-ink">
-                7-Day Refund Policy &rarr;
-              </Link>
+          <div className="cf-table">
+            <div className="flex items-center justify-between px-5 py-4">
+              <h2 className="text-[15px] font-medium text-[var(--text-primary)]">Compare all plans</h2>
+              <span className="text-sm text-[var(--text-secondary)]">Prices in INR</span>
             </div>
+            <div className="hidden sm:grid grid-cols-[1.6fr_repeat(3,1fr)] px-5 py-3 text-sm font-medium text-[var(--text-primary)]">
+              <span />
+              {COMPARE_COLUMNS.map((c) => (
+                <span key={c} className="text-center">{c}</span>
+              ))}
+            </div>
+            {COMPARE_GROUPS.map((group) => (
+              <details key={group.title} open className="group">
+                <summary className="flex items-center justify-between px-5 py-3.5 cursor-pointer list-none text-[15px] font-medium text-[var(--text-primary)] bg-[var(--surface)]">
+                  {group.title}
+                  <ChevronUp className="w-4 h-4 text-[var(--text-secondary)] transition-transform group-[:not([open])]:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="divide-y divide-[var(--rail)] border-t border-[var(--rail)]">
+                  {group.rows.map((row) => (
+                    <div key={row.label} className="grid grid-cols-[1.6fr_repeat(3,1fr)] items-center px-5 py-3.5 text-sm">
+                      <span className="text-[var(--text-primary)]">{row.label}</span>
+                      {row.values.map((v, i) => (
+                        <span key={i} className="text-center text-[var(--text-secondary)]">
+                          {v === true ? (
+                            <Check className="inline w-4 h-4 text-[var(--text-primary)]" aria-label="Included" />
+                          ) : v === false ? (
+                            <span aria-label="Not included">—</span>
+                          ) : (
+                            v
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </details>
+            ))}
           </div>
         </div>
 
-        {/* Pricing Cards */}
-        <MembershipPricingCards plans={plans} />
-
         {/* FAQ Section */}
-        <div id="faq" className="max-w-4xl mx-auto space-y-10 pt-10">
-          <div className="text-center space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
-              Got Questions?
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-              Frequently Asked Questions
+        <div id="faq" className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="eyebrow text-[var(--brand)]">Questions</p>
+            <h2 className="mt-4 font-display text-[36px] sm:text-[48px] leading-[1.05] font-medium tracking-[-0.035em] text-[var(--text-primary)]">
+              Membership, licensing and refunds
             </h2>
-            <p className="text-xs sm:text-sm text-slate">
-              Everything you need to know about our digital product licensing and memberships.
-            </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {faqs.map((faq, i) => (
-              <div key={i} className="p-6 rounded-2xl bg-soft border border-border space-y-2">
-                <h3 className="font-bold text-sm text-ink">{faq.q}</h3>
-                <p className="text-xs text-slate leading-relaxed">{faq.a}</p>
-              </div>
+          <div className="cf-table">
+            {faqs.map((faq) => (
+              <details key={faq.q} className="group px-5 sm:px-6 py-5">
+                <summary className="flex items-center justify-between gap-6 cursor-pointer list-none text-[16px] font-medium text-[var(--text-primary)]">
+                  <h3>{faq.q}</h3>
+                  <span
+                    className="shrink-0 w-8 h-8 rounded-full border border-[var(--rail-strong)] flex items-center justify-center text-[var(--text-secondary)] transition-transform duration-200 group-open:rotate-45 group-open:bg-[var(--primary)] group-open:text-[var(--on-primary)] group-open:border-transparent"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 pr-14 text-[15px] leading-relaxed text-[var(--text-secondary)]">{faq.a}</p>
+              </details>
             ))}
           </div>
         </div>
 
         {/* Bottom Support Callout */}
-        <div className="bg-[#141714] text-white border border-white/10 dark:border-[var(--border)] p-8 sm:p-12 rounded-3xl text-center max-w-4xl mx-auto space-y-4 shadow-xl">
-          <h3 className="text-xl sm:text-2xl font-bold">Have custom agency requirements?</h3>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-            Need custom WordPress plugin development or enterprise white-label solutions? Our agency team is ready to assist.
-          </p>
-          <div className="pt-2">
-            <Button asChild className="bg-lime hover:bg-[#8fd32b] text-[#0a0f0a] font-bold text-xs h-10 px-6 rounded-xl shadow-md transition-all">
+        <Frame className="cf-tray">
+          <div className="cf-card p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+                Have custom agency requirements?
+              </h3>
+              <p className="mt-2 text-[var(--text-secondary)] max-w-xl">
+                Need a custom WordPress plugin or a white-label build? The Wefik agency team can help.
+              </p>
+            </div>
+            <Button asChild variant="primary" className="h-11 px-6 shrink-0">
               <a href="https://wefik.in" target="_blank" rel="noreferrer">
-                Contact Agency Team
+                Contact the agency team
               </a>
             </Button>
           </div>
-        </div>
+        </Frame>
       </div>
     </>
   );

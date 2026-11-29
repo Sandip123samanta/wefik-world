@@ -130,7 +130,7 @@ function ForgotPasswordContent() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-deep-green text-white hover:bg-deep-green/90 font-medium"
+              className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 font-medium"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Mail className="w-4 h-4 mr-2" />}
               Send Reset Link
@@ -166,7 +166,7 @@ function ForgotPasswordContent() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-deep-green text-white hover:bg-deep-green/90 font-medium"
+              className="w-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 font-medium"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <KeyRound className="w-4 h-4 mr-2" />}
               Send Recovery Link

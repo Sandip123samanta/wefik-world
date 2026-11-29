@@ -49,7 +49,7 @@ export default function NotFound() {
       {/* Visual: Tipped Wefik Box with <Logo/> + Floating Product Card (Section 11.2) */}
       <div className="relative w-48 h-36 mx-auto mb-8 flex items-center justify-center">
         {/* Empty, Tipped Shipping Box */}
-        <div className="relative w-28 h-24 bg-ink dark:bg-[#141714] rounded-2xl border-2 border-[var(--border)] shadow-2xl rotate-[-18deg] translate-y-3 flex flex-col items-center justify-center overflow-hidden">
+        <div className="relative w-28 h-24 bg-ink dark:bg-[#1B1A18] rounded-2xl border-2 border-[var(--border)] shadow-2xl rotate-[-18deg] translate-y-3 flex flex-col items-center justify-center overflow-hidden">
           {/* Lime Tape Stripe */}
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-4 bg-lime/90 flex items-center justify-center shadow-xs">
             <span className="text-[8px] font-mono font-bold tracking-widest text-ink uppercase">WEFIK</span>

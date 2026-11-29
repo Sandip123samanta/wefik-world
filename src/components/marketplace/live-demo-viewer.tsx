@@ -187,7 +187,7 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
           <Button
             size="sm"
             onClick={handleAddToCart}
-            className="h-9 px-4 rounded-xl bg-lime hover:bg-lime/90 text-black font-extrabold text-xs flex items-center gap-1.5 shadow-md"
+            className="h-9 px-4 rounded-xl bg-lime hover:bg-lime/90 text-black font-semibold text-xs flex items-center gap-1.5 shadow-md"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>
