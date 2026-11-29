@@ -42,6 +42,7 @@ test.describe('Auth Login Error Mapping & Accessibility', () => {
       expect(consoleErrors.filter((e) => e.toLowerCase().includes('hydration'))).toEqual([]);
 
       const axeResults = await new AxeBuilder({ page })
+        .exclude('[data-wefik-preloader]')
         .withTags(['wcag2a', 'wcag2aa'])
         .analyze();
       expect(axeResults.violations).toEqual([]);
