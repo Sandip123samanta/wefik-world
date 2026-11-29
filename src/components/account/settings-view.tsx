@@ -134,7 +134,8 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
         }
 
         // Clean up any lingering unverified TOTP factors to keep factor list clean
-        const unverifiedTotp = factors.totp?.filter((f) => f.status === 'unverified') || [];
+        const unverifiedTotp =
+          (factors.totp as unknown as MfaFactorItem[])?.filter((f) => f.status === 'unverified') || [];
         for (const unv of unverifiedTotp) {
           await supabase.auth.mfa.unenroll({ factorId: unv.id }).catch(() => {});
         }
