@@ -296,8 +296,8 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
           </div>
         </div>
 
-        {/* Purchase & Licensing Sidebar (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
+        {/* Purchase & Licensing Sidebar (5 cols, sticky on desktop) */}
+        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] self-start">
           <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-[var(--border)] shadow-lg space-y-6">
             {/* Title, Category & Wishlist/Compare */}
             <div>

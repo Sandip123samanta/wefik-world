@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/marketplace/product-card';
 import { HeroLightweight } from '@/components/hero/hero-lightweight';
 import { InfiniteMarquee } from '@/components/ui/infinite-marquee';
+import { PageContainer } from '@/components/layout/page-container';
 import { Icon3DWordPress, Icon3DPlugin, Icon3DTemplate, Icon3DBundle } from '@/components/ui/three-d-icons';
 import { getProducts } from '@/lib/data/products';
 
@@ -27,8 +28,8 @@ export default async function HomePage() {
 
       {/* 2. FREE PRODUCTS SPOTLIGHT (Psychological Anchor: Generosity First per Part C1) */}
       {freebies.length > 0 && (
-        <section id="free-products" className="py-20 bg-[var(--surface)] border-b border-[var(--border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="free-products" className="py-12 sm:py-16 lg:py-20 bg-[var(--surface)] border-b border-[var(--border)]">
+          <PageContainer>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
@@ -66,13 +67,13 @@ export default async function HomePage() {
                 />
               ))}
             </div>
-          </div>
+          </PageContainer>
         </section>
       )}
 
       {/* 3. CATEGORY BROWSER */}
-      <section className="py-16 bg-[var(--bg)] border-b border-[var(--border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[var(--bg)] border-b border-[var(--border)]">
+        <PageContainer>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
@@ -155,13 +156,13 @@ export default async function HomePage() {
               </p>
             </Link>
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* 4. MARKETPLACE PREVIEW: Featured Products (Plain prices, calm CTAs) */}
       {featuredProducts.length > 0 && (
-        <section className="py-20 bg-[var(--surface)] border-b border-[var(--border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-12 sm:py-16 lg:py-20 bg-[var(--surface)] border-b border-[var(--border)]">
+          <PageContainer>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
@@ -199,13 +200,13 @@ export default async function HomePage() {
                 />
               ))}
             </div>
-          </div>
+          </PageContainer>
         </section>
       )}
 
       {/* 5. MISSION SECTION: Why We Exist (2-3 short lines, human, warm, no hype) */}
-      <section className="py-16 bg-[var(--bg)] border-b border-[var(--border)] text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[var(--bg)] border-b border-[var(--border)] text-center">
+        <PageContainer size="narrow">
           <span className="eyebrow text-xs text-deep-green font-bold">Why We Exist</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)] mt-2 mb-4">
             Built to serve developers, not lock you into subscriptions.
@@ -213,12 +214,12 @@ export default async function HomePage() {
           <p className="body-base text-sm sm:text-base text-[var(--muted)] leading-relaxed max-w-2xl mx-auto">
             We run a working digital agency (<a href="https://wefik.in" target="_blank" rel="noreferrer" className="text-deep-green underline">wefik.in</a>) and got tired of abandoned marketplace plugins. Everything here is hand-coded by our team, priced fairly, and yours forever once downloaded.
           </p>
-        </div>
+        </PageContainer>
       </section>
 
       {/* 6. MEMBERSHIP TEASER (Compact panel, not screaming per Part C1) */}
-      <section className="py-16 bg-[var(--surface-2)] border-b border-[var(--border)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[var(--surface-2)] border-b border-[var(--border)]">
+        <PageContainer size="narrow">
           <div className="p-8 sm:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-left">
               <span className="eyebrow text-xs text-deep-green font-bold">All-Access Pass</span>
@@ -233,12 +234,12 @@ export default async function HomePage() {
               <Link href="/pricing">View Membership Plans</Link>
             </Button>
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* 7. TRUST & ENGINEERING STANDARDS (Real agency facts, zero fake testimonials) */}
-      <section className="py-20 bg-[var(--bg)] border-t border-[var(--border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[var(--bg)] border-t border-[var(--border)]">
+        <PageContainer>
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
               Engineering Integrity
@@ -282,12 +283,12 @@ export default async function HomePage() {
               </p>
             </div>
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* 8. HOMEPAGE FAQ SECTION (6 Questions + FAQPage JSON-LD per Section 7.1) */}
-      <section className="py-20 bg-soft border-t border-border">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-soft border-t border-border">
+        <PageContainer size="narrow">
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
               Buyer Questions Answered
@@ -361,7 +362,7 @@ export default async function HomePage() {
               </p>
             </details>
           </div>
-        </div>
+        </PageContainer>
 
         {/* Structured Data: FAQPage JSON-LD */}
         <script
@@ -426,8 +427,8 @@ export default async function HomePage() {
       </section>
 
       {/* 9. FINAL CTA: Start with the free stuff per Part C1 */}
-      <section className="py-20 bg-[var(--surface)] border-t border-[var(--border)] text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[var(--surface)] border-t border-[var(--border)] text-center">
+        <PageContainer size="narrow">
           <span className="eyebrow text-xs text-deep-green font-bold">Generosity First</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)] mt-2 mb-3">
             Start with the free stuff.
@@ -443,7 +444,7 @@ export default async function HomePage() {
               <Link href="/marketplace">Browse Full Catalog</Link>
             </Button>
           </div>
-        </div>
+        </PageContainer>
       </section>
     </div>
   );

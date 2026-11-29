@@ -1,14 +1,13 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
-import Link from 'next/link';
 import gsap from 'gsap';
 import { Button } from '@/components/ui/button';
 import { TransitionLink } from '@/components/transitions/transition-link';
 import { ProductCard, ProductCardSkeleton } from '@/components/marketplace/product-card';
 import { useMotionGates } from '@/hooks/use-reduced-motion';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
-import { Code2, Shield, RefreshCw } from 'lucide-react';
+import { Code2, Shield, RefreshCw, ArrowRight } from 'lucide-react';
 import type { ProductData } from '@/lib/data/products';
 
 interface HeroLightweightProps {
@@ -18,8 +17,7 @@ interface HeroLightweightProps {
 }
 
 /**
- * Category tags — rendered as a balanced 2×2 grid on desktop and mobile.
- * Links map to real marketplace query filters.
+ * Category links displayed as a clean horizontal pill bar below the hero copy.
  */
 const CATEGORIES = [
   { name: 'WordPress Themes', href: '/marketplace?category=wordpress-themes' },
@@ -69,45 +67,25 @@ export function HeroLightweight({
   }, [disableHeavyMotion, hasShowcase, isLoading]);
 
   return (
-    <div className="relative w-full pt-5 sm:pt-7 lg:pt-8 pb-10 lg:pb-14">
+    <div className="relative w-full pt-6 sm:pt-8 lg:pt-10 pb-8 lg:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-          {/* ═══ Left column: copy ═══ */}
-          <div className="lg:col-span-5 space-y-4 sm:space-y-5 text-left">
-            {/* Eyebrow */}
-            <p className="text-sm font-medium text-[var(--brand)]">
-              WordPress Themes, Plugins, HTML Templates &amp; Next.js Starters
-            </p>
-
-            {/* Headline — Option 1 (implemented) */}
-            <h1 className="text-[clamp(2rem,3.8vw,3.25rem)] font-display font-semibold tracking-tight leading-[1.08] text-[var(--text-primary)] [text-wrap:balance]">
-              Themes, plugins and starters for production sites
-            </h1>
-            {/*
-              Option 2 (alternative):
-              "WordPress themes, plugins, HTML templates and Next.js starters — ready to deploy"
-            */}
-
-            {/* Supporting paragraph — one idea only */}
-            <p className="text-base sm:text-lg leading-relaxed text-[var(--text-secondary)] max-w-[52ch] [text-wrap:pretty]">
-              Hand-crafted WordPress themes, WordPress plugins, HTML templates, and Next.js starters built and maintained by a single agency team.
-            </p>
-
-            {/* Category tags — 2×2 grid */}
-            <div className="grid grid-cols-2 gap-2 max-w-sm pt-1">
-              {CATEGORIES.map((cat) => (
-                <TransitionLink
-                  key={cat.name}
-                  href={cat.href}
-                  className="px-3 py-2 rounded-[var(--radius-sm)] bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] transition-colors text-center"
-                >
-                  {cat.name}
-                </TransitionLink>
-              ))}
+        {/* Main Hero 2-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Decluttered Copy & CTAs */}
+          <div className="lg:col-span-5 space-y-5 text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--brand)]">
+              <span>Wefik Agency Digital Assets</span>
             </div>
 
-            {/* Primary CTA + quiet secondary link */}
-            <div className="flex flex-wrap items-center gap-5 pt-1">
+            <h1 className="text-[clamp(2.1rem,3.8vw,3.25rem)] font-display font-bold tracking-tight leading-[1.1] text-[var(--text-primary)] [text-wrap:balance]">
+              Themes, plugins and starters for production sites
+            </h1>
+
+            <p className="text-base sm:text-lg leading-relaxed text-[var(--text-secondary)] max-w-[46ch] [text-wrap:pretty]">
+              Hand-crafted WordPress themes, plugins, and web templates built and maintained by our agency engineering team.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <Button
                 asChild
                 variant="primary"
@@ -118,45 +96,15 @@ export function HeroLightweight({
 
               <TransitionLink
                 href="/freebies"
-                className="text-sm font-medium text-[var(--text-primary)] hover:text-[var(--brand)] underline underline-offset-4 transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors px-3 py-2"
               >
-                Free products
+                <span>Free products</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </TransitionLink>
             </div>
-
-            {/* Commercial promises — verified against /license */}
-            <ul className="flex flex-col gap-2 pt-2">
-              <li className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
-                <Code2 className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
-                <span>
-                  Modify PHP, TypeScript, CSS, and HTML source code —{' '}
-                  <Link href="/license#modifications" className="underline hover:text-[var(--text-primary)] transition-colors">
-                    Licence details
-                  </Link>
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
-                <Shield className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
-                <span>
-                  Commercial rights for 1 domain (Single-Site) or unlimited client sites (Unlimited-Site) —{' '}
-                  <Link href="/license" className="underline hover:text-[var(--text-primary)] transition-colors">
-                    Licence details
-                  </Link>
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
-                <RefreshCw className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
-                <span>
-                  Lifetime security patches, bug fixes, and compatibility updates for purchased items —{' '}
-                  <Link href="/license#updates-support" className="underline hover:text-[var(--text-primary)] transition-colors">
-                    Licence details
-                  </Link>
-                </span>
-              </li>
-            </ul>
           </div>
 
-          {/* ═══ Right column: product showcase ═══ */}
+          {/* Right Column: Balanced Showcase */}
           <div ref={showcaseRef} className="lg:col-span-7 relative">
             {isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -171,16 +119,14 @@ export function HeroLightweight({
                 <p className="text-sm font-medium text-[var(--text-primary)]">
                   Unable to load featured products right now.
                 </p>
-                <p className="text-sm text-[var(--text-secondary)]">
-                  {error}
-                </p>
+                <p className="text-sm text-[var(--text-secondary)]">{error}</p>
                 <Button asChild variant="outline" size="sm">
                   <TransitionLink href="/marketplace">Open marketplace</TransitionLink>
                 </Button>
               </div>
             ) : hasShowcase ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Featured card — same ProductCard, horizontal layout */}
+                {/* Featured card — horizontal layout */}
                 <div className="hero-showcase-card sm:col-span-2">
                   <ProductCard
                     {...showcaseProducts[0]}
@@ -189,7 +135,7 @@ export function HeroLightweight({
                   />
                 </div>
 
-                {/* Secondary cards — same ProductCard, vertical layout */}
+                {/* Secondary cards — vertical layout */}
                 {showcaseProducts.slice(1, 3).map((product) => (
                   <div key={product.id} className="hero-showcase-card">
                     <ProductCard {...product} />
@@ -197,13 +143,13 @@ export function HeroLightweight({
                 ))}
               </div>
             ) : (
-              /* Empty / fallback state when < 3 products available */
+              /* Fallback categories if catalog is still populating */
               <div className="grid grid-cols-2 gap-4">
                 {CATEGORIES.map((cat) => (
                   <TransitionLink
                     key={cat.name}
                     href={cat.href}
-                    className="hero-showcase-card group p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--brand)]/60 transition-colors"
+                    className="hero-showcase-card group p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--brand)] transition-colors"
                   >
                     <h2 className="text-base font-display font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
                       {cat.name}
@@ -212,6 +158,49 @@ export function HeroLightweight({
                 ))}
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Category Navigation Bar (Below 2-column hero) */}
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+            Popular Categories:
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {CATEGORIES.map((cat) => (
+              <TransitionLink
+                key={cat.name}
+                href={cat.href}
+                className="px-3.5 py-1.5 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] transition-colors"
+              >
+                {cat.name}
+              </TransitionLink>
+            ))}
+          </div>
+        </div>
+
+        {/* Compact 3-Column Commercial Benefits Bar */}
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 pt-3">
+          <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-start gap-3">
+            <Code2 className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
+            <div className="text-xs">
+              <span className="font-semibold text-[var(--text-primary)] block">Full Source Code</span>
+              <span className="text-[var(--text-secondary)]">Modify PHP, TypeScript, CSS &amp; HTML freely</span>
+            </div>
+          </div>
+          <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-start gap-3">
+            <Shield className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
+            <div className="text-xs">
+              <span className="font-semibold text-[var(--text-primary)] block">Commercial Rights</span>
+              <span className="text-[var(--text-secondary)]">Deploy to single or unlimited client domains</span>
+            </div>
+          </div>
+          <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-start gap-3">
+            <RefreshCw className="w-4 h-4 text-[var(--brand)] mt-0.5 shrink-0" aria-hidden="true" />
+            <div className="text-xs">
+              <span className="font-semibold text-[var(--text-primary)] block">Lifetime Updates</span>
+              <span className="text-[var(--text-secondary)]">Security patches &amp; version compatibility included</span>
+            </div>
           </div>
         </div>
       </div>
