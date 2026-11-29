@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
+import { sanitizeUserFacingError } from '@/lib/sanitize';
 import { ProductData } from '@/lib/data/products';
 import { DEFAULT_BLUR_DATA_URL } from '@/lib/image-placeholder';
 
@@ -52,7 +53,7 @@ export function FreebieClaimCard({ product }: { product: ProductData }) {
       toast.success('Successfully claimed! Your free license key is ready.');
       router.push('/dashboard/licenses');
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Claim failed';
+      const msg = sanitizeUserFacingError(err, 'Unable to claim free download. Please try again.');
       toast.error(msg);
     } finally {
       setLoading(false);

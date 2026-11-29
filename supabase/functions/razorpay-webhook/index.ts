@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createAdminClient } from "../_shared/supabase.ts";
 import { verifyWebhookSignature } from "../_shared/razorpay.ts";
 import { generateLicenseKey } from "../_shared/keygen.ts";
+import { issueLicense } from "../_shared/license-service.ts";
 import { redis } from "../_shared/redis.ts";
 import { sendEmail, purchaseReceiptTemplate } from "../_shared/email-templates.ts";
 
@@ -180,26 +181,18 @@ serve(async (req: Request) => {
         }
 
         for (const targetProd of productsToLicense) {
-          const licenseKey = generateLicenseKey();
-          const maxActivations = item.license_type === "unlimited" ? 9999 : 1;
-
-          await supabase.from("licenses").insert({
-            license_key: licenseKey,
-            user_id: order.user_id,
-            product_id: targetProd.id,
-            order_id: order.id,
-            license_type: item.license_type,
-            status: "active",
-            max_activations: maxActivations,
+          const licResult = await issueLicense({
+            supabase,
+            userId: order.user_id,
+            productId: targetProd.id,
+            orderId: order.id,
+            licenseType: item.license_type,
           });
-
-          // Increment product download counter
-          await supabase.rpc("increment_product_downloads", { p_id: targetProd.id });
 
           receiptItems.push({
             title: targetProd.title,
             pricePaise: item.price,
-            licenseKey,
+            licenseKey: licResult.licenseKey,
             licenseType: item.license_type,
           });
         }
