@@ -59,11 +59,11 @@ export default async function AccountOverviewPage() {
 
   const totalOrdersCount = orders?.length || 0;
 
-  // 5. Check if user has MFA enrolled via factors
+  // 5. Check if user has MFA enrolled via verified factors
   let hasMfa = false;
   try {
     const { data: factors } = await supabase.auth.mfa.listFactors();
-    hasMfa = Boolean(factors?.totp && factors.totp.length > 0);
+    hasMfa = Boolean(factors?.totp && factors.totp.some((f) => f.status === 'verified'));
   } catch {
     hasMfa = false;
   }
