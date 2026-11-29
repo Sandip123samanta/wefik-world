@@ -32,6 +32,7 @@ import { ProductData } from '@/lib/data/products';
 import { UNLIMITED_LICENSE_MULTIPLIER } from '@/lib/pricing';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
+import { sanitizeUserFacingError } from '@/lib/sanitize';
 import { FreebieMagnetKit } from '@/components/freebies/freebie-magnet-kit';
 import { DEFAULT_BLUR_DATA_URL } from '@/lib/image-placeholder';
 import { LiveDemoViewer } from './live-demo-viewer';
@@ -135,7 +136,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
       toast.success('Product claimed successfully! You now have a free license key.');
       router.push('/dashboard/licenses');
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Claim failed';
+      const msg = sanitizeUserFacingError(err, 'Unable to claim free product. Please try again.');
       toast.error(msg);
     } finally {
       setClaimLoading(false);
@@ -295,8 +296,8 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
           </div>
         </div>
 
-        {/* Purchase & Licensing Sidebar (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
+        {/* Purchase & Licensing Sidebar (5 cols, sticky on desktop) */}
+        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] self-start">
           <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-[var(--border)] shadow-lg space-y-6">
             {/* Title, Category & Wishlist/Compare */}
             <div>

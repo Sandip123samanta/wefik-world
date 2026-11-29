@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { TransitionLink } from '@/components/transitions/transition-link';
+import { PageContainer } from '@/components/layout/page-container';
 import {
   LayoutDashboard,
   Package,
@@ -46,7 +47,7 @@ export default async function AccountLayout({ children }: AccountLayoutProps) {
 
   return (
     <div className="w-full min-h-screen bg-[var(--bg)] pt-[calc(var(--header-height)+1.5rem)] pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PageContainer>
         {/* Account Header / Breadcrumb */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-8">
           <div>
@@ -89,12 +90,12 @@ export default async function AccountLayout({ children }: AccountLayoutProps) {
             </nav>
           </aside>
 
-          {/* Main Content Area */}
-          <main className="lg:col-span-9 w-full min-w-0">
+          {/* Main Content Area: Capped at 840px for balanced proportions */}
+          <main className="lg:col-span-9 w-full min-w-0 max-w-[840px]">
             {children}
           </main>
         </div>
-      </div>
+      </PageContainer>
     </div>
   );
 }
