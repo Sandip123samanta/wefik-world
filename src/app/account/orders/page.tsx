@@ -54,14 +54,14 @@ export default async function AccountOrdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl sm:text-2xl font-bold font-display text-[var(--text)]">Order History &amp; Invoices</h2>
+        <h2 className="text-xl sm:text-2xl font-semibold font-display text-[var(--text)]">Order History &amp; Invoices</h2>
         <p className="text-xs sm:text-sm text-slate mt-0.5">
           View your complete transaction history, download printable invoices, and check fulfillment statuses.
         </p>
       </div>
 
       {orders && orders.length > 0 ? (
-        <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs overflow-hidden">
+        <div className="cf-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
@@ -96,7 +96,7 @@ export default async function AccountOrdersPage() {
                         {order.total_amount === 0 ? 'FREE' : `₹${(order.total_amount / 100).toLocaleString('en-IN')}`}
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-deep-green/10 text-deep-green capitalize">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-deep-green/10 text-deep-green capitalize">
                           {order.status}
                         </span>
                       </td>
@@ -117,11 +117,11 @@ export default async function AccountOrdersPage() {
         </div>
       ) : (
         /* Honest Empty State — Zero fake data */
-        <div className="p-12 text-center rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
+        <div className="cf-card p-12 text-center space-y-3">
           <div className="mx-auto w-12 h-12 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-slate">
             <Inbox className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-[var(--text)] font-display">
+          <h3 className="text-base font-semibold text-[var(--text)] font-display">
             You haven&apos;t placed any orders yet
           </h3>
           <p className="text-xs text-slate max-w-sm mx-auto">

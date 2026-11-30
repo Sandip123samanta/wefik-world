@@ -21,6 +21,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useCart } from '@/lib/cart-context';
 import { usePageTransition } from '@/components/transitions/transition-provider';
 import { useLenis } from '@/components/providers/smooth-scroll-provider';
+import { Frame } from '@/components/layout/frame';
 
 /**
  * P0-3 FIX — Root cause: cmdk v1's Command root `value` prop controls the
@@ -132,183 +133,167 @@ export function CommandPalette() {
   // Lazy-mount: don't render the heavy dialog at all when closed
   if (!open) return null;
 
+  const query = search.trim();
+  const showProducts = Boolean(query) || filteredProducts.length > 0;
+
   return (
     <div
       role="dialog"
       aria-modal="true"
+      aria-label="Search"
       data-lenis-prevent
-      className="fixed inset-0 z-[99999] bg-black/60 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-24 select-none animate-in fade-in duration-150"
+      className="fixed inset-0 z-[99999] bg-[var(--bg)]/70 backdrop-blur-md flex items-start justify-center p-4 pt-16 sm:pt-24 animate-in fade-in duration-150"
       onClick={handleClose}
     >
-      <div
-        className="w-full max-w-xl bg-[var(--surface)] text-[var(--text)] rounded-2xl shadow-2xl border border-[var(--border)] overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* P0-3 FIX: No value/onValueChange on Command root — let cmdk manage selection */}
-        <Command
-          className="w-full font-sans"
-        >
-          {/* Input Header */}
-          <div className="flex items-center gap-3 px-4 border-b border-[var(--border)]">
-            <Search className="w-4 h-4 text-[var(--muted)] flex-shrink-0" />
-            <Command.Input
-              autoFocus
-              value={search}
-              onValueChange={setSearch}
-              placeholder="Search products, pages, guides, actions... (ESC to close)"
-              className="w-full py-4 text-sm text-[var(--text)] placeholder:text-[var(--muted)] bg-transparent focus:outline-none"
-            />
-            <span className="text-[10px] font-mono text-[var(--muted)] bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--border)]">
-              ESC
-            </span>
-          </div>
+      <div className="w-full max-w-2xl" onClick={(e) => e.stopPropagation()}>
+        <Frame className="bg-[var(--bg)] shadow-2xl">
+          {/* P0-3 FIX: No value/onValueChange on Command root — let cmdk manage selection */}
+          <Command className="w-full font-sans" loop>
+            {/* Input */}
+            <div className="flex items-center gap-3 px-5 h-16 border-b border-dashed border-[var(--rail-strong)]">
+              <Search className="w-5 h-5 text-[var(--text-secondary)] shrink-0" aria-hidden="true" />
+              <Command.Input
+                autoFocus
+                value={search}
+                onValueChange={setSearch}
+                placeholder="Search products, pages and actions"
+                className="w-full h-full text-[16px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] bg-transparent focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleClose}
+                className="shrink-0 h-7 px-2.5 rounded-full border border-[var(--rail-strong)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                esc
+              </button>
+            </div>
 
-          {/* Results List */}
-          <Command.List data-lenis-prevent className="max-h-80 overflow-y-auto p-2 divide-y divide-[var(--border)] text-xs">
-            <Command.Empty className="py-8 text-center text-[var(--muted)]">
-              No results found for &ldquo;{search}&rdquo;.
-            </Command.Empty>
+            {/* Results */}
+            <Command.List
+              data-lenis-prevent
+              className="max-h-[min(60vh,440px)] overflow-y-auto overscroll-contain p-2 [&_[cmdk-group]+[cmdk-group]]:mt-1 [&_[cmdk-group]+[cmdk-group]]:pt-1 [&_[cmdk-group]+[cmdk-group]]:border-t [&_[cmdk-group]+[cmdk-group]]:border-dashed [&_[cmdk-group]+[cmdk-group]]:border-[var(--rail-strong)]"
+            >
+              <Command.Empty className="py-12 text-center">
+                <p className="text-[15px] text-[var(--text-primary)]">No results for &ldquo;{query}&rdquo;</p>
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">Try a product name, or press Enter to search the marketplace.</p>
+              </Command.Empty>
 
-            {/* Group 1: Products (uses debounced filter) */}
-            <Command.Group heading="Digital Products" className="py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--muted)] px-2">
-              {search.trim() && (
-                <Command.Item
-                  value={`search-marketplace-${search.trim()}`}
-                  onSelect={() => handleSelect(() => navigate(`/marketplace?q=${encodeURIComponent(search.trim())}`))}
-                  className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Search className="w-4 h-4 text-[var(--brand)]" />
-                    <span>Search marketplace for &ldquo;{search.trim()}&rdquo;</span>
-                  </div>
-                </Command.Item>
+              {showProducts && (
+                <Command.Group heading="Products" className={GROUP_CLASS}>
+                  {query && (
+                    <PaletteItem
+                      value={`search-marketplace-${query}`}
+                      icon={Search}
+                      label={`Search the marketplace for “${query}”`}
+                      onSelect={() => handleSelect(() => navigate(`/marketplace?q=${encodeURIComponent(query)}`))}
+                    />
+                  )}
+                  {filteredProducts.map((p) => (
+                    <PaletteItem
+                      key={p.id}
+                      value={`product-${p.slug} ${p.title}`}
+                      icon={Package}
+                      label={p.title}
+                      hint={p.tagline}
+                      meta={p.is_free ? 'Free' : `₹${Math.round(p.price_inr / 100).toLocaleString('en-IN')}`}
+                      onSelect={() => handleSelect(() => navigate(`/products/${p.slug}`))}
+                    />
+                  ))}
+                </Command.Group>
               )}
-              {filteredProducts.map((p) => (
-                <Command.Item
-                  key={p.id}
-                  onSelect={() => handleSelect(() => navigate(`/products/${p.slug}`))}
-                  className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Package className="w-4 h-4 text-deep-green" />
-                    <div>
-                      <span className="block font-bold">{p.title}</span>
-                      <span className="text-[10px] text-[var(--muted)] font-normal line-clamp-1">{p.tagline}</span>
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-mono font-bold text-deep-green">
-                    {p.is_free ? 'Free' : `₹${Math.round(p.price_inr / 100)}`}
-                  </span>
-                </Command.Item>
-              ))}
-            </Command.Group>
 
-            {/* Group 2: Core Pages */}
-            <Command.Group heading="Navigation" className="py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--muted)] px-2">
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/marketplace'))}
-                className="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <Layers className="w-4 h-4 text-[var(--muted)]" />
-                <span>Marketplace Catalog</span>
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/wordpress-themes'))}
-                className="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <FileCode className="w-4 h-4 text-[var(--muted)]" />
-                <span>WordPress Themes (Gutenberg FSE)</span>
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/wordpress-plugins'))}
-                className="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <Package className="w-4 h-4 text-[var(--muted)]" />
-                <span>WordPress Plugins (High Performance)</span>
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/bundles'))}
-                className="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <Tag className="w-4 h-4 text-amber-500" />
-                <span>Curated Bundles (Save 60%)</span>
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/freebies'))}
-                className="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <Sparkles className="w-4 h-4 text-deep-green" />
-                <span>100% Free Templates & Code</span>
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/pricing'))}
-                className="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <CreditCard className="w-4 h-4 text-[var(--muted)]" />
-                <span>All-Access Membership Pricing</span>
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/blog'))}
-                className="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <BookOpen className="w-4 h-4 text-[var(--muted)]" />
-                <span>Engineering Blog & Guides</span>
-              </Command.Item>
-            </Command.Group>
+              <Command.Group heading="Pages" className={GROUP_CLASS}>
+                <PaletteItem icon={Layers} label="Marketplace" onSelect={() => handleSelect(() => navigate('/marketplace'))} />
+                <PaletteItem icon={FileCode} label="WordPress themes" onSelect={() => handleSelect(() => navigate('/wordpress-themes'))} />
+                <PaletteItem icon={Package} label="WordPress plugins" onSelect={() => handleSelect(() => navigate('/wordpress-plugins'))} />
+                <PaletteItem icon={Tag} label="Bundles" onSelect={() => handleSelect(() => navigate('/bundles'))} />
+                <PaletteItem icon={Sparkles} label="Free downloads" onSelect={() => handleSelect(() => navigate('/freebies'))} />
+                <PaletteItem icon={CreditCard} label="Pricing and membership" onSelect={() => handleSelect(() => navigate('/pricing'))} />
+                <PaletteItem icon={BookOpen} label="Blog" onSelect={() => handleSelect(() => navigate('/blog'))} />
+              </Command.Group>
 
-            {/* Group 3: Quick Actions */}
-            <Command.Group heading="Quick Actions" className="py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--muted)] px-2">
-              <Command.Item
-                onSelect={() => handleSelect(() => setCartOpen(true))}
-                className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <div className="flex items-center gap-2.5">
-                  <ShoppingBag className="w-4 h-4 text-[var(--muted)]" />
-                  <span>Open Shopping Cart</span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-[var(--muted)]" />
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/dashboard/licenses'))}
-                className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <div className="flex items-center gap-2.5">
-                  <KeyRound className="w-4 h-4 text-[var(--muted)]" />
-                  <span>View My License Keys</span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-[var(--muted)]" />
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/dashboard/downloads'))}
-                className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Download className="w-4 h-4 text-[var(--muted)]" />
-                  <span>Download Product ZIPs</span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-[var(--muted)]" />
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelect(() => navigate('/admin'))}
-                className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer hover:bg-[var(--surface-2)] transition-colors aria-selected:bg-[var(--surface-2)] text-[var(--text)] font-semibold"
-              >
-                <div className="flex items-center gap-2.5">
-                  <ShieldAlert className="w-4 h-4 text-rose-500" />
-                  <span>Admin Console</span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-[var(--muted)]" />
-              </Command.Item>
-            </Command.Group>
-          </Command.List>
+              <Command.Group heading="Actions" className={GROUP_CLASS}>
+                <PaletteItem icon={ShoppingBag} label="Open cart" onSelect={() => handleSelect(() => setCartOpen(true))} />
+                <PaletteItem icon={KeyRound} label="My license keys" onSelect={() => handleSelect(() => navigate('/dashboard/licenses'))} />
+                <PaletteItem icon={Download} label="My downloads" onSelect={() => handleSelect(() => navigate('/dashboard/downloads'))} />
+                <PaletteItem icon={ShieldAlert} label="Admin console" onSelect={() => handleSelect(() => navigate('/admin'))} />
+              </Command.Group>
+            </Command.List>
 
-          {/* Footer Guide */}
-          <div className="flex items-center justify-between px-4 py-2 bg-[var(--surface-2)] border-t border-[var(--border)] text-[10px] text-[var(--muted)] font-mono">
-            <span>Navigation: ↑ ↓ to navigate, Enter to select</span>
-            <span>Wefik Command Palette</span>
-          </div>
-        </Command>
+            {/* Footer: keyboard hints */}
+            <div className="flex items-center gap-4 px-5 h-11 border-t border-dashed border-[var(--rail-strong)] text-xs text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1.5">
+                <Kbd>↑</Kbd>
+                <Kbd>↓</Kbd>
+                navigate
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Kbd>↵</Kbd>
+                open
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Kbd>esc</Kbd>
+                close
+              </span>
+            </div>
+          </Command>
+        </Frame>
       </div>
     </div>
+  );
+}
+
+/* Group heading styled via cmdk's [cmdk-group-heading] attribute so it never leaks into items */
+const GROUP_CLASS =
+  'py-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-2 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-[var(--text-secondary)]';
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-[5px] border border-[var(--rail-strong)] bg-[var(--surface)] font-mono text-xs text-[var(--text-primary)]">
+      {children}
+    </kbd>
+  );
+}
+
+function PaletteItem({
+  icon: Icon,
+  label,
+  hint,
+  meta,
+  value,
+  onSelect,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  hint?: string;
+  meta?: string;
+  value?: string;
+  onSelect: () => void;
+}) {
+  return (
+    <Command.Item
+      value={value ?? label}
+      onSelect={onSelect}
+      className="group/item relative flex items-center gap-3 min-h-11 px-3 py-2 rounded-[6px] cursor-pointer text-[var(--text-primary)] transition-colors data-[selected=true]:bg-[var(--surface-2)]"
+    >
+      {/* Lime marker on the selected row */}
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-[var(--primary)] opacity-0 group-data-[selected=true]/item:opacity-100"
+      />
+      <span className="shrink-0 w-8 h-8 rounded-[6px] border border-[var(--rail-strong)] bg-[var(--surface)] flex items-center justify-center text-[var(--text-secondary)] group-data-[selected=true]/item:text-[var(--brand)]">
+        <Icon className="w-4 h-4" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[14px] font-medium truncate">{label}</span>
+        {hint && <span className="block text-xs text-[var(--text-secondary)] truncate">{hint}</span>}
+      </span>
+      {meta && <span className="shrink-0 text-xs font-mono text-[var(--brand)]">{meta}</span>}
+      <ArrowRight
+        className="shrink-0 w-4 h-4 text-[var(--text-secondary)] opacity-0 -translate-x-1 transition-[opacity,transform] group-data-[selected=true]/item:opacity-100 group-data-[selected=true]/item:translate-x-0"
+        aria-hidden="true"
+      />
+    </Command.Item>
   );
 }
 

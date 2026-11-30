@@ -88,7 +88,7 @@ export function DownloadList({ products }: { products: DownloadProduct[] }) {
               <Link href={`/products/${product.slug}`} className="font-bold text-sm text-ink hover:text-deep-green transition-colors">
                 {product.title}
               </Link>
-              <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate">
+              <div className="flex items-center gap-2 mt-0.5 text-xs text-slate">
                 <span className="font-mono bg-soft px-1.5 py-0.5 rounded border border-border">
                   {product.version || 'v1.0.0'}
                 </span>

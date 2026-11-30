@@ -49,12 +49,12 @@ export function MembershipManager({ membership }: MembershipProps) {
 
   if (!membership || currentStatus === 'expired') {
     return (
-      <div className="p-8 sm:p-12 text-center rounded-3xl bg-soft border border-border space-y-4">
+      <div className="cf-card p-8 sm:p-12 text-center space-y-4">
         <div className="w-14 h-14 rounded-full bg-[var(--surface-2)] border border-border flex items-center justify-center text-slate mx-auto">
           <Sparkles className="w-7 h-7 text-deep-green" />
         </div>
         <div>
-          <h2 className="text-lg font-bold text-ink">No Active Membership</h2>
+          <h2 className="text-lg font-semibold text-ink">No Active Membership</h2>
           <p className="text-xs text-slate mt-1 max-w-sm mx-auto">
             Upgrade to All-Access Monthly (₹999/mo) or Lifetime Deal (₹9,999) for unlimited downloads of every theme, plugin, and template in our catalog.
           </p>
@@ -77,10 +77,10 @@ export function MembershipManager({ membership }: MembershipProps) {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 sm:p-8 rounded-3xl bg-soft border border-border space-y-4">
+      <div className="cf-card p-6 sm:p-8 space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-deep-green">
+            <span className="eyebrow text-[var(--brand)]">
               Active Tier
             </span>
             <h2 className="text-2xl font-semibold text-ink mt-0.5">
@@ -91,7 +91,7 @@ export function MembershipManager({ membership }: MembershipProps) {
           <span
             className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
               currentStatus === 'active'
-                ? 'bg-lime text-ink'
+                ? 'bg-lime text-[var(--on-primary)]'
                 : 'bg-error/10 text-error'
             }`}
           >
@@ -101,23 +101,23 @@ export function MembershipManager({ membership }: MembershipProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-border text-xs">
           <div>
-            <span className="text-slate uppercase block font-semibold text-[10px]">Renewal / Expiry</span>
+            <span className="text-slate uppercase block font-semibold text-xs">Renewal / Expiry</span>
             <span className="font-bold text-ink">{periodEndFormatted}</span>
           </div>
           <div>
-            <span className="text-slate uppercase block font-semibold text-[10px]">License Entitlement</span>
+            <span className="text-slate uppercase block font-semibold text-xs">License Entitlement</span>
             <span className="font-bold text-deep-green">Unlimited Commercial Sites</span>
           </div>
           <div>
-            <span className="text-slate uppercase block font-semibold text-[10px]">Catalog Access</span>
+            <span className="text-slate uppercase block font-semibold text-xs">Catalog Access</span>
             <span className="font-bold text-ink">100% Unrestricted Downloads</span>
           </div>
         </div>
       </div>
 
       {/* Benefits List */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-border shadow-xs space-y-4">
-        <h3 className="text-sm font-bold text-ink">Included Membership Privileges</h3>
+      <div className="cf-card p-6 sm:p-8 space-y-4">
+        <h3 className="text-sm font-semibold text-ink">Included Membership Privileges</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-deep-green flex-shrink-0" />
@@ -142,7 +142,7 @@ export function MembershipManager({ membership }: MembershipProps) {
           <div className="pt-6 border-t border-border flex items-center justify-between">
             <div className="space-y-0.5">
               <p className="text-xs font-bold text-ink">Cancel Monthly Subscription</p>
-              <p className="text-[11px] text-slate">
+              <p className="text-xs text-slate">
                 You can cancel recurring billing anytime. You will keep your access until {periodEndFormatted}.
               </p>
             </div>

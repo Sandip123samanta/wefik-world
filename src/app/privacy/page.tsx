@@ -39,16 +39,16 @@ export default function PrivacyPage() {
         </nav>
 
         {/* Header */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-[var(--border)] shadow-xs mb-10 print:border-none print:p-0">
+        <div className="cf-card p-8 sm:p-12 mb-10 print:border-none print:p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-6 mb-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+              <span className="eyebrow text-[var(--brand)]">
                 Data Protection
               </span>
-              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-[var(--text)] tracking-[-0.035em] mt-1">
                 Privacy Policy
               </h1>
-              <p className="text-xs text-[var(--muted)] mt-2">
+              <p className="text-[var(--muted)] mt-2 text-[15px] leading-relaxed">
                 Last updated: <span className="font-semibold text-[var(--text)]">{lastUpdated}</span>
               </p>
             </div>
@@ -57,17 +57,17 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <p className="text-sm text-[var(--muted)] leading-relaxed">
+          <p className="text-[var(--muted)] text-[15px] leading-relaxed">
             At <strong className="text-[var(--text)]">Wefik.world</strong> (operated by <strong className="text-[var(--text)]">Wefik Agency</strong>), we respect your privacy and handle personal data transparently. This Privacy Policy explains what personal information we collect, why we collect it, how it is processed by our infrastructure partners, and how you can exercise your statutory rights under the <strong className="text-[var(--text)]">Digital Personal Data Protection (DPDP) Act, 2023</strong> of India and applicable global standards.
           </p>
         </div>
 
         {/* Table of Contents */}
-        <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs mb-12 print:hidden">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text)] mb-3">
+        <div className="cf-card p-6 mb-12 print:hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text)] mb-3">
             Table of Contents
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             {sections.map((s) => (
               <a
                 key={s.id}
@@ -81,9 +81,9 @@ export default function PrivacyPage() {
         </div>
 
         {/* Policy Content */}
-        <div className="space-y-12 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+        <div className="space-y-12 text-[15px] sm:text-[16px] text-[var(--muted)] leading-[1.75]">
           <section id="overview" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               1. Overview &amp; Data Fiduciary
             </h2>
             <p>
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
           </section>
 
           <section id="data-collected" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               2. Information We Collect
             </h2>
             <p>We collect only the minimum personal data required to operate our service:</p>
@@ -116,7 +116,7 @@ export default function PrivacyPage() {
           </section>
 
           <section id="purpose" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               3. Purposes of Processing
             </h2>
             <p>We process your personal data for the following legitimate purposes:</p>
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
           </section>
 
           <section id="processors" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               4. Third-Party Service Processors
             </h2>
             <p>
@@ -138,29 +138,29 @@ export default function PrivacyPage() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-                <p className="font-bold text-[var(--text)]">Supabase (PostgreSQL &amp; Auth)</p>
-                <p className="text-xs text-[var(--muted)] mt-1">
+                <p className="font-semibold text-[var(--text)]">Supabase (PostgreSQL &amp; Auth)</p>
+                <p className="text-[var(--muted)] mt-1 text-[15px] leading-relaxed">
                   Provides our secure user database, authentication engine, and user-isolated cloud storage for avatar assets. Governed by strict Row-Level Security (RLS).
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-                <p className="font-bold text-[var(--text)]">Razorpay</p>
-                <p className="text-xs text-[var(--muted)] mt-1">
+                <p className="font-semibold text-[var(--text)]">Razorpay</p>
+                <p className="text-[var(--muted)] mt-1 text-[15px] leading-relaxed">
                   Authorized payment gateway handling UPI, card, and NetBanking transactions in compliance with Reserve Bank of India (RBI) tokenization guidelines.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-                <p className="font-bold text-[var(--text)]">Resend</p>
-                <p className="text-xs text-[var(--muted)] mt-1">
+                <p className="font-semibold text-[var(--text)]">Resend</p>
+                <p className="text-[var(--muted)] mt-1 text-[15px] leading-relaxed">
                   Transactional email delivery infrastructure used to dispatch order confirmations, password reset links, and critical account security alerts.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-                <p className="font-bold text-[var(--text)]">Upstash Redis</p>
-                <p className="text-xs text-[var(--muted)] mt-1">
+                <p className="font-semibold text-[var(--text)]">Upstash Redis</p>
+                <p className="text-[var(--muted)] mt-1 text-[15px] leading-relaxed">
                   Low-latency memory cache used exclusively for sliding-window rate limiting and temporary 10-minute MFA/recovery OTP verification codes.
                 </p>
               </div>
@@ -168,7 +168,7 @@ export default function PrivacyPage() {
           </section>
 
           <section id="cookies" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               5. Cookies &amp; Local Storage
             </h2>
             <p>
@@ -177,7 +177,7 @@ export default function PrivacyPage() {
           </section>
 
           <section id="dpdp-rights" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               6. User Rights (India DPDP Act 2023)
             </h2>
             <p>
@@ -192,7 +192,7 @@ export default function PrivacyPage() {
           </section>
 
           <section id="retention" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               7. Data Retention &amp; Anonymization
             </h2>
             <p>
@@ -204,7 +204,7 @@ export default function PrivacyPage() {
           </section>
 
           <section id="security" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               8. Security Architecture
             </h2>
             <p>We employ enterprise-grade security controls to protect your data:</p>
@@ -217,7 +217,7 @@ export default function PrivacyPage() {
           </section>
 
           <section id="children" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               9. Children’s Personal Data
             </h2>
             <p>
@@ -226,13 +226,13 @@ export default function PrivacyPage() {
           </section>
 
           <section id="contact" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               10. Data Protection &amp; Grievance Contact
             </h2>
             <p>
               For data access inquiries, DPDP Act rights execution, or privacy concerns, contact our designated Grievance Desk:
             </p>
-            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-xs">
+            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-sm">
               <p><strong>Data Fiduciary:</strong> Wefik Agency (wefik.in / wefik.world)</p>
               <p><strong>Grievance &amp; Privacy Officer:</strong> Technical &amp; Compliance Team</p>
               <p><strong>Email:</strong> <a href="mailto:hello@wefik.world" className="underline">hello@wefik.world</a></p>
@@ -242,10 +242,10 @@ export default function PrivacyPage() {
           </section>
 
           {/* Legal Disclaimer Required by Section 0 */}
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3 mt-12">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-sm flex items-start gap-3 mt-12">
             <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
             <div>
-              <p className="font-bold">Legal Notice</p>
+              <p className="font-semibold">Legal Notice</p>
               <p className="mt-0.5">
                 Founder must have these reviewed by a lawyer before relying on them. This privacy policy is drafted to reflect modern engineering architecture and the DPDP Act 2023, but requires formal legal review for jurisdictional compliance.
               </p>

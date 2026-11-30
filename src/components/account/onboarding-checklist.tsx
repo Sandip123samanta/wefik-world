@@ -54,12 +54,12 @@ export function OnboardingChecklist({
   }
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs mb-8">
+    <div className="cf-card p-5 sm:p-6 mb-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-deep-green" />
-            <h3 className="text-sm sm:text-base font-bold text-[var(--text)] font-display">Getting Started Checklist</h3>
+            <h3 className="text-sm sm:text-base font-semibold text-[var(--text)] font-display">Getting Started Checklist</h3>
           </div>
           <p className="text-xs text-slate mt-0.5">
             Complete your onboarding steps to secure your account and access your downloads.
@@ -99,11 +99,11 @@ export function OnboardingChecklist({
               >
                 {task.title}
               </p>
-              <p className="text-[11px] text-slate mt-0.5 leading-relaxed">{task.description}</p>
+              <p className="text-xs text-slate mt-0.5 leading-relaxed">{task.description}</p>
               {!task.completed && task.href && (
                 <Link
                   href={task.href}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-deep-green hover:underline mt-2"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-deep-green hover:underline mt-2"
                 >
                   Complete step <ArrowRight className="w-3 h-3" />
                 </Link>

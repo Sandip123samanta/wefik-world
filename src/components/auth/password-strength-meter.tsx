@@ -56,7 +56,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
       </div>
 
       {/* Checklist of rules */}
-      <div className="grid grid-cols-2 gap-1 text-[11px] text-slate pt-1">
+      <div className="grid grid-cols-2 gap-1 text-xs text-slate pt-1">
         <div className="flex items-center gap-1">
           {analysis.requirements.minChars ? (
             <Check className="w-3 h-3 text-deep-green shrink-0" />

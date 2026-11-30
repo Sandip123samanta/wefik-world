@@ -298,7 +298,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
 
         {/* Purchase & Licensing Sidebar (5 cols, sticky on desktop) */}
         <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] self-start">
-          <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-[var(--border)] shadow-lg space-y-6">
+          <div className="cf-card p-6 sm:p-8 space-y-6">
             {/* Title, Category & Wishlist/Compare */}
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -309,7 +309,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                     </Badge>
                   )}
                   {product.is_free ? (
-                    <Badge className="bg-lime text-ink font-semibold text-xs">FREE LEAD MAGNET</Badge>
+                    <Badge className="bg-lime text-[var(--on-primary)] font-semibold text-xs">FREE LEAD MAGNET</Badge>
                   ) : (
                     <Badge className="bg-[var(--primary)] text-[var(--on-primary)] font-bold text-xs">COMMERCIAL READY</Badge>
                   )}
@@ -342,7 +342,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                 </div>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-medium text-ink tracking-[-0.035em]">
                 {product.title}
               </h1>
               <p className="text-xs sm:text-sm text-slate mt-2 leading-relaxed">
@@ -372,7 +372,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                 )}
               </div>
 
-              <div className="flex items-center gap-1.5 text-[11px] text-[var(--muted)] font-medium">
+              <div className="flex items-center gap-1.5 text-xs text-[var(--muted)] font-medium">
                 <Clock className="w-3.5 h-3.5 text-lime" />
                 <span>
                   {product.updated_at
@@ -393,7 +393,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                   <label className="text-xs font-bold uppercase tracking-wider text-slate block">
                     Choose Your License
                   </label>
-                  <Link href="/license" target="_blank" className="text-[11px] text-deep-green font-semibold underline hover:text-ink">
+                  <Link href="/license" target="_blank" className="text-xs text-deep-green font-semibold underline hover:text-ink">
                     Compare Rights &rarr;
                   </Link>
                 </div>
@@ -423,7 +423,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                           <Globe className="w-4 h-4 text-deep-green" />
                           <span>Single Site License</span>
                         </p>
-                        <p className="text-[11px] text-slate mt-0.5">
+                        <p className="text-xs text-slate mt-0.5">
                           1 production domain (personal or 1 client website)
                         </p>
                       </div>
@@ -457,7 +457,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                           <InfinityIcon className="w-4 h-4 text-deep-green" />
                           <span>Unlimited Sites (Agency)</span>
                         </p>
-                        <p className="text-[11px] text-slate mt-0.5">
+                        <p className="text-xs text-slate mt-0.5">
                           Unlimited client websites + perpetual client site usage
                         </p>
                       </div>
@@ -478,7 +478,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                     </span>
                     <span className="text-xs font-semibold text-[var(--text-primary)]">From ₹999/mo</span>
                   </div>
-                  <p className="text-[11px] text-[var(--text-secondary)] mt-1">
+                  <p className="text-xs text-[var(--text-secondary)] mt-1">
                     Get this product PLUS every theme, plugin & template with lifetime updates.
                   </p>
                 </Link>
@@ -532,7 +532,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
             </div>
 
             {/* Security Guarantee */}
-            <div className="pt-2 border-t border-border space-y-2 text-[11px] text-slate">
+            <div className="pt-2 border-t border-border space-y-2 text-xs text-slate">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-deep-green shrink-0" />
                 <span>Instant cryptographically generated WFK-XXXX license key</span>
@@ -553,7 +553,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
 
       {/* Before / After Visual Showcase for Themes */}
       {gallery.length >= 2 && (
-        <section className="space-y-4 bg-[var(--surface)] p-8 sm:p-10 rounded-3xl border border-border">
+        <section className="cf-card space-y-4 p-8 sm:p-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-border">
             <div>
               <h2 className="text-xl font-semibold text-ink tracking-tight">
@@ -580,7 +580,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
       {/* Middle Grid: Detailed Description & Version Changelog Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Markdown Description (8 cols) */}
-        <div className="lg:col-span-8 bg-[var(--surface)] p-8 sm:p-10 rounded-3xl border border-border shadow-xs space-y-6">
+        <div className="cf-card lg:col-span-8 p-8 sm:p-10 space-y-6">
           <h2 className="text-xl font-semibold text-ink tracking-tight pb-3 border-b border-border">
             Product Documentation & Highlights
           </h2>
@@ -588,13 +588,13 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
         </div>
 
         {/* Changelog & Version Timeline (4 cols) */}
-        <div className="lg:col-span-4 bg-soft p-6 sm:p-8 rounded-3xl border border-border space-y-4">
+        <div className="cf-card lg:col-span-4 p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-border">
-            <h3 className="text-base font-bold text-ink flex items-center gap-2">
+            <h3 className="text-base font-semibold text-ink flex items-center gap-2">
               <GitBranch className="w-4 h-4 text-lime" />
               <span>Changelog Timeline</span>
             </h3>
-            <span className="text-[11px] text-slate font-mono">
+            <span className="text-xs text-slate font-mono">
               {versionsList.length} release{versionsList.length > 1 ? 's' : ''}
             </span>
           </div>
@@ -613,7 +613,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                         </Badge>
                       )}
                     </span>
-                    <span className="text-slate text-[10px]">{ver.created_at}</span>
+                    <span className="text-slate text-xs">{ver.created_at}</span>
                   </div>
                   <p className="text-xs text-slate leading-relaxed">{ver.changelog}</p>
                 </div>
@@ -624,7 +624,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
       </div>
 
       {/* Verified Reviews Section */}
-      <div className="bg-[var(--surface)] p-8 sm:p-10 rounded-3xl border border-border shadow-xs space-y-8">
+      <div className="cf-card p-8 sm:p-10 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
           <div>
             <h2 className="text-xl font-semibold text-ink tracking-tight">
@@ -671,7 +671,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
 
         {/* Submit Review Form */}
         <div className="pt-6 border-t border-border space-y-4">
-          <h3 className="text-sm font-bold text-ink">Leave a Verified Review</h3>
+          <h3 className="text-sm font-semibold text-ink">Leave a Verified Review</h3>
           <form onSubmit={handleReviewSubmit} className="space-y-3 max-w-xl">
             <div className="flex items-center gap-2">
               <span className="text-xs text-slate font-medium">Your Rating:</span>

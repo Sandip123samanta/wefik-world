@@ -117,7 +117,7 @@ export function CompareModal() {
                           <h4 className="font-bold text-sm text-[var(--text)] line-clamp-1">
                             {item.title}
                           </h4>
-                          <p className="text-[11px] text-[var(--muted)] line-clamp-2 mt-0.5">
+                          <p className="text-xs text-[var(--muted)] line-clamp-2 mt-0.5">
                             {item.tagline}
                           </p>
                         </div>
@@ -154,7 +154,7 @@ export function CompareModal() {
                     >
                       <div className="p-6 rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--surface-2)]/30 text-[var(--muted)] space-y-1">
                         <p className="font-bold text-xs">Empty Comparison Slot</p>
-                        <p className="text-[10px]">Add another product to compare</p>
+                        <p className="text-xs">Add another product to compare</p>
                       </div>
                     </th>
                   ))}
@@ -214,7 +214,7 @@ export function CompareModal() {
                         {item.tech_stack.map((t) => (
                           <span
                             key={t}
-                            className="px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[10px] font-mono text-[var(--muted)]"
+                            className="px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-xs font-mono text-[var(--muted)]"
                           >
                             {t}
                           </span>
@@ -233,7 +233,7 @@ export function CompareModal() {
                     Compatibility
                   </td>
                   {compareItems.map((item) => (
-                    <td key={`compat-${item.id}`} className="p-3 text-[11px] text-[var(--muted)] space-y-1">
+                    <td key={`compat-${item.id}`} className="p-3 text-xs text-[var(--muted)] space-y-1">
                       <div className="flex items-center gap-1.5 text-[var(--text)]">
                         <Check className="w-3.5 h-3.5 text-lime" />
                         <span>WP 6.4+ / PHP 8.1–8.3</span>
@@ -255,7 +255,7 @@ export function CompareModal() {
                     Commercial Rights
                   </td>
                   {compareItems.map((item) => (
-                    <td key={`license-${item.id}`} className="p-3 text-[11px] text-[var(--muted)] space-y-1">
+                    <td key={`license-${item.id}`} className="p-3 text-xs text-[var(--muted)] space-y-1">
                       <div className="flex items-center gap-1.5 text-[var(--text)]">
                         <Shield className="w-3.5 h-3.5 text-deep-green" />
                         <span>Client Sites Allowed</span>

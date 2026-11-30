@@ -49,7 +49,7 @@ export default function MarketplaceError({
         </div>
 
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)]">
+          <span className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)]">
             Marketplace Notice
           </span>
           <h2 className="text-2xl font-display font-bold text-[var(--text)] mt-3">
@@ -61,7 +61,7 @@ export default function MarketplaceError({
         </div>
 
         <div className="bg-[var(--surface-2)] p-3 rounded-xl border border-[var(--border)] text-left">
-          <p className="text-[10px] font-mono uppercase text-[var(--muted)] tracking-wider">
+          <p className="text-xs font-mono uppercase text-[var(--muted)] tracking-wider">
             Diagnostic ID
           </p>
           <p className="text-xs font-mono font-bold text-[var(--text)] select-all break-all">
@@ -86,7 +86,7 @@ export default function MarketplaceError({
           </Link>
         </div>
 
-        <p className="text-[11px] text-[var(--muted)] pt-1">
+        <p className="text-xs text-[var(--muted)] pt-1">
           Need immediate assistance?{' '}
           <a
             href="mailto:hello@wefik.world"

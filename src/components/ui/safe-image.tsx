@@ -57,7 +57,7 @@ export function SafeImage({ fallbackSrc, alt, src, ...props }: SafeImageProps) {
       >
         <div className="flex flex-col items-center gap-1.5 p-4 text-center">
           <ImageOff className="w-6 h-6 opacity-40" />
-          <span className="text-[10px] font-mono opacity-60">Image unavailable</span>
+          <span className="text-xs font-mono opacity-60">Image unavailable</span>
         </div>
       </div>
     );

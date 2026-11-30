@@ -6,7 +6,7 @@ export default function ForbiddenPage() {
       <span className="text-xs font-semibold uppercase tracking-wider text-error bg-error/10 px-3 py-1 rounded-full border border-error/20 mb-4">
         403 — Access Denied
       </span>
-      <h1 className="text-3xl sm:text-4xl font-bold text-ink tracking-tight mb-3">
+      <h1 className="text-3xl sm:text-4xl font-medium text-ink tracking-[-0.035em] mb-3">
         Administrator Privileges Required
       </h1>
       <p className="text-slate max-w-md text-sm mb-8">
@@ -15,7 +15,7 @@ export default function ForbiddenPage() {
       <div className="flex gap-3 justify-center">
         <Link
           href="/"
-          className="px-6 py-3 rounded-xl bg-[var(--surface-inverted)] text-[var(--text-inverted)] font-medium hover:bg-black transition-colors"
+          className="px-6 py-3 rounded-xl bg-[var(--surface-inverted)] text-[var(--text-inverted)] font-medium hover:opacity-90 transition-opacity"
         >
           Return Home
         </Link>

@@ -62,13 +62,13 @@ export default async function GlossaryTermPage({ params }: Props) {
         </nav>
 
         {/* Hero Card */}
-        <article className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-border shadow-xs mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/20 text-deep-green text-xs font-bold uppercase tracking-wider mb-4">
+        <article className="cf-card p-8 sm:p-12 mb-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/20 text-deep-green text-xs font-semibold uppercase tracking-wider mb-4">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Developer Glossary & Guide</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-semibold text-ink tracking-tight mb-6">
+          <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-ink tracking-[-0.035em] mb-6">
             {term.term}
           </h1>
 
@@ -79,14 +79,14 @@ export default async function GlossaryTermPage({ params }: Props) {
 
           {/* Deep Dive (150+ words) */}
           <div className="prose prose-slate text-sm sm:text-base text-slate leading-relaxed mb-8">
-            <h2 className="text-xl font-bold text-ink mb-3">Technical Explanation & Importance</h2>
+            <h2 className="text-xl font-semibold text-ink mb-3">Technical Explanation & Importance</h2>
             <p className="mb-4">{term.deepDive}</p>
           </div>
 
           {/* Code Example (if available) */}
           {term.codeExample && (
             <div className="mb-8">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-ink mb-2 flex items-center gap-1.5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink mb-2 flex items-center gap-1.5">
                 <Code2 className="w-4 h-4 text-deep-green" />
                 <span>Code Implementation Example</span>
               </h3>
@@ -97,11 +97,11 @@ export default async function GlossaryTermPage({ params }: Props) {
           )}
 
           {/* Quick Key Facts */}
-          <div className="p-4 rounded-2xl bg-soft border border-border">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-ink mb-2">
+          <div className="cf-card p-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-ink mb-2">
               Key Engineering Takeaway
             </h4>
-            <p className="text-xs text-slate">
+            <p className="text-slate text-[15px] leading-relaxed">
               Understanding {term.term} is critical for engineering production-grade, bloat-free websites. All Wefik themes, plugins, and templates implement these standards natively.
             </p>
           </div>
@@ -111,10 +111,10 @@ export default async function GlossaryTermPage({ params }: Props) {
         <div className="mb-12">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-bold text-ink">
+              <h2 className="text-xl font-semibold text-ink">
                 Related Marketplace Products ({displayProducts.length})
               </h2>
-              <p className="text-xs text-slate mt-0.5">
+              <p className="text-slate mt-0.5 text-[15px] leading-relaxed">
                 Production-grade products implementing clean architecture.
               </p>
             </div>
@@ -132,19 +132,19 @@ export default async function GlossaryTermPage({ params }: Props) {
 
         {/* FAQs */}
         {term.faqs && term.faqs.length > 0 && (
-          <div className="bg-[var(--surface)] rounded-3xl p-6 sm:p-8 border border-border shadow-xs mb-10">
-            <h2 className="text-xl font-bold text-ink mb-6 flex items-center gap-2">
+          <div className="cf-card p-6 sm:p-8 mb-10">
+            <h2 className="text-xl font-semibold text-ink mb-6 flex items-center gap-2">
               <HelpCircle className="w-5 h-5 text-deep-green" />
               <span>Questions About {term.term}</span>
             </h2>
             <div className="space-y-3">
               {term.faqs.map((faq, idx) => (
-                <details key={idx} className="group p-4 rounded-2xl bg-soft border border-border">
-                  <summary className="font-bold text-xs sm:text-sm text-ink cursor-pointer list-none flex items-center justify-between">
+                <details key={idx} className="cf-card group p-4">
+                  <summary className="font-semibold text-xs sm:text-sm text-ink cursor-pointer list-none flex items-center justify-between">
                     <span>{faq.q}</span>
-                    <span className="text-deep-green font-bold text-base transition-transform group-open:rotate-45">+</span>
+                    <span className="text-deep-green font-semibold text-base transition-transform group-open:rotate-45">+</span>
                   </summary>
-                  <p className="text-xs text-slate mt-2 leading-relaxed">{faq.a}</p>
+                  <p className="text-slate mt-2 text-[15px] leading-relaxed">{faq.a}</p>
                 </details>
               ))}
             </div>
@@ -171,8 +171,8 @@ export default async function GlossaryTermPage({ params }: Props) {
         )}
 
         {/* Sibling Glossary Terms */}
-        <div className="bg-[var(--surface)] rounded-3xl p-6 sm:p-8 border border-border shadow-xs">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-ink mb-4">
+        <div className="cf-card p-6 sm:p-8">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink mb-4">
             Related Glossary Terms
           </h3>
           <div className="flex flex-wrap gap-2">

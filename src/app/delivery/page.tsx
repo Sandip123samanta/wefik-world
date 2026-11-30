@@ -36,16 +36,16 @@ export default function DigitalDeliveryPage() {
         </nav>
 
         {/* Header */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-[var(--border)] shadow-xs mb-10 print:border-none print:p-0">
+        <div className="cf-card p-8 sm:p-12 mb-10 print:border-none print:p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-6 mb-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+              <span className="eyebrow text-[var(--brand)]">
                 Fulfillment Protocol
               </span>
-              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-[var(--text)] tracking-[-0.035em] mt-1">
                 Digital Delivery Policy
               </h1>
-              <p className="text-xs text-[var(--muted)] mt-2">
+              <p className="text-[var(--muted)] mt-2 text-[15px] leading-relaxed">
                 Last updated: <span className="font-semibold text-[var(--text)]">{lastUpdated}</span>
               </p>
             </div>
@@ -54,17 +54,17 @@ export default function DigitalDeliveryPage() {
             </div>
           </div>
 
-          <p className="text-sm text-[var(--muted)] leading-relaxed">
+          <p className="text-[var(--muted)] text-[15px] leading-relaxed">
             All products and services offered on <strong className="text-[var(--text)]">Wefik.world</strong> (WordPress themes, utility plugins, HTML templates, Next.js starters, and All-Access passes) are delivered exclusively in digital electronic format. This policy outlines our automated delivery protocols, timelines, and resolution procedures for payment processors including Razorpay.
           </p>
         </div>
 
         {/* Table of Contents */}
-        <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs mb-12 print:hidden">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text)] mb-3">
+        <div className="cf-card p-6 mb-12 print:hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text)] mb-3">
             Table of Contents
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             {sections.map((s) => (
               <a
                 key={s.id}
@@ -78,9 +78,9 @@ export default function DigitalDeliveryPage() {
         </div>
 
         {/* Content */}
-        <div className="space-y-12 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+        <div className="space-y-12 text-[15px] sm:text-[16px] text-[var(--muted)] leading-[1.75]">
           <section id="electronic-delivery" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               1. Instant Electronic Delivery
             </h2>
             <p>
@@ -89,7 +89,7 @@ export default function DigitalDeliveryPage() {
           </section>
 
           <section id="how-to-access" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               2. How to Access Your Downloads
             </h2>
             <p>You can access your purchased software assets via three concurrent channels:</p>
@@ -107,7 +107,7 @@ export default function DigitalDeliveryPage() {
           </section>
 
           <section id="delivery-timeframe" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               3. Delivery Timeframe &amp; Verification
             </h2>
             <p>
@@ -116,7 +116,7 @@ export default function DigitalDeliveryPage() {
           </section>
 
           <section id="shipping-costs" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               4. Shipping Fees (Zero Physical Delivery)
             </h2>
             <p>
@@ -125,7 +125,7 @@ export default function DigitalDeliveryPage() {
           </section>
 
           <section id="download-issues" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               5. Troubleshooting Failed Downloads
             </h2>
             <p>
@@ -140,7 +140,7 @@ export default function DigitalDeliveryPage() {
           </section>
 
           <section id="license-activation" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               6. License Key Issuance
             </h2>
             <p>
@@ -149,13 +149,13 @@ export default function DigitalDeliveryPage() {
           </section>
 
           <section id="contact" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               7. Delivery Support Desk
             </h2>
             <p>
               For delivery assistance or manual order fulfillment:
             </p>
-            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-xs">
+            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-sm">
               <p><strong>Fulfillment Desk:</strong> Wefik Agency Engineering Support</p>
               <p><strong>Email:</strong> <a href="mailto:hello@wefik.world" className="underline">hello@wefik.world</a></p>
               <p><strong>Direct Line:</strong> <a href="tel:+919609653522" className="underline font-mono">+91 96096 53522</a></p>
@@ -164,10 +164,10 @@ export default function DigitalDeliveryPage() {
           </section>
 
           {/* Legal Disclaimer Required by Section 0 */}
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3 mt-12">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-sm flex items-start gap-3 mt-12">
             <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
             <div>
-              <p className="font-bold">Legal Notice</p>
+              <p className="font-semibold">Legal Notice</p>
               <p className="mt-0.5">
                 Founder must have these reviewed by a lawyer before relying on them. This digital delivery statement fulfills payment gateway merchant standards (Razorpay) and consumer disclosure rules, but requires formal legal review.
               </p>

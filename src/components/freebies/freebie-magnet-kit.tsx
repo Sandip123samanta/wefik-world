@@ -54,7 +54,7 @@ export function FreebieMagnetKit({ productTitle, productSlug }: FreebieMagnetKit
     <div className="cf-card !bg-[var(--surface)] p-6 sm:p-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-deep-green">
+          <span className="text-xs font-semibold uppercase tracking-wider text-deep-green">
             Freebie Magnet & Sharing
           </span>
           <h3 className="text-xl font-medium tracking-[-0.02em] text-ink">Share or Embed on Your Site</h3>
@@ -121,7 +121,7 @@ export function FreebieMagnetKit({ productTitle, productSlug }: FreebieMagnetKit
           <Button
             size="sm"
             onClick={copyBadgeSnippet}
-            className="h-7 px-2.5 rounded-lg text-[11px] bg-[var(--surface-inverted)] hover:opacity-90 text-[var(--text-inverted)] font-semibold gap-1"
+            className="h-7 px-2.5 rounded-lg text-xs bg-[var(--surface-inverted)] hover:opacity-90 text-[var(--text-inverted)] font-semibold gap-1"
           >
             {copiedBadge ? <Check className="w-3 h-3 text-lime" /> : <Copy className="w-3 h-3" />}
             <span>{copiedBadge ? 'Copied HTML' : 'Copy Embed Code'}</span>
@@ -140,7 +140,7 @@ export function FreebieMagnetKit({ productTitle, productSlug }: FreebieMagnetKit
             />
           </div>
 
-          <pre className="text-[11px] font-mono text-slate bg-soft p-2.5 rounded-xl overflow-x-auto w-full border border-border/60">
+          <pre className="text-xs font-mono text-slate bg-soft p-2.5 rounded-xl overflow-x-auto w-full border border-border/60">
             {badgeHtml}
           </pre>
         </div>

@@ -114,7 +114,7 @@ export function ReviewAndLicenseModeration({ initialReviews }: { initialReviews:
                     </div>
                   </div>
                   <p className="text-slate font-medium">&quot;{r.review_text || 'No comment'}&quot;</p>
-                  <span className="text-[11px] text-slate/70">Author: {r.user_email}</span>
+                  <span className="text-xs text-slate/70">Author: {r.user_email}</span>
                 </div>
 
                 <Button

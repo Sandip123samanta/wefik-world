@@ -146,7 +146,7 @@ const PLANS = [
 
 function SectionHeading({ kicker, title, body }: { kicker?: string; title: ReactNode; body?: string }) {
   return (
-    <div className="text-center max-w-3xl mx-auto mb-14">
+    <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
       {kicker && <p className="eyebrow text-[var(--brand)]">{kicker}</p>}
       <h2 className="mt-4 font-display text-[36px] sm:text-[52px] leading-[1.05] font-medium tracking-[-0.035em] text-[var(--text-primary)]">
         {title}
@@ -212,15 +212,15 @@ export default async function HomePage() {
 
           {/* Browse by type */}
           <Frame className="mt-20">
-            <div className="cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="cells grid-cols-2 lg:grid-cols-4">
               {CATEGORY_LINKS.map(({ name, href, blurb, icon: Icon }) => (
-                <Link key={name} href={href} className="group p-7 hover:bg-[var(--surface)] transition-colors">
+                <Link key={name} href={href} className="group p-4 sm:p-7 hover:bg-[var(--surface)] transition-colors">
                   <Icon className="w-5 h-5 text-[var(--text-primary)]" aria-hidden="true" />
-                  <span className="mt-6 flex items-center gap-1.5 text-[17px] font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
+                  <span className="mt-4 sm:mt-6 flex items-center gap-1.5 text-[15px] sm:text-[17px] font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
                     {name}
                     <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   </span>
-                  <span className="mt-2 block text-[15px] leading-relaxed text-[var(--text-secondary)]">{blurb}</span>
+                  <span className="mt-1.5 sm:mt-2 block text-[13px] sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">{blurb}</span>
                 </Link>
               ))}
             </div>
@@ -238,7 +238,7 @@ export default async function HomePage() {
           />
           <Frame>
             <div className="cells grid-cols-1 md:grid-cols-2">
-              <div className="p-8 sm:p-12">
+              <div className="p-6 sm:p-12">
                 <p className="eyebrow text-[var(--text-secondary)]">Typical marketplace</p>
                 <ul className="mt-8 space-y-5">
                   {COMPARE.them.map((item) => (
@@ -249,7 +249,7 @@ export default async function HomePage() {
                   ))}
                 </ul>
               </div>
-              <div className="accent-panel !bg-[var(--primary)] p-8 sm:p-12">
+              <div className="accent-panel !bg-[var(--primary)] p-6 sm:p-12">
                 <p className="eyebrow opacity-70">Wefik World</p>
                 <ul className="mt-8 space-y-5">
                   {COMPARE.us.map((item) => (
@@ -281,12 +281,12 @@ export default async function HomePage() {
           <Frame>
             <ol className="cells grid-cols-1 md:grid-cols-3">
               {STEPS.map(({ n, title, body, icon: Icon }) => (
-                <li key={n} className="p-8 sm:p-10">
+                <li key={n} className="p-6 sm:p-10">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-sm text-[var(--text-secondary)]">{n}</span>
                     <Icon className="w-5 h-5 text-[var(--brand)]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-12 text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">{title}</h3>
+                  <h3 className="mt-6 sm:mt-12 text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">{title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-[var(--text-secondary)]">{body}</p>
                 </li>
               ))}
@@ -304,22 +304,22 @@ export default async function HomePage() {
             body="Start free. Buy a single product when a project needs it, or get everything with All-Access."
           />
           <Frame>
-            <div className="cells grid-cols-1 md:grid-cols-3">
+            <div className="cells grid-flow-col auto-cols-[82%] overflow-x-auto snap-x snap-mandatory md:grid-flow-row md:auto-cols-auto md:grid-cols-3 md:overflow-visible">
               {PLANS.map((plan) => (
                 <div
                   key={plan.name}
-                  className={`p-8 sm:p-10 flex flex-col ${'highlight' in plan && plan.highlight ? '!bg-[var(--surface)]' : ''}`}
+                  className={`snap-start p-6 sm:p-10 flex flex-col ${'highlight' in plan && plan.highlight ? '!bg-[var(--surface)]' : ''}`}
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-xl font-semibold text-[var(--text-primary)]">{plan.name}</h3>
                     {'highlight' in plan && plan.highlight && (
-                      <span className="text-[11px] font-mono uppercase tracking-wide px-2 py-1 rounded-full bg-[var(--primary)] text-[var(--on-primary)]">
+                      <span className="text-xs font-mono uppercase tracking-wide px-2 py-1 rounded-full bg-[var(--primary)] text-[var(--on-primary)]">
                         Best value
                       </span>
                     )}
                   </div>
                   <p className="mt-1 text-sm text-[var(--text-secondary)]">{plan.for}</p>
-                  <p className="mt-8 flex items-baseline gap-1 text-[var(--text-primary)]">
+                  <p className="mt-6 sm:mt-8 flex items-baseline gap-1 text-[var(--text-primary)]">
                     <span
                       className={`text-4xl font-medium tracking-[-0.03em] tabular-nums ${
                         plan.price.startsWith('₹') ? 'font-mono' : ''
@@ -329,7 +329,7 @@ export default async function HomePage() {
                     </span>
                     {plan.unit && <span className="text-sm text-[var(--text-secondary)]">{plan.unit}</span>}
                   </p>
-                  <ul className="mt-8 space-y-3 flex-1">
+                  <ul className="mt-6 sm:mt-8 space-y-3 flex-1">
                     {plan.points.map((pt) => (
                       <li key={pt} className="flex gap-2.5 text-[15px] text-[var(--text-secondary)]">
                         <Check className="w-4 h-4 mt-1 shrink-0 text-[var(--brand)]" aria-hidden="true" />
@@ -410,7 +410,7 @@ export default async function HomePage() {
       {/* 7. FINAL CTA — accent panel */}
       <section className="relative px-2 sm:px-3 py-2 sm:py-3 mb-6">
         <EdgeLines />
-        <div className="accent-panel rounded-[20px] sm:rounded-[28px] px-6 py-24 sm:py-32 text-center">
+        <div className="accent-panel rounded-[20px] sm:rounded-[28px] px-5 py-16 sm:px-6 sm:py-32 text-center">
           <h2 className="mx-auto max-w-[16ch] font-display text-[40px] sm:text-[64px] leading-[1.02] font-medium tracking-[-0.04em]">
             Start with the free stuff
           </h2>

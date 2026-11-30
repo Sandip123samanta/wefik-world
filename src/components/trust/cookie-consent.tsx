@@ -118,59 +118,52 @@ export function CookieConsent() {
 
   return (
     <>
-      {/* Floating Bottom Consent Banner */}
+      {/* Bottom consent banner: slim bar on phones, card on larger screens */}
       <aside
-        aria-label="Cookie Consent Banner"
-        className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-xl z-[90] bg-[var(--surface)]/95 backdrop-blur-md border border-[var(--border)] rounded-2xl shadow-2xl p-4 sm:p-5 animate-in fade-in slide-in-from-bottom-5 duration-300"
+        aria-label="Cookie consent"
+        className="fixed bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-md z-[90] rounded-[12px] border border-[var(--rail-strong)] bg-[var(--bg)]/95 backdrop-blur-md shadow-2xl p-3 sm:p-5 animate-in fade-in slide-in-from-bottom-5 duration-300"
       >
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[var(--surface-2)] flex items-center justify-center text-lime border border-[var(--border)] shrink-0 mt-0.5">
-            <Cookie className="w-4 h-4" />
-          </div>
+          <Cookie className="hidden sm:block w-5 h-5 mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden="true" />
 
-          <div className="space-y-2 flex-1">
-            <h3 className="text-xs sm:text-sm font-bold text-[var(--text)]">
-              Privacy & Cookie Preferences (DPDP / GDPR)
-            </h3>
-            <p className="text-[11px] text-[var(--muted)] leading-relaxed">
-              We use strictly necessary cookies to securely maintain your authentication sessions and shopping cart. We request your permission to load analytics and support widgets. Read our{' '}
-              <Link href="/cookies" className="underline text-[var(--text)] hover:text-lime font-medium">
+          <div className="flex-1 min-w-0">
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">Cookies</h3>
+            {/* Short text on phones so the banner never covers the page */}
+            <p className="sm:hidden mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              Necessary cookies keep you signed in. Allow analytics too?{' '}
+              <Link href="/cookies" className="underline text-[var(--text-primary)]">
+                Details
+              </Link>
+            </p>
+            <p className="hidden sm:block mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+              We use necessary cookies to keep you signed in and remember your cart. With your permission we also load
+              analytics and support widgets. Read our{' '}
+              <Link href="/cookies" className="underline text-[var(--text-primary)] hover:text-[var(--brand)]">
                 Cookie Policy
               </Link>{' '}
               and{' '}
-              <Link href="/privacy" className="underline text-[var(--text)] hover:text-lime font-medium">
+              <Link href="/privacy" className="underline text-[var(--text-primary)] hover:text-[var(--brand)]">
                 Privacy Policy
               </Link>
               .
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-2">
-              <Button
-                size="sm"
-                onClick={handleAcceptAll}
-                className="h-9 px-4 rounded-full bg-[var(--surface-inverted)] text-[var(--text-inverted)] hover:opacity-90 text-xs font-semibold"
-              >
-                Accept All
+            <div className="mt-3 flex items-center gap-2">
+              <Button size="sm" variant="outline" onClick={handleAcceptAll} className="flex-1 sm:flex-none h-9 px-4 text-xs font-semibold">
+                Accept all
               </Button>
-
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleRejectNonEssential}
-                className="h-9 px-4 rounded-full bg-[var(--surface-inverted)] text-[var(--text-inverted)] hover:opacity-90 text-xs font-semibold border-0"
-              >
-                Reject Non-Essential
+              <Button size="sm" variant="outline" onClick={handleRejectNonEssential} className="flex-1 sm:flex-none h-9 px-4 text-xs font-semibold">
+                Necessary only
               </Button>
-
-              <Button
-                variant="ghost"
-                size="sm"
+              <button
+                type="button"
                 onClick={() => setIsPreferencesOpen(true)}
-                className="h-8 px-2 text-xs text-[var(--muted)] hover:text-[var(--text)] hover:bg-transparent"
+                className="shrink-0 inline-flex items-center gap-1 h-9 px-2 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5 mr-1" />
-                <span>Customize</span>
-              </Button>
+                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Customize</span>
+                <span className="sr-only sm:hidden">Customize cookies</span>
+              </button>
             </div>
           </div>
         </div>
@@ -178,7 +171,7 @@ export function CookieConsent() {
 
       {/* Preferences Dialog */}
       <Dialog open={isPreferencesOpen} onOpenChange={setIsPreferencesOpen}>
-        <DialogContent className="max-w-md bg-[var(--surface)] text-[var(--text)] border-[var(--border)] p-6 rounded-3xl">
+        <DialogContent className="max-w-md bg-[var(--bg)] text-[var(--text)] border-[var(--rail-strong)] p-6 rounded-[12px]">
           <DialogHeader className="pb-3 border-b border-[var(--border)]">
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="w-5 h-5 text-lime" />
@@ -199,9 +192,9 @@ export function CookieConsent() {
               <div>
                 <div className="flex items-center gap-1.5 font-bold text-[var(--text)]">
                   <span>Strictly Necessary</span>
-                  <span className="text-[10px] text-lime font-mono">Required</span>
+                  <span className="text-xs text-lime font-mono">Required</span>
                 </div>
-                <p className="text-[11px] text-[var(--muted)] mt-0.5">
+                <p className="text-xs text-[var(--muted)] mt-0.5">
                   Supabase auth cookies, cart persistence, and CSRF protection tokens.
                 </p>
               </div>
@@ -214,7 +207,7 @@ export function CookieConsent() {
             <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-start justify-between gap-3">
               <div>
                 <span className="font-bold text-[var(--text)]">Analytics & Performance</span>
-                <p className="text-[11px] text-[var(--muted)] mt-0.5">
+                <p className="text-xs text-[var(--muted)] mt-0.5">
                   PostHog product analytics and anonymous error tracking to fix site bugs.
                 </p>
               </div>
@@ -232,7 +225,7 @@ export function CookieConsent() {
             <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-start justify-between gap-3">
               <div>
                 <span className="font-bold text-[var(--text)]">Live Chat & Support</span>
-                <p className="text-[11px] text-[var(--muted)] mt-0.5">
+                <p className="text-xs text-[var(--muted)] mt-0.5">
                   Tawk.to pre-sales widget and interactive support agent ticketing.
                 </p>
               </div>

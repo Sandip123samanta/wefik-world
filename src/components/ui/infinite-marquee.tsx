@@ -29,7 +29,7 @@ export function InfiniteMarquee() {
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)]" />
             <span className="group-hover:text-[var(--brand)] transition-colors">{item.label}</span>
-            <span className="text-[10px] font-mono text-[var(--text-secondary)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--border)]">
+            <span className="text-xs font-mono text-[var(--text-secondary)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--border)]">
               {item.tag}
             </span>
           </TransitionLink>
@@ -44,7 +44,7 @@ export function InfiniteMarquee() {
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)]" />
             <span className="group-hover:text-[var(--brand)] transition-colors">{item.label}</span>
-            <span className="text-[10px] font-mono text-[var(--text-secondary)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--border)]">
+            <span className="text-xs font-mono text-[var(--text-secondary)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--border)]">
               {item.tag}
             </span>
           </TransitionLink>

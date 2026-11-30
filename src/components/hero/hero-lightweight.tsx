@@ -61,7 +61,7 @@ export function HeroLightweight({ products = [] }: HeroLightweightProps) {
       {/* ── Accent panel ── */}
       <div className="relative px-2 sm:px-3 py-2 sm:py-3">
         <EdgeLines top={false} />
-        <div className="accent-panel rounded-[20px] sm:rounded-[28px] min-h-[560px] sm:min-h-[640px] flex flex-col items-center justify-center text-center px-6 py-24">
+        <div className="accent-panel rounded-[20px] sm:rounded-[28px] min-h-[460px] sm:min-h-[640px] flex flex-col items-center justify-center text-center px-5 py-16 sm:px-6 sm:py-24">
           <p
             data-hero-reveal
             className="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-[var(--on-primary)]/10 text-[13px] font-medium"
@@ -73,7 +73,7 @@ export function HeroLightweight({ products = [] }: HeroLightweightProps) {
           </p>
 
           <h1 data-hero-reveal className="display-xl mt-7 max-w-[17ch]">
-            Tools we built for client work — yours by default
+            Built for our client work. Ready for yours.
           </h1>
 
           <p data-hero-reveal className="mt-6 max-w-[52ch] text-lg sm:text-xl leading-relaxed opacity-80">
@@ -100,13 +100,13 @@ export function HeroLightweight({ products = [] }: HeroLightweightProps) {
       </div>
 
       {/* ── Facts row: hairline cells with corner nodes ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-24">
         <Frame>
           <ul className="cells grid-cols-1 md:grid-cols-3">
             {FACTS.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="p-7 sm:p-8">
+              <li key={title} className="p-5 sm:p-8">
                 <Icon className="w-5 h-5 text-[var(--text-primary)]" aria-hidden="true" />
-                <h2 className="mt-6 text-[17px] font-semibold text-[var(--text-primary)]">{title}</h2>
+                <h2 className="mt-4 sm:mt-6 text-[17px] font-semibold text-[var(--text-primary)]">{title}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)]">{body}</p>
               </li>
             ))}

@@ -223,7 +223,7 @@ export function MembershipPricingCards({ plans }: MembershipPricingCardsProps) {
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-[19px] font-medium text-[var(--text-primary)]">{tier.name}</h3>
                 {'badge' in tier && tier.badge && (
-                  <span className="shrink-0 inline-flex items-center gap-1 h-6 px-2 rounded-full bg-[var(--primary)] text-[var(--on-primary)] text-[11px] font-semibold">
+                  <span className="shrink-0 inline-flex items-center gap-1 h-6 px-2 rounded-full bg-[var(--primary)] text-[var(--on-primary)] text-xs font-semibold">
                     <Sparkles className="w-3 h-3" aria-hidden="true" />
                     {tier.badge}
                   </span>

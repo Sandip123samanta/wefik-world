@@ -115,7 +115,7 @@ export default async function OrderReceiptPage({ params }: OrderReceiptPageProps
       </div>
 
       {/* Official Tax Invoice Container */}
-      <div className="p-8 sm:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md print:shadow-none print:border-none print:p-0 print:bg-[var(--surface)] print:text-black">
+      <div className="cf-card p-8 sm:p-10 print:shadow-none print:border-none print:p-0 print:bg-[var(--surface)] print:text-black">
         {/* Receipt Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-6 border-b border-[var(--border)]">
           <div>
@@ -142,14 +142,14 @@ export default async function OrderReceiptPage({ params }: OrderReceiptPageProps
         {/* Bill To & Payment Info */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6 border-b border-[var(--border)] text-xs">
           <div>
-            <h5 className="font-bold text-slate print:text-gray-600 uppercase tracking-wider text-[10px] mb-1">
+            <h5 className="font-bold text-slate print:text-gray-600 uppercase tracking-wider text-xs mb-1">
               Billed To
             </h5>
             <p className="font-bold text-[var(--text)] print:text-black text-sm">{customerName}</p>
             <p className="text-slate print:text-gray-600">{user.email}</p>
           </div>
           <div className="sm:text-right">
-            <h5 className="font-bold text-slate print:text-gray-600 uppercase tracking-wider text-[10px] mb-1">
+            <h5 className="font-bold text-slate print:text-gray-600 uppercase tracking-wider text-xs mb-1">
               Payment Reference
             </h5>
             <p className="font-mono font-medium text-[var(--text)] print:text-black">
@@ -220,7 +220,7 @@ export default async function OrderReceiptPage({ params }: OrderReceiptPageProps
         {/* Issued License Keys */}
         {licenses && licenses.length > 0 && (
           <div className="py-6 border-b border-[var(--border)]">
-            <h5 className="font-bold text-slate print:text-gray-600 uppercase tracking-wider text-[10px] mb-3">
+            <h5 className="font-bold text-slate print:text-gray-600 uppercase tracking-wider text-xs mb-3">
               Generated License Keys
             </h5>
             <div className="space-y-2">
@@ -230,7 +230,7 @@ export default async function OrderReceiptPage({ params }: OrderReceiptPageProps
                   className="p-3 rounded-xl bg-[var(--surface-2)] print:bg-gray-100 flex items-center justify-between text-xs font-mono"
                 >
                   <span className="text-[var(--text)] print:text-black font-semibold">{lic.license_key}</span>
-                  <span className="text-slate print:text-gray-600 capitalize text-[11px]">
+                  <span className="text-slate print:text-gray-600 capitalize text-xs">
                     {lic.product?.title} ({lic.license_type})
                   </span>
                 </div>
@@ -240,7 +240,7 @@ export default async function OrderReceiptPage({ params }: OrderReceiptPageProps
         )}
 
         {/* Footer Note */}
-        <div className="pt-6 text-center text-slate print:text-gray-500 text-[11px] leading-relaxed">
+        <div className="pt-6 text-center text-slate print:text-gray-500 text-xs leading-relaxed">
           <p>Thank you for choosing wefik.world! All digital assets are backed by our Commercial License.</p>
           <p className="mt-1">
             Need support or custom integrations? Contact our engineering team at <a href="mailto:support@wefik.world" className="text-deep-green hover:underline">support@wefik.world</a>.

@@ -25,7 +25,7 @@ export function CompareDock() {
           <p className="text-xs font-bold text-[var(--text)]">
             Compare ({compareItems.length}/3)
           </p>
-          <p className="text-[10px] text-[var(--muted)]">Side-by-side technical specs</p>
+          <p className="text-xs text-[var(--muted)]">Side-by-side technical specs</p>
         </div>
 
         {/* Thumbnail items */}
@@ -60,7 +60,7 @@ export function CompareDock() {
           {Array.from({ length: 3 - compareItems.length }).map((_, idx) => (
             <div
               key={`empty-${idx}`}
-              className="w-10 h-10 rounded-lg border border-dashed border-[var(--border)] bg-[var(--surface-2)]/50 hidden md:flex items-center justify-center text-[var(--muted)] text-[10px]"
+              className="w-10 h-10 rounded-lg border border-dashed border-[var(--border)] bg-[var(--surface-2)]/50 hidden md:flex items-center justify-center text-[var(--muted)] text-xs"
             >
               +
             </div>

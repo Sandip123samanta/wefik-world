@@ -13,11 +13,11 @@ export function HeroPoster() {
 
       {/* Top Floating Badges */}
       <div className="relative z-10 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime/20 text-lime text-[11px] font-semibold border border-lime/30 backdrop-blur-md">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime/20 text-lime text-xs font-semibold border border-lime/30 backdrop-blur-md">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Next-Gen Gutenberg FSE & Clean CSS</span>
         </span>
-        <span className="text-[10px] font-mono text-slate-400 bg-white/5 px-2 py-1 rounded-lg border border-white/10">
+        <span className="text-xs font-mono text-slate-400 bg-white/5 px-2 py-1 rounded-lg border border-white/10">
           Core Web Vitals: 100/100
         </span>
       </div>
@@ -34,12 +34,12 @@ export function HeroPoster() {
         <div className="relative w-72 sm:w-96 p-5 sm:p-6 rounded-2xl bg-[#202124]/90 border border-lime/40 backdrop-blur-xl shadow-2xl shadow-lime/10 space-y-3">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-lime text-ink flex items-center justify-center font-semibold text-xs">
+              <div className="w-7 h-7 rounded-lg bg-lime text-[var(--on-primary)] flex items-center justify-center font-semibold text-xs">
                 W
               </div>
               <div>
                 <span className="font-bold text-xs text-white block">Wefik FSE Starter</span>
-                <span className="text-[10px] text-slate-400 font-mono">v1.2.0 • Gutenberg Native</span>
+                <span className="text-xs text-slate-400 font-mono">v1.2.0 • Gutenberg Native</span>
               </div>
             </div>
             <span className="text-xs font-mono font-semibold text-lime">₹999</span>
@@ -49,7 +49,7 @@ export function HeroPoster() {
             Engineered with zero page builder bloat. Achieves sub-second LCP and flawless mobile interactivity.
           </p>
 
-          <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono pt-1">
+          <div className="flex items-center justify-between text-xs text-slate-400 font-mono pt-1">
             <span className="text-deep-green-light font-bold flex items-center gap-1">
               <Zap className="w-3 h-3 text-lime" /> Single & Unlimited Licenses
             </span>

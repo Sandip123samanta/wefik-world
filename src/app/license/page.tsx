@@ -39,16 +39,16 @@ export default function LicensePage() {
         </nav>
 
         {/* Header */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-[var(--border)] shadow-xs mb-10 print:border-none print:p-0">
+        <div className="cf-card p-8 sm:p-12 mb-10 print:border-none print:p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-6 mb-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+              <span className="eyebrow text-[var(--brand)]">
                 Commercial Software Agreement
               </span>
-              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-[var(--text)] tracking-[-0.035em] mt-1">
                 License Agreement (EULA)
               </h1>
-              <p className="text-xs text-[var(--muted)] mt-2">
+              <p className="text-[var(--muted)] mt-2 text-[15px] leading-relaxed">
                 Last updated: <span className="font-semibold text-[var(--text)]">{lastUpdated}</span>
               </p>
             </div>
@@ -57,23 +57,23 @@ export default function LicensePage() {
             </div>
           </div>
 
-          <p className="text-sm text-[var(--muted)] leading-relaxed">
+          <p className="text-[var(--muted)] text-[15px] leading-relaxed">
             This End User License Agreement (&ldquo;Agreement&rdquo;) is a legal contract between you (the &ldquo;Licensee&rdquo;) and <strong className="text-[var(--text)]">Wefik Agency</strong> (the &ldquo;Licensor&rdquo;) governing the commercial use of digital assets, including WordPress themes, plugins, HTML templates, Next.js starters, and code snippets acquired through <strong className="text-[var(--text)]">Wefik.world</strong>.
           </p>
         </div>
 
         {/* Comparison Table */}
-        <div className="bg-[var(--surface)] rounded-3xl p-6 sm:p-8 border border-[var(--border)] shadow-xs mb-10 overflow-x-auto print:border print:p-4">
-          <h2 className="text-base font-bold text-[var(--text)] mb-4">
+        <div className="cf-card p-6 sm:p-8 mb-10 overflow-x-auto print:border print:p-4">
+          <h2 className="text-base font-semibold text-[var(--text)] mb-4">
             Commercial License Rights Comparison
           </h2>
 
-          <table className="w-full text-left text-xs border-collapse">
+          <table className="w-full text-left text-sm border-collapse">
             <thead>
               <tr className="border-b border-[var(--border)] text-[var(--muted)] uppercase tracking-wider font-semibold">
                 <th className="py-3 pr-4">Permission / Right</th>
                 <th className="py-3 px-4 text-center">Single-Site</th>
-                <th className="py-3 px-4 text-center bg-lime/10 text-deep-green font-bold rounded-t-xl">
+                <th className="py-3 px-4 text-center bg-lime/10 text-deep-green font-semibold rounded-t-xl">
                   Unlimited-Site
                 </th>
                 <th className="py-3 pl-4 text-center">All-Access Pass</th>
@@ -83,8 +83,8 @@ export default function LicensePage() {
               <tr>
                 <td className="py-3 pr-4 font-medium">Production Website Deployments</td>
                 <td className="py-3 px-4 text-center font-mono">1 Domain</td>
-                <td className="py-3 px-4 text-center bg-lime/10 font-bold text-deep-green">Unlimited</td>
-                <td className="py-3 pl-4 text-center font-bold text-deep-green">Unlimited</td>
+                <td className="py-3 px-4 text-center bg-lime/10 font-semibold text-deep-green">Unlimited</td>
+                <td className="py-3 pl-4 text-center font-semibold text-deep-green">Unlimited</td>
               </tr>
               <tr>
                 <td className="py-3 pr-4 font-medium">Local &amp; Staging Environments</td>
@@ -127,11 +127,11 @@ export default function LicensePage() {
         </div>
 
         {/* Table of Contents */}
-        <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs mb-12 print:hidden">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text)] mb-3">
+        <div className="cf-card p-6 mb-12 print:hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text)] mb-3">
             Table of Contents
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             {sections.map((s) => (
               <a
                 key={s.id}
@@ -145,9 +145,9 @@ export default function LicensePage() {
         </div>
 
         {/* Full Agreement Text */}
-        <div className="space-y-12 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+        <div className="space-y-12 text-[15px] sm:text-[16px] text-[var(--muted)] leading-[1.75]">
           <section id="grant" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               1. Grant of License
             </h2>
             <p>
@@ -156,7 +156,7 @@ export default function LicensePage() {
           </section>
 
           <section id="single-site" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               2. Single-Site License Scope
             </h2>
             <p>
@@ -170,7 +170,7 @@ export default function LicensePage() {
           </section>
 
           <section id="unlimited-site" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               3. Unlimited-Site License Scope
             </h2>
             <p>
@@ -183,7 +183,7 @@ export default function LicensePage() {
           </section>
 
           <section id="membership-scope" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               4. Membership License Terms
             </h2>
             <p>
@@ -195,7 +195,7 @@ export default function LicensePage() {
           </section>
 
           <section id="client-handoff" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               5. Client Projects &amp; Billing Rights
             </h2>
             <p>
@@ -207,7 +207,7 @@ export default function LicensePage() {
           </section>
 
           <section id="modifications" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               6. Source Code Modification
             </h2>
             <p>
@@ -216,7 +216,7 @@ export default function LicensePage() {
           </section>
 
           <section id="prohibitions" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               7. Prohibitions &amp; Redistribution Ban
             </h2>
             <p>The following actions represent serious copyright infringement and are strictly prohibited:</p>
@@ -228,7 +228,7 @@ export default function LicensePage() {
           </section>
 
           <section id="updates-support" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               8. Product Updates &amp; Technical Support
             </h2>
             <p>
@@ -237,7 +237,7 @@ export default function LicensePage() {
           </section>
 
           <section id="termination" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               9. License Revocation &amp; Termination
             </h2>
             <p>
@@ -246,13 +246,13 @@ export default function LicensePage() {
           </section>
 
           <section id="contact" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               10. Licensing Desk Contact
             </h2>
             <p>
               For commercial enterprise licensing, extended SaaS bundling permissions, or license inquiries:
             </p>
-            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-xs">
+            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-sm">
               <p><strong>Licensing Desk:</strong> Wefik Agency</p>
               <p><strong>Email:</strong> <a href="mailto:hello@wefik.world" className="underline">hello@wefik.world</a></p>
               <p><strong>Direct Telephone:</strong> <a href="tel:+919609653522" className="underline font-mono">+91 96096 53522</a></p>
@@ -260,10 +260,10 @@ export default function LicensePage() {
           </section>
 
           {/* Legal Disclaimer Required by Section 0 */}
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3 mt-12">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-sm flex items-start gap-3 mt-12">
             <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
             <div>
-              <p className="font-bold">Legal Notice</p>
+              <p className="font-semibold">Legal Notice</p>
               <p className="mt-0.5">
                 Founder must have these reviewed by a lawyer before relying on them. This commercial software license agreement must be validated by intellectual property counsel for full jurisdictional enforcement.
               </p>

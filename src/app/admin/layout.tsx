@@ -33,14 +33,14 @@ export default async function AdminLayout({
           <div className="px-2">
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full bg-lime animate-pulse" />
-              <p className="text-[10px] font-bold uppercase tracking-wider text-lime">
+              <p className="text-xs font-bold uppercase tracking-wider text-lime">
                 Admin Console
               </p>
             </div>
             <p className="text-sm font-semibold text-white truncate">
               {user.profile?.full_name || 'System Admin'}
             </p>
-            <p className="text-[11px] text-slate-300 truncate">{user.email}</p>
+            <p className="text-xs text-slate-300 truncate">{user.email}</p>
           </div>
 
           <nav className="space-y-1">

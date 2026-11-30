@@ -81,7 +81,7 @@ function CodeBlock({ children }: { children: React.ReactNode }) {
               ? 'Failed to copy code'
               : 'Copy code to clipboard'
           }
-          className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--surface-2)] hover:bg-[var(--border)] text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium bg-[var(--surface-2)] hover:bg-[var(--border)] text-[var(--text-primary)] transition-colors cursor-pointer"
         >
           {copyStatus === 'copied' ? (
             <>
@@ -179,7 +179,7 @@ export function ProductMarkdownDocs({ content }: ProductMarkdownDocsProps) {
           pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
           code: ({ className, children, ...props }) => (
             <code
-              className={`px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--text-primary)] font-mono text-[11px] border border-[var(--border)] ${
+              className={`px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--text-primary)] font-mono text-xs border border-[var(--border)] ${
                 className || ''
               }`.trim()}
               {...props}

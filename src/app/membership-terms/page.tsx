@@ -36,16 +36,16 @@ export default function MembershipTermsPage() {
         </nav>
 
         {/* Header */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-[var(--border)] shadow-xs mb-10 print:border-none print:p-0">
+        <div className="cf-card p-8 sm:p-12 mb-10 print:border-none print:p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-6 mb-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+              <span className="eyebrow text-[var(--brand)]">
                 Subscription &amp; Pass Agreement
               </span>
-              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-[var(--text)] tracking-[-0.035em] mt-1">
                 Membership Terms
               </h1>
-              <p className="text-xs text-[var(--muted)] mt-2">
+              <p className="text-[var(--muted)] mt-2 text-[15px] leading-relaxed">
                 Last updated: <span className="font-semibold text-[var(--text)]">{lastUpdated}</span>
               </p>
             </div>
@@ -54,17 +54,17 @@ export default function MembershipTermsPage() {
             </div>
           </div>
 
-          <p className="text-sm text-[var(--muted)] leading-relaxed">
+          <p className="text-[var(--muted)] text-[15px] leading-relaxed">
             These Membership Terms govern your participation in the <strong className="text-[var(--text)]">Wefik.world All-Access Membership</strong> programs. They supplement our general <Link href="/terms" className="underline font-semibold">Terms &amp; Conditions</Link> and <Link href="/license" className="underline font-semibold">License Agreement</Link>, specifying the rules governing recurring billing, no-friction cancellations, and your perpetual usage rights.
           </p>
         </div>
 
         {/* Table of Contents */}
-        <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs mb-12 print:hidden">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text)] mb-3">
+        <div className="cf-card p-6 mb-12 print:hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text)] mb-3">
             Table of Contents
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             {sections.map((s) => (
               <a
                 key={s.id}
@@ -78,27 +78,27 @@ export default function MembershipTermsPage() {
         </div>
 
         {/* Terms Content */}
-        <div className="space-y-12 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+        <div className="space-y-12 text-[15px] sm:text-[16px] text-[var(--muted)] leading-[1.75]">
           <section id="overview" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               1. Membership Overview &amp; Plans
             </h2>
             <p>
               We provide two All-Access options designed for professional freelancers and digital agencies:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Monthly Plan</span>
-                <p className="text-base font-bold text-[var(--text)]">All-Access Monthly (₹999 / mo)</p>
-                <p className="text-xs text-[var(--muted)]">
+              <div className="cf-card p-5 bg-[var(--surface-2)] space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Monthly Plan</span>
+                <p className="text-base font-semibold text-[var(--text)]">All-Access Monthly (₹999 / mo)</p>
+                <p className="text-[var(--muted)] text-[15px] leading-relaxed">
                   Billed automatically every 30 days. Includes complete catalog access, new monthly releases, unlimited commercial client project deployments, and priority email support.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-deep-green">Perpetual Deal</span>
-                <p className="text-base font-bold text-[var(--text)]">Lifetime Deal (₹9,999 One-Time)</p>
-                <p className="text-xs text-[var(--muted)]">
+              <div className="cf-card p-5 bg-[var(--surface-2)] space-y-2">
+                <span className="eyebrow text-[var(--brand)]">Perpetual Deal</span>
+                <p className="text-base font-semibold text-[var(--text)]">Lifetime Deal (₹9,999 One-Time)</p>
+                <p className="text-[var(--muted)] text-[15px] leading-relaxed">
                   Single one-time payment. Grants perpetual access to all current and future releases forever, with zero recurring charges or annual renewal fees.
                 </p>
               </div>
@@ -106,7 +106,7 @@ export default function MembershipTermsPage() {
           </section>
 
           <section id="billing" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               2. Billing Cycles &amp; Automatic Renewal
             </h2>
             <p>
@@ -118,25 +118,25 @@ export default function MembershipTermsPage() {
           </section>
 
           <section id="cancellation" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               3. Cancellation Policy (End-of-Period)
             </h2>
             <p>
               You can cancel your All-Access Monthly subscription at any time directly through your <Link href="/account/membership" className="underline font-semibold text-[var(--text)]">Account Membership</Link> tab with <strong className="text-[var(--text)]">one click and zero phone calls, surveys, or retention hurdles</strong>.
             </p>
             <div className="p-4 rounded-xl bg-lime/10 border border-lime/30 text-ink dark:text-lime-200">
-              <p className="font-bold">Cancellation Rule: Effective at End of Current Period</p>
-              <p className="text-xs opacity-90 mt-1">
+              <p className="font-semibold">Cancellation Rule: Effective at End of Current Period</p>
+              <p className="opacity-90 mt-1 text-[15px] leading-relaxed">
                 When you cancel, your subscription will not renew at the next billing cycle. You retain full All-Access download permissions and support access until the exact end of your current paid billing period (`current_period_end`).
               </p>
             </div>
-            <p className="text-[11px] text-[var(--muted)] italic">
+            <p className="text-[var(--muted)] italic text-[15px] leading-relaxed">
               [FOUNDER: Confirm end-of-period cancellation policy without early termination fees]
             </p>
           </section>
 
           <section id="post-expiry" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               4. Post-Expiry License Rights &amp; Downloads
             </h2>
             <p>
@@ -153,13 +153,13 @@ export default function MembershipTermsPage() {
                 <strong>Already-Downloaded Files:</strong> You may continue using already-downloaded local copies in accordance with the standard commercial license for existing projects.
               </li>
             </ul>
-            <p className="text-[11px] text-[var(--muted)] italic">
+            <p className="text-[var(--muted)] italic text-[15px] leading-relaxed">
               [FOUNDER: Confirm post-expiry perpetual license for client sites deployed during active term]
             </p>
           </section>
 
           <section id="fair-use" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               5. Fair Use &amp; Download Automation Limits
             </h2>
             <p>
@@ -173,7 +173,7 @@ export default function MembershipTermsPage() {
           </section>
 
           <section id="upgrades" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               6. Upgrading from Monthly to Lifetime Deal
             </h2>
             <p>
@@ -182,13 +182,13 @@ export default function MembershipTermsPage() {
           </section>
 
           <section id="support" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               7. Member Support Channels
             </h2>
             <p>
               Members receive priority technical support directly from our engineering team:
             </p>
-            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-xs">
+            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-sm">
               <p><strong>Member Helpdesk:</strong> <a href="mailto:hello@wefik.world" className="underline">hello@wefik.world</a></p>
               <p><strong>Phone:</strong> <a href="tel:+919609653522" className="underline font-mono">+91 96096 53522</a> (Mon–Fri, 09:00–18:00 IST)</p>
               <p><strong>Management Portal:</strong> <Link href="/account/membership" className="underline">/account/membership</Link></p>
@@ -196,10 +196,10 @@ export default function MembershipTermsPage() {
           </section>
 
           {/* Legal Disclaimer Required by Section 0 */}
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3 mt-12">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-sm flex items-start gap-3 mt-12">
             <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
             <div>
-              <p className="font-bold">Legal Notice</p>
+              <p className="font-semibold">Legal Notice</p>
               <p className="mt-0.5">
                 Founder must have these reviewed by a lawyer before relying on them. These subscription and recurring membership terms require formal legal counsel review for recurring card mandate compliance under RBI regulations.
               </p>

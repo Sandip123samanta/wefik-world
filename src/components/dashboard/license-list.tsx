@@ -124,7 +124,7 @@ export function LicenseList({ initialLicenses }: { initialLicenses: LicenseItem[
                   {lic.license_type === 'unlimited' ? 'Unlimited Sites License' : 'Single Site License'}
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                  className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
                     lic.status === 'active'
                       ? 'bg-lime/30 text-deep-green'
                       : 'bg-error/10 text-error'
@@ -135,15 +135,15 @@ export function LicenseList({ initialLicenses }: { initialLicenses: LicenseItem[
               </div>
             </div>
 
-            <span className="text-[11px] text-slate">
+            <span className="text-xs text-slate">
               Issued {new Date(lic.created_at).toLocaleDateString('en-IN')}
             </span>
           </div>
 
           {/* Key Display with Copy */}
-          <div className="bg-soft p-3.5 rounded-2xl border border-border flex items-center justify-between gap-3">
+          <div className="cf-card p-3.5 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <span className="text-[10px] uppercase font-bold text-slate block leading-tight">
+              <span className="text-xs uppercase font-bold text-slate block leading-tight">
                 Cryptographic License Key
               </span>
               <span className="font-mono text-xs sm:text-sm font-semibold text-ink tracking-wider truncate block pt-0.5">
@@ -165,19 +165,19 @@ export function LicenseList({ initialLicenses }: { initialLicenses: LicenseItem[
           </div>
 
           {/* Domain Whitelist Section */}
-          <div className="p-4 rounded-2xl bg-[var(--surface)] border border-border space-y-3 text-xs">
+          <div className="cf-card p-4 space-y-3 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-bold text-ink flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-deep-green" />
                 <span>Authorized Production Domains</span>
               </span>
-              <span className="text-[11px] text-slate">
+              <span className="text-xs text-slate">
                 Activations: {lic.activated_domains.length} / {lic.max_activations}
               </span>
             </div>
 
             {lic.activated_domains.length === 0 ? (
-              <p className="text-[11px] text-slate italic">
+              <p className="text-xs text-slate italic">
                 No domains currently bound. Add your production domain below to activate plugin/theme updates.
               </p>
             ) : (
@@ -185,7 +185,7 @@ export function LicenseList({ initialLicenses }: { initialLicenses: LicenseItem[
                 {lic.activated_domains.map((dom) => (
                   <span
                     key={dom}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-soft border border-border text-ink font-mono text-[11px]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-soft border border-border text-ink font-mono text-xs"
                   >
                     <span>{dom}</span>
                     <button

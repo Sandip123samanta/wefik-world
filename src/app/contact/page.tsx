@@ -57,13 +57,13 @@ export default function ContactPage() {
 
         {/* Header */}
         <div className="max-w-2xl mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+          <span className="eyebrow text-[var(--brand)]">
             Direct Engineering Support
           </span>
-          <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-2 mb-4">
-            Speak Directly with the People Who Built It
+          <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-[var(--text)] tracking-[-0.035em] mt-2 mb-4">
+            Talk directly to the people who built it
           </h1>
-          <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+          <p className="text-[var(--muted)] text-[15px] leading-relaxed">
             Have a question about a theme, plugin, commercial license, or need custom development from{' '}
             <a href="https://wefik.in" target="_blank" rel="noreferrer" className="text-[var(--accent)] underline inline-flex items-center gap-0.5">
               Wefik Agency <ExternalLink className="w-3 h-3" />
@@ -80,12 +80,12 @@ export default function ContactPage() {
 
           {/* Right: Contact Details & Promises */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-5">
-              <h3 className="text-sm font-bold text-[var(--text)] uppercase tracking-wider">
+            <div className="cf-card p-6 space-y-5">
+              <h3 className="text-sm font-semibold text-[var(--text)] uppercase tracking-wider">
                 Support Channels
               </h3>
 
-              <div className="space-y-4 text-xs">
+              <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-lime/10 text-deep-green flex items-center justify-center flex-shrink-0">
                     <Phone className="w-4 h-4" />
@@ -95,7 +95,7 @@ export default function ContactPage() {
                     <a href="tel:+919609653522" className="text-[var(--muted)] hover:text-[var(--text)] font-mono text-sm">
                       +91 96096 53522
                     </a>
-                    <p className="text-[11px] text-[var(--muted)] mt-0.5">Direct line to our technical desk</p>
+                    <p className="text-[var(--muted)] mt-0.5 text-[15px] leading-relaxed">Direct line to our technical desk</p>
                   </div>
                 </div>
 
@@ -108,7 +108,7 @@ export default function ContactPage() {
                     <a href="mailto:hello@wefik.world" className="text-[var(--muted)] hover:text-[var(--text)] text-sm">
                       hello@wefik.world
                     </a>
-                    <p className="text-[11px] text-[var(--muted)] mt-0.5">Monitored during business hours</p>
+                    <p className="text-[var(--muted)] mt-0.5 text-[15px] leading-relaxed">Monitored during business hours</p>
                   </div>
                 </div>
 
@@ -133,15 +133,15 @@ export default function ContactPage() {
                       All tickets and inquiries receive a response from our engineering team{' '}
                       <strong className="text-[var(--text)]">within 1 business day</strong>.
                     </p>
-                    <p className="text-[10px] text-[var(--muted)] mt-0.5">[FOUNDER: Confirm support response SLA promise]</p>
+                    <p className="text-[var(--muted)] mt-0.5 text-[15px] leading-relaxed">[FOUNDER: Confirm support response SLA promise]</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Need Custom Agency Services */}
-            <div className="p-6 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--muted)] space-y-2.5">
-              <div className="flex items-center gap-1.5 text-[var(--text)] font-bold text-sm">
+            <div className="cf-card p-6 bg-[var(--surface-2)] text-sm text-[var(--muted)] space-y-2.5">
+              <div className="flex items-center gap-1.5 text-[var(--text)] font-semibold text-sm">
                 <HelpCircle className="w-4 h-4 text-deep-green" />
                 <span>Need Custom Development?</span>
               </div>

@@ -119,7 +119,7 @@ export default function FAQsPage() {
   const categories = Array.from(new Set(faqs.map((f) => f.category)));
 
   return (
-    <div className="w-full min-h-screen py-16 bg-soft border-b border-border">
+    <div className="w-full min-h-screen py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate mb-6">
@@ -130,13 +130,13 @@ export default function FAQsPage() {
 
         {/* Hero */}
         <div className="text-center mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+          <span className="eyebrow text-[var(--brand)]">
             Help Center & Knowledge Base
           </span>
-          <h1 className="text-3xl sm:text-5xl font-semibold text-ink tracking-tight mt-2 mb-4">
+          <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-ink tracking-[-0.035em] mt-2 mb-4">
             Frequently Asked Questions
           </h1>
-          <p className="text-sm sm:text-base text-slate max-w-2xl mx-auto leading-relaxed">
+          <p className="text-slate max-w-2xl mx-auto text-[15px] leading-relaxed">
             Everything you need to know about our commercial licenses, lifetime updates, payment options, memberships, and code quality standards.
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function FAQsPage() {
         <div className="space-y-10">
           {categories.map((cat) => (
             <div key={cat} className="space-y-4">
-              <h2 className="text-lg font-bold text-ink border-b border-border pb-2 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-ink border-b border-border pb-2 flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-deep-green" />
                 <span>{cat}</span>
               </h2>
@@ -156,15 +156,15 @@ export default function FAQsPage() {
                   .map((faq, idx) => (
                     <details
                       key={idx}
-                      className="group p-5 rounded-2xl bg-[var(--surface)] border border-border shadow-2xs transition-all"
+                      className="cf-card group p-5 shadow-2xs transition-all"
                     >
-                      <summary className="font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between">
+                      <summary className="font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between">
                         <span>{faq.q}</span>
-                        <span className="text-deep-green font-bold text-lg transition-transform group-open:rotate-45">
+                        <span className="text-deep-green font-semibold text-lg transition-transform group-open:rotate-45">
                           +
                         </span>
                       </summary>
-                      <p className="text-xs text-slate mt-3 leading-relaxed">
+                      <p className="text-slate mt-3 text-[15px] leading-relaxed">
                         {faq.a}
                       </p>
                     </details>
@@ -175,12 +175,12 @@ export default function FAQsPage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 p-8 rounded-3xl bg-[var(--surface)] border border-border text-center">
-          <h3 className="text-lg font-bold text-ink mb-1">Still have questions?</h3>
-          <p className="text-xs text-slate mb-6">
+        <div className="cf-card mt-16 p-8 text-center">
+          <h3 className="text-lg font-semibold text-ink mb-1">Still have questions?</h3>
+          <p className="text-slate mb-6 text-[15px] leading-relaxed">
             Our engineering team is ready to answer any custom licensing or technical questions.
           </p>
-          <div className="flex justify-center gap-3">
+          <div className="flex flex-col sm:flex-row justify-center gap-3">
             <Button asChild className="bg-[var(--surface-inverted)] hover:opacity-90 text-[var(--text-inverted)] rounded-xl text-xs h-10 px-6 font-semibold">
               <a href="mailto:support@wefik.world">Contact Engineering Support</a>
             </Button>

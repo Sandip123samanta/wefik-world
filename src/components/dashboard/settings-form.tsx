@@ -148,7 +148,7 @@ export function SettingsForm({ user }: SettingsFormProps) {
                 className="hidden"
               />
             </label>
-            <p className="text-[11px] text-slate mt-1">JPG, PNG, WebP up to 2MB.</p>
+            <p className="text-xs text-slate mt-1">JPG, PNG, WebP up to 2MB.</p>
           </div>
         </div>
 
@@ -173,7 +173,7 @@ export function SettingsForm({ user }: SettingsFormProps) {
             disabled
             className="h-10 text-xs rounded-xl bg-soft text-slate font-mono cursor-not-allowed"
           />
-          <p className="text-[11px] text-slate">
+          <p className="text-xs text-slate">
             Primary email associated with your Supabase auth account and purchases.
           </p>
         </div>
@@ -200,7 +200,7 @@ export function SettingsForm({ user }: SettingsFormProps) {
       <div className="pt-6 border-t border-border space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-ink flex items-center gap-1.5">
+            <h3 className="text-sm font-semibold text-ink flex items-center gap-1.5">
               <Bell className="w-4 h-4 text-deep-green" />
               <span>Web Push Notifications</span>
             </h3>

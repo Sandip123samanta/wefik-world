@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { SafeImage } from '@/components/ui/safe-image';
+import { BlogCover, AuthorAvatar } from '@/components/blog/blog-visuals';
 import { SEED_POSTS } from '@/lib/sanity/seed-posts';
 import { ArrowRight, Clock } from 'lucide-react';
 import { PageHeader } from '@/components/layout/page-header';
@@ -34,13 +34,12 @@ export default function BlogIndexPage() {
                 href={`/blog/${featuredPost.slug}`}
                 className="lg:col-span-7 relative block aspect-[16/10] bg-[var(--surface)] border-b lg:border-b-0 lg:border-r border-dashed border-[var(--rail-strong)] overflow-hidden"
               >
-                <SafeImage
+                <BlogCover
                   src={featuredPost.coverImage}
-                  alt={featuredPost.title}
-                  fill
+                  title={featuredPost.title}
+                  category={featuredPost.category}
                   priority
                   sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </Link>
 
@@ -62,9 +61,7 @@ export default function BlogIndexPage() {
 
                 <div className="mt-8 pt-5 border-t border-dashed border-[var(--rail-strong)] flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="relative w-9 h-9 rounded-full overflow-hidden bg-[var(--surface)] border border-[var(--rail-strong)] shrink-0">
-                      <SafeImage src={featuredPost.author.avatar} alt={featuredPost.author.name} fill className="object-cover" />
-                    </div>
+                    <AuthorAvatar name={featuredPost.author.name} src={featuredPost.author.avatar} />
                     <div className="min-w-0">
                       <span className="block text-sm font-medium text-[var(--text-primary)] truncate">
                         {featuredPost.author.name}
@@ -88,20 +85,15 @@ export default function BlogIndexPage() {
         {/* Recent articles */}
         <div>
           <h2 className="text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] mb-6">Recent articles</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Frame className="cf-tray">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             {remainingPosts.map((post) => (
               <article key={post.id} className="group cf-card cf-card-hover flex flex-col overflow-hidden">
                 <Link
                   href={`/blog/${post.slug}`}
                   className="relative block aspect-[16/9] bg-[var(--surface)] border-b border-dashed border-[var(--rail-strong)] overflow-hidden"
                 >
-                  <SafeImage
-                    src={post.coverImage}
-                    alt={post.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                  <BlogCover src={post.coverImage} title={post.title} category={post.category} sizes="(max-width: 768px) 100vw, 50vw" />
                 </Link>
 
                 <div className="p-6 flex-1">
@@ -132,6 +124,7 @@ export default function BlogIndexPage() {
               </article>
             ))}
           </div>
+          </Frame>
         </div>
       </div>
     </>

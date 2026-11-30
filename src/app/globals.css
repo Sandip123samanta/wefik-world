@@ -177,6 +177,12 @@ p {
   outline-offset: 2px;
 }
 
+/* The search palette input sits inside an already-highlighted dialog; the
+   caret is the focus indicator there, so skip the outline box. */
+[cmdk-input]:focus-visible {
+  outline: none;
+}
+
 /* --- Selection --- */
 ::selection {
   background: var(--primary);
@@ -452,7 +458,12 @@ html[data-preloader="skip"] [data-wefik-preloader] {
 
 /* Section rhythm */
 .section {
-  padding-block: 72px;
+  padding-block: 56px;
+}
+@media (min-width: 640px) {
+  .section {
+    padding-block: 80px;
+  }
 }
 @media (min-width: 1024px) {
   .section {
@@ -594,4 +605,22 @@ details > summary::-webkit-details-marker {
 }
 .cf-table > * + * {
   border-top: 1px solid var(--rail);
+}
+
+/* Footer signature wordmark: cream-to-lime gradient letters that fade into
+   the page edge, with a soft lime glow behind them. */
+.footer-wordmark {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--text-primary) 22%, transparent) 0%,
+    color-mix(in oklab, var(--primary) 85%, transparent) 55%,
+    color-mix(in oklab, var(--primary) 0%, transparent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 36px var(--glow));
+}
+.footer-wordmark-glow {
+  background: radial-gradient(50% 60% at 50% 100%, var(--glow), transparent 70%);
 }

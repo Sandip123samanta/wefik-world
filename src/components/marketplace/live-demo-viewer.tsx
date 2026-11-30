@@ -70,32 +70,32 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
       role="dialog"
       aria-modal="true"
       aria-label={`${product.title} Live Demo Preview`}
-      className="fixed inset-0 z-[100] flex flex-col bg-[#111315] text-white animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex flex-col bg-[var(--bg)] text-[var(--text-primary)] animate-in fade-in duration-200"
     >
       {/* Top Demo Header Bar */}
-      <header className="h-16 px-4 bg-[#181a1d] border-b border-[#282b30] flex items-center justify-between gap-3 shrink-0">
+      <header className="h-16 px-4 bg-[var(--surface)] border-b border-[var(--rail-strong)] flex items-center justify-between gap-3 shrink-0">
         {/* Left: Product Info & Category */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={onClose}
             aria-label="Exit live preview"
-            className="w-9 h-9 rounded-xl bg-[#22252a] hover:bg-[#2e3238] border border-[#343840] flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+            className="w-9 h-9 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-2)] border border-[var(--rail-strong)] flex items-center justify-center text-[var(--text-primary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="truncate">
             <div className="flex items-center gap-2">
-              <h2 className="text-xs sm:text-sm font-bold text-white truncate">
+              <h2 className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] truncate">
                 {product.title}
               </h2>
               {product.category && (
-                <Badge className="bg-[#282b30] text-slate-300 border-0 text-[10px] hidden sm:inline-flex">
+                <Badge className="bg-[var(--surface-2)] text-[var(--text-primary)] border-0 text-xs hidden sm:inline-flex">
                   {product.category.name}
                 </Badge>
               )}
             </div>
-            <p className="text-[10px] text-slate-400 hidden sm:block">
+            <p className="text-xs text-[var(--text-secondary)] hidden sm:block">
               Interactive Live Demo Sandbox
             </p>
           </div>
@@ -103,14 +103,14 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
 
         {/* Center: Device Frame Switcher & URL Bar */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center bg-[#111315] p-1 rounded-xl border border-[#282b30]">
+          <div className="flex items-center bg-[var(--bg)] p-1 rounded-xl border border-[var(--rail-strong)]">
             <button
               onClick={() => setDevice('desktop')}
               aria-label="Desktop preview mode"
               className={`px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all ${
                 device === 'desktop'
-                  ? 'bg-lime text-black font-bold shadow-xs'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-lime text-[var(--on-primary)] font-bold shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Monitor className="w-3.5 h-3.5" />
@@ -122,8 +122,8 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
               aria-label="Tablet preview mode"
               className={`px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all ${
                 device === 'tablet'
-                  ? 'bg-lime text-black font-bold shadow-xs'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-lime text-[var(--on-primary)] font-bold shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Tablet className="w-3.5 h-3.5" />
@@ -135,8 +135,8 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
               aria-label="Mobile phone preview mode"
               className={`px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all ${
                 device === 'mobile'
-                  ? 'bg-lime text-black font-bold shadow-xs'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-lime text-[var(--on-primary)] font-bold shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
@@ -145,16 +145,16 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
           </div>
 
           {/* Simulated URL pill */}
-          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111315] border border-[#282b30] text-[11px] text-slate-400 font-mono">
+          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--rail-strong)] text-xs text-[var(--text-secondary)] font-mono">
             <Lock className="w-3 h-3 text-lime" />
-            <span className="text-slate-300">demo.wefik.world</span>
+            <span className="text-[var(--text-primary)]">demo.wefik.world</span>
             <span>/{product.slug}</span>
           </div>
 
           <button
             onClick={handleReload}
             aria-label="Reload preview"
-            className="w-8 h-8 rounded-lg bg-[#22252a] hover:bg-[#2e3238] flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+            className="w-8 h-8 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -167,7 +167,7 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
               asChild
               variant="outline"
               size="sm"
-              className="h-9 px-3 rounded-xl border-[#343840] text-slate-200 hover:bg-[#282b30] text-xs hidden sm:inline-flex"
+              className="h-9 px-3 rounded-xl border-[var(--rail-strong)] text-[var(--text-primary)] hover:bg-[var(--surface-2)] text-xs hidden sm:inline-flex"
             >
               <a href={product.demo_url} target="_blank" rel="noreferrer">
                 <span>Open New Tab</span>
@@ -179,7 +179,7 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
           <button
             onClick={toggleFullscreen}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-            className="w-9 h-9 rounded-xl bg-[#22252a] hover:bg-[#2e3238] border border-[#343840] hidden sm:flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+            className="w-9 h-9 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-2)] border border-[var(--rail-strong)] hidden sm:flex items-center justify-center text-[var(--text-primary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -187,7 +187,7 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
           <Button
             size="sm"
             onClick={handleAddToCart}
-            className="h-9 px-4 rounded-xl bg-lime hover:bg-lime/90 text-black font-semibold text-xs flex items-center gap-1.5 shadow-md"
+            className="h-9 px-4 rounded-xl bg-lime hover:bg-lime/90 text-[var(--on-primary)] font-semibold text-xs flex items-center gap-1.5 shadow-md"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>
@@ -200,23 +200,23 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
       </header>
 
       {/* Main Preview Canvas Area */}
-      <main className="flex-1 overflow-auto bg-[#0a0b0d] p-2 sm:p-6 flex items-center justify-center">
+      <main className="flex-1 overflow-auto bg-[var(--bg)] p-2 sm:p-6 flex items-center justify-center">
         {!demoUrl ? (
-          <div className="text-center p-8 rounded-2xl bg-[#14161a] border border-[#282b30] max-w-md space-y-2">
-            <p className="text-sm font-semibold text-white">Live demo not available</p>
-            <p className="text-xs text-slate-400">
+          <div className="cf-card text-center p-8 border-[var(--rail-strong)] max-w-md space-y-2">
+            <p className="text-sm font-semibold text-[var(--text-primary)]">Live demo not available</p>
+            <p className="text-xs text-[var(--text-secondary)]">
               No live preview URL has been configured for {product.title}.
             </p>
           </div>
         ) : (
           <>
             {device === 'desktop' && (
-              <div className="w-full h-full max-w-[1400px] bg-[var(--surface)] rounded-2xl overflow-hidden shadow-2xl border border-[#282b30] flex flex-col">
-                <div className="h-7 bg-[#1c1e22] px-3 flex items-center gap-2 border-b border-[#282b30]">
+              <div className="cf-card w-full h-full max-w-[1400px] overflow-hidden border-[var(--rail-strong)] flex flex-col">
+                <div className="h-7 bg-[var(--surface)] px-3 flex items-center gap-2 border-b border-[var(--rail-strong)]">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                   <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
                   <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                  <span className="text-[10px] text-slate-400 font-mono ml-2">Desktop Viewport — 100%</span>
+                  <span className="text-xs text-[var(--text-secondary)] font-mono ml-2">Desktop Viewport — 100%</span>
                 </div>
                 <iframe
                   key={`desktop-${iframeKey}`}
@@ -229,8 +229,8 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
             )}
 
             {device === 'tablet' && (
-              <div className="w-[768px] h-[92%] bg-[#1a1c20] rounded-[36px] p-4 shadow-2xl border-4 border-[#32363e] flex flex-col">
-                <div className="w-12 h-1 bg-[#32363e] rounded-full mx-auto mb-3" />
+              <div className="w-[768px] h-[92%] bg-[var(--surface)] rounded-[36px] p-4 shadow-2xl border-4 border-[var(--rail-strong)] flex flex-col">
+                <div className="w-12 h-1 bg-[var(--surface-2)] rounded-full mx-auto mb-3" />
                 <div className="w-full flex-1 rounded-[24px] overflow-hidden bg-[var(--surface)]">
                   <iframe
                     key={`tablet-${iframeKey}`}
@@ -240,16 +240,16 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
                     sandbox="allow-scripts allow-same-origin allow-forms"
                   />
                 </div>
-                <div className="w-8 h-8 rounded-full border border-[#32363e] mx-auto mt-2" />
+                <div className="w-8 h-8 rounded-full border border-[var(--rail-strong)] mx-auto mt-2" />
               </div>
             )}
 
             {device === 'mobile' && (
-              <div className="w-[375px] h-[95%] max-h-[812px] bg-[#1a1c20] rounded-[48px] p-3.5 shadow-2xl border-4 border-[#32363e] flex flex-col relative">
+              <div className="w-[375px] h-[95%] max-h-[812px] bg-[var(--surface)] rounded-[48px] p-3.5 shadow-2xl border-4 border-[var(--rail-strong)] flex flex-col relative">
                 {/* Speaker & Camera notch */}
-                <div className="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-5 bg-[#0e0f12] rounded-full z-20 flex items-center justify-center gap-2">
-                  <div className="w-8 h-1 bg-[#282b30] rounded-full" />
-                  <div className="w-2 h-2 rounded-full bg-[#1c1e22]" />
+                <div className="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-5 bg-[var(--bg)] rounded-full z-20 flex items-center justify-center gap-2">
+                  <div className="w-8 h-1 bg-[var(--surface-2)] rounded-full" />
+                  <div className="w-2 h-2 rounded-full bg-[var(--surface)]" />
                 </div>
 
                 <div className="w-full flex-1 rounded-[36px] overflow-hidden bg-[var(--surface)] mt-1">
@@ -263,7 +263,7 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
                 </div>
 
                 {/* Home indicator bar */}
-                <div className="w-28 h-1 bg-[#4a505b] rounded-full mx-auto mt-2.5" />
+                <div className="w-28 h-1 bg-[var(--border-strong)] rounded-full mx-auto mt-2.5" />
               </div>
             )}
           </>

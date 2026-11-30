@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { Frame } from '@/components/layout/frame';
+import { toSentenceCase } from '@/lib/sentence-case';
 import { ProductCard } from '@/components/marketplace/product-card';
 import { ProductData } from '@/lib/data/products';
 import { ProgrammaticPageData } from '@/lib/seo/programmatic-data';
@@ -11,6 +13,16 @@ interface ProgrammaticPageViewProps {
   canonicalUrl: string;
   categoryLabel?: string;
 }
+
+/* Only claims the license and FAQ pages actually make. */
+const KEY_FACTS: [string, string][] = [
+  ['License', 'Single-site or unlimited-site, with commercial rights'],
+  ['Updates', 'Included for purchased products, from your dashboard'],
+  ['Code', 'Full source, no page-builder lock-in'],
+  ['Payments', 'INR via Razorpay: UPI, cards, NetBanking'],
+  ['Support', 'Directly from the Wefik team that wrote it'],
+  ['Try first', 'Free products need no payment details'],
+];
 
 export function ProgrammaticPageView({
   data,
@@ -31,200 +43,185 @@ export function ProgrammaticPageView({
   // Fallback to at least 2 real products from catalog if narrow filter produces <2
   const displayProducts = matchingProducts.length >= 1 ? matchingProducts : products.slice(0, 3);
 
+  const title = toSentenceCase(data.h1);
+  const chipClass =
+    'inline-flex items-center h-9 px-4 rounded-full border border-[var(--rail-strong)] text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-2)] hover:text-[var(--brand)] transition-colors';
+  const fixedChips = [
+    { url: '/wordpress-themes', label: 'WordPress themes' },
+    { url: '/wordpress-plugins', label: 'WordPress plugins' },
+    { url: '/html-templates', label: 'HTML templates' },
+    { url: '/bundles', label: 'Bundles' },
+    { url: '/pricing', label: 'All-Access membership' },
+    { url: '/freebies', label: 'Free downloads' },
+  ];
+  // Sibling links never duplicate a fixed chip or each other
+  const seen = new Set(fixedChips.map((c) => c.url));
+  const chips = [...fixedChips];
+  for (const sibling of data.siblingLinks ?? []) {
+    if (!seen.has(sibling.url)) {
+      seen.add(sibling.url);
+      chips.push(sibling);
+    }
+  }
+
   return (
-    <div className="w-full min-h-screen py-12 bg-soft border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-xs text-slate mb-6 flex-wrap">
-          <Link href="/" className="hover:text-ink transition-colors">Home</Link>
-          <span>/</span>
-          {data.parentHub ? (
-            <>
-              <Link href={data.parentHub.url} className="hover:text-ink transition-colors">
-                {data.parentHub.label}
-              </Link>
-              <span>/</span>
-            </>
-          ) : categoryLabel ? (
-            <>
-              <Link href="/marketplace" className="hover:text-ink transition-colors">
-                Marketplace
-              </Link>
-              <span>/</span>
-            </>
-          ) : null}
-          <span className="text-ink font-semibold">{data.h1}</span>
-        </nav>
+    <div className="w-full min-h-screen pb-20">
+      {/* Header */}
+      <header className="relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-sm text-[var(--text-secondary)] flex-wrap">
+            <Link href="/" className="hover:text-[var(--text-primary)] transition-colors">Home</Link>
+            <span aria-hidden="true">/</span>
+            {data.parentHub ? (
+              <>
+                <Link href={data.parentHub.url} className="hover:text-[var(--text-primary)] transition-colors">
+                  {data.parentHub.label}
+                </Link>
+                <span aria-hidden="true">/</span>
+              </>
+            ) : categoryLabel ? (
+              <>
+                <Link href="/marketplace" className="hover:text-[var(--text-primary)] transition-colors">
+                  Marketplace
+                </Link>
+                <span aria-hidden="true">/</span>
+              </>
+            ) : null}
+            <span className="text-[var(--text-primary)] truncate max-w-[40ch]">{title}</span>
+          </nav>
 
-        {/* 1. Header Section */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-border shadow-xs mb-10">
-          <div className="max-w-4xl">
-            <span className="inline-block text-xs font-bold uppercase tracking-wider text-deep-green mb-2 px-3 py-1 rounded-full bg-lime/20">
-              Verified Marketplace Catalog
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-semibold text-ink tracking-tight mb-6">
-              {data.h1}
+          <div className="mt-10 text-center">
+            <p className="eyebrow text-[var(--brand)]">{categoryLabel || 'Guide'}</p>
+            <h1 className="mt-4 mx-auto max-w-4xl font-display text-[36px] sm:text-[56px] leading-[1.04] font-medium tracking-[-0.035em] text-[var(--text-primary)]">
+              {title}
             </h1>
-            <p className="text-sm sm:text-base text-slate leading-relaxed font-normal mb-8">
-              {data.intro}
-            </p>
-
-            {/* AI Key Facts Box */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-soft border border-border">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-ink mb-2">
-                Quick Facts & Key Specifications
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs text-slate">
-                <div>• <strong>License:</strong> Single & Unlimited Commercial</div>
-                <div>• <strong>Performance:</strong> 95+ PageSpeed Guarantee</div>
-                <div>• <strong>Updates:</strong> Free Lifetime Version Access</div>
-                <div>• <strong>Code Quality:</strong> Zero Page-Builder Bloat</div>
-                <div>• <strong>Payments:</strong> Instant UPI & Cards (INR)</div>
-                <div>• <strong>Support:</strong> Direct In-House Engineers</div>
-              </div>
-            </div>
           </div>
+          <p className="mt-8 mx-auto max-w-[68ch] text-[16px] sm:text-[17px] leading-[1.75] text-[var(--text-secondary)]">
+            {data.intro}
+          </p>
         </div>
+      </header>
 
-        {/* 2. Competitor Comparison Table (if applicable) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        {/* Key facts — only what the license and FAQ pages actually promise */}
+        <Frame>
+          <dl className="cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {KEY_FACTS.map(([k, v]) => (
+              <div key={k} className="p-5 sm:p-6">
+                <dt className="eyebrow text-[var(--text-secondary)]">{k}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-[var(--text-primary)]">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Frame>
+
+        {/* Comparison table (if applicable) */}
         {data.competitorComparison && (
-          <div className="bg-[var(--surface)] rounded-3xl p-6 sm:p-8 border border-border shadow-xs mb-10 overflow-x-auto">
-            <div className="mb-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
-                Head-to-Head Analysis
-              </span>
-              <h2 className="text-2xl font-bold text-ink mt-1">
+          <section>
+            <div className="text-center mb-8">
+              <p className="eyebrow text-[var(--brand)]">Side by side</p>
+              <h2 className="mt-3 text-[28px] sm:text-[40px] leading-[1.05] font-medium tracking-[-0.03em] text-[var(--text-primary)]">
                 Wefik.world vs. {data.competitorComparison.competitorName}
               </h2>
             </div>
-
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-border text-slate uppercase tracking-wider font-semibold">
-                  <th className="py-3 pr-4">Evaluation Factor</th>
-                  <th className="py-3 px-4 text-center">{data.competitorComparison.competitorName}</th>
-                  <th className="py-3 px-4 text-center bg-lime/10 text-deep-green font-bold rounded-t-xl">
-                    Wefik.world Alternative
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border text-ink">
-                {data.competitorComparison.comparisonRows.map((row, idx) => (
-                  <tr key={idx}>
-                    <td className="py-3.5 pr-4 font-medium">{row.criteria}</td>
-                    <td className="py-3.5 px-4 text-center text-slate">{row.competitor}</td>
-                    <td className="py-3.5 px-4 text-center bg-lime/10 font-bold text-deep-green">
-                      {row.ourProduct}
-                    </td>
+            <div className="cf-table overflow-x-auto">
+              <table className="w-full text-left text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-[var(--rail)] text-[var(--text-secondary)]">
+                    <th className="py-3.5 px-5 font-medium">What matters</th>
+                    <th className="py-3.5 px-5 font-medium text-center">{data.competitorComparison.competitorName}</th>
+                    <th className="py-3.5 px-5 font-medium text-center text-[var(--brand)]">Wefik.world</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-[var(--rail)]">
+                  {data.competitorComparison.comparisonRows.map((row, idx) => (
+                    <tr key={idx}>
+                      <td className="py-3.5 px-5 font-medium text-[var(--text-primary)]">{row.criteria}</td>
+                      <td className="py-3.5 px-5 text-center text-[var(--text-secondary)]">{row.competitor}</td>
+                      <td className="py-3.5 px-5 text-center text-[var(--text-primary)] bg-[var(--brand-soft)]">{row.ourProduct}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
         )}
 
-        {/* 3. Real Product Catalog Grid */}
-        <div className="mb-14">
-          <div className="flex items-center justify-between mb-6">
+        {/* Products */}
+        <section>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-ink">
-                Recommended Products & Starters ({displayProducts.length})
+              <h2 className="text-[28px] sm:text-[36px] leading-[1.05] font-medium tracking-[-0.03em] text-[var(--text-primary)]">
+                Products
               </h2>
-              <p className="text-xs text-slate mt-1">
-                Live products from our verified catalog with instant downloads.
-              </p>
+              <p className="mt-2 text-[15px] text-[var(--text-secondary)]">From our catalog, with instant downloads.</p>
             </div>
-            <Button asChild variant="outline" size="sm" className="rounded-xl text-xs">
-              <Link href="/marketplace">View Full Catalog</Link>
+            <Button asChild variant="outline" className="h-10 px-5 self-start sm:self-auto">
+              <Link href="/marketplace">Open the marketplace</Link>
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayProducts.map((product) => (
-              <ProductCard key={product.id} {...product} />
-            ))}
-          </div>
-        </div>
+          {displayProducts.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {displayProducts.map((product) => (
+                <ProductCard key={product.id} {...product} />
+              ))}
+            </div>
+          ) : (
+            <Frame className="cf-tray">
+              <div className="cf-card p-10 text-center">
+                <p className="text-lg font-medium text-[var(--text-primary)]">Nothing in this collection yet</p>
+                <p className="mt-2 text-[15px] text-[var(--text-secondary)]">
+                  We publish products here as they are ready. Meanwhile, browse the full catalog or the free downloads.
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+                  <Button asChild variant="primary" className="h-11 px-6">
+                    <Link href="/freebies">Free downloads</Link>
+                  </Button>
+                  <Button asChild variant="outline" className="h-11 px-6">
+                    <Link href="/marketplace">All products</Link>
+                  </Button>
+                </div>
+              </div>
+            </Frame>
+          )}
+        </section>
 
-        {/* 4. Sibling & Internal Linking Module (Quotas: ≥5 Out / ≥3 In) */}
-        <div className="bg-[var(--surface)] rounded-3xl p-6 sm:p-8 border border-border shadow-xs mb-10">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-ink mb-4">
-            Related Collections & Hubs
-          </h3>
+        {/* Related links */}
+        <section>
+          <h2 className="eyebrow text-[var(--text-secondary)] mb-4">Related</h2>
           <div className="flex flex-wrap gap-2">
-            <Link
-              href="/wordpress-themes"
-              className="px-3 py-1.5 rounded-xl bg-soft border border-border text-xs font-semibold text-ink hover:border-deep-green transition-colors"
-            >
-              WordPress Themes
-            </Link>
-            <Link
-              href="/wordpress-plugins"
-              className="px-3 py-1.5 rounded-xl bg-soft border border-border text-xs font-semibold text-ink hover:border-deep-green transition-colors"
-            >
-              WordPress Plugins
-            </Link>
-            <Link
-              href="/html-templates"
-              className="px-3 py-1.5 rounded-xl bg-soft border border-border text-xs font-semibold text-ink hover:border-deep-green transition-colors"
-            >
-              HTML Templates
-            </Link>
-            <Link
-              href="/bundles"
-              className="px-3 py-1.5 rounded-xl bg-soft border border-border text-xs font-semibold text-deep-green hover:border-deep-green transition-colors"
-            >
-              Agency Super-Bundles (60% Off)
-            </Link>
-            <Link
-              href="/pricing"
-              className="px-3 py-1.5 rounded-xl bg-soft border border-border text-xs font-semibold text-ink hover:border-deep-green transition-colors"
-            >
-              All-Access Memberships
-            </Link>
-            <Link
-              href="/freebies"
-              className="px-3 py-1.5 rounded-xl bg-soft border border-border text-xs font-semibold text-ink hover:border-deep-green transition-colors"
-            >
-              100% Free Products
-            </Link>
-            {data.siblingLinks?.map((sibling, idx) => (
-              <Link
-                key={idx}
-                href={sibling.url}
-                className="px-3 py-1.5 rounded-xl bg-soft border border-border text-xs font-semibold text-ink hover:border-deep-green transition-colors"
-              >
-                {sibling.label}
+            {chips.map((c) => (
+              <Link key={c.url} href={c.url} className={chipClass}>
+                {c.label}
               </Link>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* 5. Frequently Asked Questions Section + FAQPage Schema */}
         {data.faqs && data.faqs.length > 0 && (
-          <div className="bg-[var(--surface)] rounded-3xl p-6 sm:p-10 border border-border shadow-xs mb-10">
-            <div className="mb-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
-                Got Questions?
-              </span>
-              <h2 className="text-2xl font-bold text-ink mt-1">Frequently Asked Questions</h2>
+          <section className="max-w-4xl mx-auto w-full">
+            <div className="text-center mb-8">
+              <p className="eyebrow text-[var(--brand)]">Questions</p>
+              <h2 className="mt-3 text-[28px] sm:text-[40px] leading-[1.05] font-medium tracking-[-0.03em] text-[var(--text-primary)]">
+                Frequently asked questions
+              </h2>
             </div>
 
-            <div className="space-y-4">
+            <div className="cf-table">
               {data.faqs.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group p-5 rounded-2xl bg-soft border border-border transition-all"
-                >
-                  <summary className="font-bold text-sm text-ink cursor-pointer list-none flex items-center justify-between">
+                <details key={idx} className="group px-5 sm:px-6 py-5">
+                  <summary className="flex items-center justify-between gap-6 cursor-pointer list-none text-[16px] font-medium text-[var(--text-primary)]">
                     <span>{faq.q}</span>
-                    <span className="text-deep-green font-bold text-lg transition-transform group-open:rotate-45">
+                    <span
+                      className="shrink-0 w-8 h-8 rounded-full border border-[var(--rail-strong)] flex items-center justify-center text-[var(--text-secondary)] transition-transform duration-200 group-open:rotate-45 group-open:bg-[var(--primary)] group-open:text-[var(--on-primary)] group-open:border-transparent"
+                      aria-hidden="true"
+                    >
                       +
                     </span>
                   </summary>
-                  <p className="text-xs text-slate mt-3 leading-relaxed">
-                    {faq.a}
-                  </p>
+                  <p className="mt-3 pr-14 text-[15px] leading-relaxed text-[var(--text-secondary)]">{faq.a}</p>
                 </details>
               ))}
             </div>
@@ -247,7 +244,7 @@ export function ProgrammaticPageView({
                 }),
               }}
             />
-          </div>
+          </section>
         )}
 
         {/* BreadcrumbList JSON-LD */}

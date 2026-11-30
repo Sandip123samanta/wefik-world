@@ -145,7 +145,7 @@ export function CouponAdminManager({ initialCoupons }: { initialCoupons: CouponI
       {/* Coupons List Table */}
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-soft text-slate uppercase text-[10px] font-bold border-y border-border">
+          <thead className="bg-soft text-slate uppercase text-xs font-bold border-y border-border">
             <tr>
               <th className="py-3 px-4">Coupon Code</th>
               <th className="py-3 px-4">Discount</th>
@@ -171,7 +171,7 @@ export function CouponAdminManager({ initialCoupons }: { initialCoupons: CouponI
                 </td>
                 <td className="py-3.5 px-4">
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
                       c.is_active
                         ? 'bg-lime/30 text-deep-green'
                         : 'bg-error/10 text-error'

@@ -56,7 +56,7 @@ export default async function AdminOrdersPage() {
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-soft text-slate uppercase text-[10px] font-bold border-y border-border">
+            <thead className="bg-soft text-slate uppercase text-xs font-bold border-y border-border">
               <tr>
                 <th className="py-3 px-4">Order ID</th>
                 <th className="py-3 px-4">Customer</th>
@@ -75,7 +75,7 @@ export default async function AdminOrdersPage() {
                   </td>
                   <td className="py-3.5 px-4">
                     <span className="font-semibold text-ink block">{order.user?.email || 'Customer'}</span>
-                    <span className="text-[11px] text-slate">{order.user?.full_name || ''}</span>
+                    <span className="text-xs text-slate">{order.user?.full_name || ''}</span>
                   </td>
                   <td className="py-3.5 px-4 text-ink max-w-[180px] truncate">
                     {(order.order_items || []).map((i) => i.product?.title).filter(Boolean).join(', ') || 'Item'}
@@ -83,12 +83,12 @@ export default async function AdminOrdersPage() {
                   <td className="py-3.5 px-4 font-semibold text-ink">
                     ₹{((order.total_amount || 0) / 100).toLocaleString('en-IN')}
                   </td>
-                  <td className="py-3.5 px-4 font-mono text-[11px] text-slate">
+                  <td className="py-3.5 px-4 font-mono text-xs text-slate">
                     {order.razorpay_payment_id || '—'}
                   </td>
                   <td className="py-3.5 px-4">
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
                         order.status === 'paid'
                           ? 'bg-lime/30 text-deep-green'
                           : order.status === 'failed'
@@ -99,7 +99,7 @@ export default async function AdminOrdersPage() {
                       {order.status}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 text-slate text-[11px]">
+                  <td className="py-3.5 px-4 text-slate text-xs">
                     {new Date(order.created_at).toLocaleDateString('en-IN')}
                   </td>
                 </tr>

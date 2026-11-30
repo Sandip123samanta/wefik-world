@@ -52,8 +52,8 @@ export function ContactForm() {
         <div className="w-12 h-12 rounded-full bg-deep-green/10 text-deep-green flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h3 className="text-lg font-bold text-[var(--text)]">Message Delivered</h3>
-        <p className="text-xs text-[var(--muted)] max-w-sm mx-auto leading-relaxed">
+        <h3 className="text-lg font-semibold text-[var(--text)]">Message Delivered</h3>
+        <p className="text-[var(--muted)] max-w-sm mx-auto text-[15px] leading-relaxed">
           Thank you for reaching out to Wefik World. A member of our engineering team will review your message and reply to{' '}
           <strong className="text-[var(--text)]">{email}</strong> within 1 business day.
         </p>

@@ -42,10 +42,10 @@ export default async function PurchasesPage() {
     .returns<DashboardOrder[]>();
 
   return (
-    <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs space-y-6">
+    <div className="cf-card p-6 sm:p-8 space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-border">
         <div>
-          <h1 className="text-xl font-semibold text-ink tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-medium text-ink tracking-[-0.035em] flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-deep-green" />
             <span>Order History & Receipts</span>
           </h1>
@@ -65,7 +65,7 @@ export default async function PurchasesPage() {
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-soft text-slate uppercase text-[10px] font-bold border-y border-border">
+            <thead className="bg-soft text-slate uppercase text-xs font-bold border-y border-border">
               <tr>
                 <th className="py-3 px-4">Order ID</th>
                 <th className="py-3 px-4">Date</th>
@@ -98,7 +98,7 @@ export default async function PurchasesPage() {
                   </td>
                   <td className="py-3.5 px-4">
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
                         order.status === 'paid'
                           ? 'bg-lime/30 text-deep-green'
                           : 'bg-soft text-slate'

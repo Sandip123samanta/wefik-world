@@ -219,7 +219,7 @@ export function Header() {
                     <Search className="w-[18px] h-[18px] shrink-0" />
                     <span className="truncate">Search</span>
                   </span>
-                  <kbd className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline-flex items-center shrink-0 px-1.5 py-0.5 text-[11px] font-mono font-medium bg-[var(--surface-2)] text-[var(--text-primary)] rounded border border-[var(--border)]">
+                  <kbd className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline-flex items-center shrink-0 px-1.5 py-0.5 text-xs font-mono font-medium bg-[var(--surface-2)] text-[var(--text-primary)] rounded border border-[var(--border)]">
                     {shortcutLabel}
                   </kbd>
                 </button>
@@ -247,7 +247,7 @@ export function Header() {
             >
               <ShoppingBag className="w-5 h-5" />
               {totalCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-[var(--brand)] text-[var(--text-on-brand)] text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-[var(--bg)]">
+                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-[var(--brand)] text-[var(--text-on-brand)] text-xs font-bold rounded-full flex items-center justify-center ring-2 ring-[var(--bg)]">
                   {totalCount}
                 </span>
               )}
@@ -279,7 +279,7 @@ export function Header() {
                       <p className="text-xs font-bold text-[var(--text-primary)] truncate">
                         {user.user_metadata?.full_name || 'My Account'}
                       </p>
-                      <p className="text-[11px] text-[var(--text-secondary)] truncate font-mono">{user.email}</p>
+                      <p className="text-xs text-[var(--text-secondary)] truncate font-mono">{user.email}</p>
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
@@ -311,7 +311,7 @@ export function Header() {
 
                   <DropdownMenuSeparator />
                   <div className="px-2 py-2 space-y-1.5" onPointerDown={(e) => e.stopPropagation()}>
-                    <span className="text-[11px] font-medium text-[var(--text-secondary)] block">
+                    <span className="text-xs font-medium text-[var(--text-secondary)] block">
                       Theme
                     </span>
                     <ThemeToggle variant="segmented" className="w-full justify-between" />
@@ -351,27 +351,19 @@ export function Header() {
                 >
                   <Heart className="w-[18px] h-[18px]" />
                   {wishlistCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-[var(--surface-inverted)] text-[var(--text-inverted)] text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-[var(--bg)]">
+                    <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-[var(--surface-inverted)] text-[var(--text-inverted)] text-xs font-bold rounded-full flex items-center justify-center ring-2 ring-[var(--bg)]">
                       {wishlistCount}
                     </span>
                   )}
                 </TransitionLink>
                 <TransitionLink
                   href="/login"
-                  className="px-3 py-2 text-[15px] font-medium text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors whitespace-nowrap"
+                  className="ml-1 inline-flex items-center h-10 px-4 rounded-full border border-[var(--rail-strong)] text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-2)] transition-colors whitespace-nowrap"
                 >
                   Sign in
                 </TransitionLink>
               </div>
             )}
-
-            {/* Primary CTA pill (lg+) */}
-            <TransitionLink
-              href="/freebies"
-              className="hidden lg:inline-flex items-center h-10 px-5 ml-1 rounded-full bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold hover:brightness-105 transition whitespace-nowrap"
-            >
-              Start free
-            </TransitionLink>
 
             {/* Mobile menu button (< lg) */}
             <button

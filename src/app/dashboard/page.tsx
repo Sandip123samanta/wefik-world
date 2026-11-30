@@ -73,12 +73,12 @@ export default async function DashboardOverviewPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="cf-card p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-deep-green">
+          <span className="eyebrow text-[var(--brand)]">
             Customer Dashboard
           </span>
-          <h1 className="text-2xl font-semibold text-ink tracking-tight mt-0.5">
+          <h1 className="text-2xl font-medium text-ink tracking-[-0.035em] mt-0.5">
             Welcome back, {user.profile?.full_name || 'Creator'}!
           </h1>
           <p className="text-xs text-slate mt-1">
@@ -93,29 +93,29 @@ export default async function DashboardOverviewPage() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="p-5 rounded-2xl bg-[var(--surface)] border border-border space-y-2">
+        <div className="cf-card p-5 space-y-2">
           <div className="flex items-center justify-between text-slate">
             <span className="text-xs font-semibold">Active Licenses</span>
             <KeyRound className="w-4 h-4 text-deep-green" />
           </div>
           <p className="text-2xl font-semibold text-ink">{activeLicenses}</p>
-          <Link href="/dashboard/licenses" className="text-[11px] text-deep-green font-semibold hover:underline block">
+          <Link href="/dashboard/licenses" className="text-xs text-deep-green font-semibold hover:underline block">
             View all keys →
           </Link>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[var(--surface)] border border-border space-y-2">
+        <div className="cf-card p-5 space-y-2">
           <div className="flex items-center justify-between text-slate">
             <span className="text-xs font-semibold">Total Downloads</span>
             <Download className="w-4 h-4 text-deep-green" />
           </div>
           <p className="text-2xl font-semibold text-ink">{totalDownloads}</p>
-          <Link href="/dashboard/downloads" className="text-[11px] text-deep-green font-semibold hover:underline block">
+          <Link href="/dashboard/downloads" className="text-xs text-deep-green font-semibold hover:underline block">
             Download files →
           </Link>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[var(--surface)] border border-border space-y-2">
+        <div className="cf-card p-5 space-y-2">
           <div className="flex items-center justify-between text-slate">
             <span className="text-xs font-semibold">Membership</span>
             <Sparkles className="w-4 h-4 text-deep-green" />
@@ -127,25 +127,25 @@ export default async function DashboardOverviewPage() {
                 : 'All-Access Monthly'
               : 'No Active Pass'}
           </p>
-          <Link href="/dashboard/membership" className="text-[11px] text-deep-green font-semibold hover:underline block">
+          <Link href="/dashboard/membership" className="text-xs text-deep-green font-semibold hover:underline block">
             {membership ? 'Manage status →' : 'Upgrade now →'}
           </Link>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[var(--surface)] border border-border space-y-2">
+        <div className="cf-card p-5 space-y-2">
           <div className="flex items-center justify-between text-slate">
             <span className="text-xs font-semibold">Commercial Rights</span>
             <ShieldCheck className="w-4 h-4 text-deep-green" />
           </div>
           <p className="text-xs font-bold text-ink">Verified Client License</p>
-          <span className="text-[11px] text-slate block">GPL & Commercial ready</span>
+          <span className="text-xs text-slate block">GPL & Commercial ready</span>
         </div>
       </div>
 
       {/* Recent Orders Section */}
-      <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs space-y-4">
+      <div className="cf-card p-6 sm:p-8 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-border">
-          <h2 className="text-base font-bold text-ink flex items-center gap-2">
+          <h2 className="text-base font-semibold text-ink flex items-center gap-2">
             <ShoppingBag className="w-4 h-4 text-deep-green" />
             <span>Recent Orders</span>
           </h2>
@@ -169,7 +169,7 @@ export default async function DashboardOverviewPage() {
                   <span className="font-mono text-ink font-bold block">
                     Order #{order.id.slice(0, 8)}
                   </span>
-                  <span className="text-slate text-[11px]">
+                  <span className="text-slate text-xs">
                     {new Date(order.created_at).toLocaleDateString('en-IN', {
                       day: 'numeric',
                       month: 'short',
@@ -183,7 +183,7 @@ export default async function DashboardOverviewPage() {
                     ₹{(order.total_amount / 100).toLocaleString('en-IN')}
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
                       order.status === 'paid'
                         ? 'bg-lime/30 text-deep-green'
                         : 'bg-soft text-slate'

@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Code2, ArrowRight, ExternalLink, Zap, Phone, Mail, Clock, MapPin, Building2, CheckCircle2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
   title: 'About Wefik.world — The Official Digital Marketplace of Wefik',
@@ -62,17 +61,17 @@ export default function AboutPage() {
         </nav>
 
         {/* Hero Section */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-[var(--border)] shadow-xs mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/10 text-deep-green text-xs font-bold border border-lime/30 mb-4">
+        <div className="cf-card p-8 sm:p-12 mb-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/10 text-deep-green text-xs font-semibold border border-lime/30 mb-4">
             <Building2 className="w-3.5 h-3.5" />
             <span>The Official Marketplace of Wefik Agency</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mb-6">
-            Built by Engineers Who Ship Client Work Every Day
+          <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-[var(--text)] tracking-[-0.035em] mb-6">
+            Built by engineers who ship client work every day
           </h1>
 
-          <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed mb-6 font-normal">
+          <p className="text-[var(--muted)] mb-6 font-normal text-[15px] leading-relaxed">
             <strong className="text-[var(--text)]">Wefik.world</strong> is the official digital product marketplace of{' '}
             <a
               href="https://wefik.in"
@@ -85,27 +84,27 @@ export default function AboutPage() {
             , a full-service digital agency whose mission is captured in its founding ethos: <em>&ldquo;Turning Your Ideas into Digital Reality&rdquo;</em> (and <em>&ldquo;Real Life Genie of Your Idea&rdquo;</em>).
           </p>
 
-          <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed mb-6 font-normal">
+          <p className="text-[var(--muted)] mb-6 font-normal text-[15px] leading-relaxed">
             At Wefik Agency, our day-to-day work spans bespoke web design, custom software platforms, mobile applications, Next.js &amp; React engineering, headless Shopify architectures, complex API integrations, branding, and digital growth campaigns. In executing client projects for enterprises and startups, our engineering team repeatedly faced the shortcomings of legacy multi-vendor marketplaces: multi-gigabyte themes bundled with slow visual page builders, abandoned third-party plugins, and customer support that vanished months after purchase.
           </p>
 
-          <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed font-normal">
+          <p className="text-[var(--muted)] font-normal text-[15px] leading-relaxed">
             We built Wefik.world to solve this permanently. Every WordPress theme, performance plugin, HTML template, and full-stack starter in this catalog is single-vendor software: conceived, coded, tested, and maintained in-house by the exact same engineers who build client software at Wefik.
           </p>
         </div>
 
         {/* Single-Vendor vs Multi-Vendor Comparison */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-10 border border-[var(--border)] shadow-xs mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+        <div className="cf-card p-8 sm:p-10 mb-10">
+          <span className="eyebrow text-[var(--brand)]">
             The Single-Vendor Difference
           </span>
           <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--text)] tracking-tight mt-1 mb-6">
             What Single-Vendor Means for You
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-[var(--muted)]">
-            <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-3">
-              <div className="flex items-center gap-2 text-[var(--text)] font-bold text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[15px] leading-relaxed text-[var(--muted)]">
+            <div className="cf-card p-5 bg-[var(--surface-2)] space-y-3">
+              <div className="flex items-center gap-2 text-[var(--text)] font-semibold text-sm">
                 <ShieldCheck className="w-4 h-4 text-deep-green" />
                 <span>One Responsible Team</span>
               </div>
@@ -114,8 +113,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-3">
-              <div className="flex items-center gap-2 text-[var(--text)] font-bold text-sm">
+            <div className="cf-card p-5 bg-[var(--surface-2)] space-y-3">
+              <div className="flex items-center gap-2 text-[var(--text)] font-semibold text-sm">
                 <Zap className="w-4 h-4 text-deep-green" />
                 <span>Production-Tested in the Wild</span>
               </div>
@@ -124,8 +123,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-3">
-              <div className="flex items-center gap-2 text-[var(--text)] font-bold text-sm">
+            <div className="cf-card p-5 bg-[var(--surface-2)] space-y-3">
+              <div className="flex items-center gap-2 text-[var(--text)] font-semibold text-sm">
                 <Code2 className="w-4 h-4 text-deep-green" />
                 <span>Clean Code &amp; Zero Builder Bloat</span>
               </div>
@@ -134,8 +133,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-3">
-              <div className="flex items-center gap-2 text-[var(--text)] font-bold text-sm">
+            <div className="cf-card p-5 bg-[var(--surface-2)] space-y-3">
+              <div className="flex items-center gap-2 text-[var(--text)] font-semibold text-sm">
                 <CheckCircle2 className="w-4 h-4 text-deep-green" />
                 <span>Fair Commercial Rights</span>
               </div>
@@ -147,14 +146,14 @@ export default function AboutPage() {
         </div>
 
         {/* Agency Track Record (Factual Only) */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-10 border border-[var(--border)] shadow-xs mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+        <div className="cf-card p-8 sm:p-10 mb-10">
+          <span className="eyebrow text-[var(--brand)]">
             Agency Track Record
           </span>
           <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--text)] tracking-tight mt-1 mb-4">
             Proven Commercial Experience
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed mb-6">
+          <p className="text-[var(--muted)] mb-6 text-[15px] leading-relaxed">
             Wefik Agency has delivered successful digital platforms, high-converting web applications, and brand identities for diverse commercial and institutional clients. These real client relationships represent our agency track record:
           </p>
 
@@ -170,30 +169,30 @@ export default function AboutPage() {
                 key={client.name}
                 className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-left"
               >
-                <p className="text-xs font-bold text-[var(--text)]">{client.name}</p>
-                <p className="text-[11px] text-[var(--muted)] mt-0.5">{client.type}</p>
+                <p className="font-semibold text-[var(--text)] text-[15px] leading-relaxed">{client.name}</p>
+                <p className="text-[var(--muted)] mt-0.5 text-[15px] leading-relaxed">{client.type}</p>
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-[var(--muted)] mt-4 italic">
+          <p className="text-[var(--muted)] mt-4 italic text-[15px] leading-relaxed">
             Note: Listed entities are client engagements of Wefik Agency (wefik.in), cited strictly as agency track record and not as product reviews.
           </p>
         </div>
 
         {/* Contact Block with Real Facts */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-10 border border-[var(--border)] shadow-xs mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+        <div className="cf-card p-8 sm:p-10 mb-10">
+          <span className="eyebrow text-[var(--brand)]">
             Direct Contact Information
           </span>
-          <h2 className="text-2xl font-bold text-[var(--text)] tracking-tight mt-1 mb-6">
+          <h2 className="text-2xl font-semibold text-[var(--text)] tracking-tight mt-1 mb-6">
             Get in Touch with Our Team
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-[var(--muted)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[15px] leading-relaxed text-[var(--muted)]">
             <div className="flex items-start gap-3">
               <Phone className="w-4 h-4 text-deep-green mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-bold text-[var(--text)]">Telephone</p>
+                <p className="font-semibold text-[var(--text)]">Telephone</p>
                 <a href="tel:+919609653522" className="hover:text-[var(--accent)] font-mono">
                   +91 96096 53522
                 </a>
@@ -203,7 +202,7 @@ export default function AboutPage() {
             <div className="flex items-start gap-3">
               <Mail className="w-4 h-4 text-deep-green mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-bold text-[var(--text)]">Email Inquiries</p>
+                <p className="font-semibold text-[var(--text)]">Email Inquiries</p>
                 <a href="mailto:hello@wefik.world" className="hover:text-[var(--accent)]">
                   hello@wefik.world
                 </a>
@@ -213,7 +212,7 @@ export default function AboutPage() {
             <div className="flex items-start gap-3">
               <Clock className="w-4 h-4 text-deep-green mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-bold text-[var(--text)]">Business Hours</p>
+                <p className="font-semibold text-[var(--text)]">Business Hours</p>
                 <p>Monday through Friday: 09:00 – 18:00 IST</p>
               </div>
             </div>
@@ -221,28 +220,26 @@ export default function AboutPage() {
             <div className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-deep-green mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-bold text-[var(--text)]">Corporate Registered Office</p>
+                <p className="font-semibold text-[var(--text)]">Corporate Registered Office</p>
                 <p>Wefik Agency, West Bengal, India</p>
-                <p className="text-[11px] text-[var(--muted)]">[FOUNDER: Add exact street address and corporate CIN/GSTIN details]</p>
+                <p className="text-[var(--muted)] text-[15px] leading-relaxed">[FOUNDER: Add exact street address and corporate CIN/GSTIN details]</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* CTA */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[var(--surface-inverted)] text-[var(--text-inverted)] flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="accent-panel rounded-[20px] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h3 className="text-xl font-bold">Explore Our Digital Products</h3>
-            <p className="text-xs text-slate-300 mt-1">
-              Browse WordPress themes, speed plugins, HTML starters, and agency toolkits.
-            </p>
+            <h2 className="text-2xl sm:text-[28px] leading-tight font-medium tracking-[-0.02em]">Explore our products</h2>
+            <p className="mt-2 text-[15px] leading-relaxed opacity-80 max-w-xl">WordPress themes and plugins, HTML starters and developer tools, built by the Wefik team.</p>
           </div>
-          <Button asChild className="bg-lime hover:bg-lime/90 text-ink font-bold h-11 px-6 rounded-xl text-xs flex-shrink-0">
-            <Link href="/marketplace" className="inline-flex items-center gap-1.5">
-              <span>Browse Marketplace</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Link href="/marketplace" className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-[var(--on-primary)] text-[var(--primary)] text-sm font-semibold hover:opacity-90 transition-opacity">
+              Browse the marketplace
+              <ArrowRight className="w-4 h-4" />
             </Link>
-          </Button>
+          </div>
         </div>
       </div>
     </div>

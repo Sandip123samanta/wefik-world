@@ -15,6 +15,9 @@
 > - **Type**: headings are Geist 500 with tight tracking (-0.035em), centred section headings. Buttons are pills (`rounded-full`) everywhere.
 > - **Cards (inner pages)**: modelled on the reference pricing tiers. `.cf-card` = 8px corners, 1px **dashed** `--rail-strong` border, page-colour fill; add `.cf-card-hover` for a 2px lime ring on hover. Group related cards in `<Frame className="cf-tray">` (raised surface, 8–12px padding, 8px gaps). Tables and FAQ lists use `.cf-table` (8px hairline box with divided rows).
 > - **Global tokens**: `--radius-xl`/`--radius-2xl` are 8px and `--radius-3xl` 12px; `shadow-xs…lg` are flat (only `shadow-xl/2xl` remain, for overlays). `deep-green` now follows `--brand`, so `text-deep-green` stays readable in dark mode. Buttons are always pills: the Button component ignores `rounded-*` overrides.
+> - **Imagery**: never stock photos. Blog posts without a real cover use `BlogCover` (category in large lime type on the dot grid); authors without a real photo use `AuthorAvatar` initials (`src/components/blog/blog-visuals.tsx`).
+> - **Type floor**: nothing smaller than 12px (`text-xs`) outside decorative illustrations.
+> - **Headlines**: sentence case, Geist 500, tight tracking — on every page, including legal pages.
 > - **Header**: dashed bottom edge (`.rail-h`) matching the rails. Plain text nav with a lime underline for the active page, icon actions, "Sign in" text link and a lime "Start free" pill.
 
 > **v3 "Workbench" update (Nov 2026)** — supersedes the token values in section 1 where they differ.

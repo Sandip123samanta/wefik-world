@@ -18,7 +18,7 @@ const badgeVariants = cva(
         lime:
           "border-lime/40 bg-lime/20 text-deep-green-dark dark:text-lime font-bold",
         solidLime:
-          "border-transparent bg-lime text-[#0a0f0a] font-bold",
+          "border-transparent bg-lime text-[var(--on-primary)] font-bold",
         green:
           "border-deep-green/30 bg-deep-green/15 text-deep-green dark:text-brand font-semibold",
       },

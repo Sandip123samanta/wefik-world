@@ -92,10 +92,10 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
         <div className="w-16 h-16 rounded-full bg-lime/20 text-deep-green flex items-center justify-center mx-auto border border-lime/40">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+        <span className="eyebrow text-[var(--brand)]">
           Payment Confirmed
         </span>
-        <h1 className="text-3xl font-semibold text-ink tracking-tight">
+        <h1 className="text-3xl font-medium text-ink tracking-[-0.035em]">
           Thank you for your purchase!
         </h1>
         <p className="text-xs sm:text-sm text-slate max-w-md mx-auto">
@@ -104,13 +104,13 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
       </div>
 
       {/* Order Meta Card */}
-      <div className="bg-soft p-6 rounded-2xl border border-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs">
+      <div className="cf-card p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs">
         <div>
-          <span className="text-slate uppercase block font-semibold text-[10px]">Order ID</span>
+          <span className="text-slate uppercase block font-semibold text-xs">Order ID</span>
           <span className="font-mono text-ink font-bold">{order.id}</span>
         </div>
         <div>
-          <span className="text-slate uppercase block font-semibold text-[10px]">Date</span>
+          <span className="text-slate uppercase block font-semibold text-xs">Date</span>
           <span className="font-medium text-ink">
             {new Date(order.created_at).toLocaleDateString('en-IN', {
               day: 'numeric',
@@ -120,14 +120,14 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
           </span>
         </div>
         <div>
-          <span className="text-slate uppercase block font-semibold text-[10px]">Amount Paid</span>
+          <span className="text-slate uppercase block font-semibold text-xs">Amount Paid</span>
           <span className="text-base font-semibold text-deep-green">₹{formattedTotal}</span>
         </div>
       </div>
 
       {/* Purchased Items & License Keys */}
-      <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs space-y-6">
-        <h2 className="text-base font-bold text-ink pb-3 border-b border-border flex items-center gap-2">
+      <div className="cf-card p-6 sm:p-8 space-y-6">
+        <h2 className="text-base font-semibold text-ink pb-3 border-b border-border flex items-center gap-2">
           <KeyRound className="w-4 h-4 text-deep-green" />
           <span>Your Products & License Keys</span>
         </h2>
@@ -137,8 +137,8 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
             <div key={item.id} className="pt-6 first:pt-0 space-y-3">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-ink">{item.title}</h3>
-                  <span className="text-[11px] font-semibold text-slate uppercase">
+                  <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
+                  <span className="text-xs font-semibold text-slate uppercase">
                     {item.license_type === 'unlimited' ? 'Unlimited Sites License' : 'Single Site License'}
                   </span>
                 </div>
@@ -162,7 +162,7 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
               {item.license_key && (
                 <div className="bg-soft p-3 rounded-xl border border-border flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="text-[10px] uppercase font-bold text-slate block leading-tight">
+                    <span className="text-xs uppercase font-bold text-slate block leading-tight">
                       License Key
                     </span>
                     <span className="font-mono text-xs font-bold text-ink truncate block">

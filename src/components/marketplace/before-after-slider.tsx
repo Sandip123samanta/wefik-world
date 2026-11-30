@@ -73,7 +73,7 @@ export function BeforeAfterSlider({
         />
 
         {/* After Label Badge */}
-        <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-[var(--surface)]/90 backdrop-blur-md border border-[var(--border)] text-[10px] font-bold text-[var(--accent)] pointer-events-none">
+        <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-[var(--surface)]/90 backdrop-blur-md border border-[var(--border)] text-xs font-bold text-[var(--accent)] pointer-events-none">
           {afterLabel}
         </div>
 
@@ -94,7 +94,7 @@ export function BeforeAfterSlider({
         </div>
 
         {/* Before Label Badge */}
-        <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-[var(--surface)]/90 backdrop-blur-md border border-[var(--border)] text-[10px] font-bold text-[var(--muted)] pointer-events-none">
+        <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-[var(--surface)]/90 backdrop-blur-md border border-[var(--border)] text-xs font-bold text-[var(--muted)] pointer-events-none">
           {beforeLabel}
         </div>
 
@@ -110,7 +110,7 @@ export function BeforeAfterSlider({
       </div>
 
       {/* Accessible range input for screen readers and keyboard navigation */}
-      <div className="flex items-center justify-between text-[11px] text-[var(--muted)]">
+      <div className="flex items-center justify-between text-xs text-[var(--muted)]">
         <span>Slide or use arrow keys to compare layout transformation</span>
         <input
           type="range"

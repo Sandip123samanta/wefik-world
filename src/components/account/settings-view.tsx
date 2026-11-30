@@ -567,7 +567,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl sm:text-2xl font-bold font-display text-[var(--text)]">Profile &amp; Security Settings</h2>
+        <h2 className="text-xl sm:text-2xl font-semibold font-display text-[var(--text)]">Profile &amp; Security Settings</h2>
         <p className="text-xs sm:text-sm text-slate mt-0.5">
           Manage your identity, notification preferences, two-factor authentication, and account sessions.
         </p>
@@ -591,8 +591,8 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
 
         {/* TAB 1: PROFILE */}
         <TabsContent value="profile" className="space-y-6">
-          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-6">
-            <h3 className="text-base font-bold text-[var(--text)] font-display">Personal Identity</h3>
+          <div className="cf-card p-6 sm:p-8 space-y-6">
+            <h3 className="text-base font-semibold text-[var(--text)] font-display">Personal Identity</h3>
 
             {/* Avatar Section */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-[var(--border)]">
@@ -625,7 +625,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                     className="hidden"
                   />
                 </div>
-                <p className="text-[11px] text-slate">
+                <p className="text-xs text-slate">
                   Square image recommended. Max file size: 2MB (JPG, PNG, or WebP). Replaces previous avatar.
                 </p>
               </div>
@@ -641,7 +641,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                   disabled
                   className="bg-[var(--surface-2)] border-[var(--border)] text-slate cursor-not-allowed text-xs"
                 />
-                <span className="text-[10px] text-slate">To modify your primary account email, see the Security tab.</span>
+                <span className="text-xs text-slate">To modify your primary account email, see the Security tab.</span>
               </div>
 
               <div className="space-y-1.5">
@@ -680,9 +680,9 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
 
         {/* TAB 2: NOTIFICATIONS */}
         <TabsContent value="notifications" className="space-y-6">
-          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-6">
+          <div className="cf-card p-6 sm:p-8 space-y-6">
             <div>
-              <h3 className="text-base font-bold text-[var(--text)] font-display">Communication Preferences</h3>
+              <h3 className="text-base font-semibold text-[var(--text)] font-display">Communication Preferences</h3>
               <p className="text-xs text-slate mt-0.5">Control which product and community emails you receive.</p>
             </div>
 
@@ -691,7 +691,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
               <CheckCircle2 className="w-5 h-5 text-deep-green shrink-0 mt-0.5" />
               <div>
                 <h5 className="text-xs font-bold text-[var(--text)]">Security Alerts Are Always On</h5>
-                <p className="text-[11px] text-slate mt-0.5 leading-relaxed">
+                <p className="text-xs text-slate mt-0.5 leading-relaxed">
                   For your protection, critical account notifications (password modifications, 2FA status changes, recovery email updates, and new device logins) cannot be disabled.
                 </p>
               </div>
@@ -701,7 +701,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
               <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
                 <div>
                   <h4 className="text-xs font-bold text-[var(--text)]">Product Release Changelogs</h4>
-                  <p className="text-[11px] text-slate">Get notified when new versions of your purchased themes or plugins release.</p>
+                  <p className="text-xs text-slate">Get notified when new versions of your purchased themes or plugins release.</p>
                 </div>
                 <input
                   type="checkbox"
@@ -714,7 +714,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
               <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
                 <div>
                   <h4 className="text-xs font-bold text-[var(--text)]">The Wefik Journal Newsletter</h4>
-                  <p className="text-[11px] text-slate">Bi-weekly engineering essays on WordPress Full-Site Editing, Web Performance, and Next.js.</p>
+                  <p className="text-xs text-slate">Bi-weekly engineering essays on WordPress Full-Site Editing, Web Performance, and Next.js.</p>
                 </div>
                 <input
                   type="checkbox"
@@ -730,12 +730,12 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
         {/* TAB 3: SECURITY & 2FA */}
         <TabsContent value="security" className="space-y-6">
           {/* Two-Factor Authentication (TOTP) */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
+          <div className="cf-card p-6 sm:p-8 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
               <div>
                 <div className="flex items-center gap-2">
                   <Smartphone className="w-5 h-5 text-deep-green" />
-                  <h3 className="text-base font-bold text-[var(--text)] font-display">Two-Factor Authentication (2FA)</h3>
+                  <h3 className="text-base font-semibold text-[var(--text)] font-display">Two-Factor Authentication (2FA)</h3>
                 </div>
                 <p className="text-xs text-slate mt-0.5">
                   Protect your account with a time-based one-time password (TOTP) from an authenticator app.
@@ -772,7 +772,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
 
             {/* 2FA Enrollment Wizard */}
             {enrolling2FA && qrCodeSvg && (
-              <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-4 animate-in fade-in-50">
+              <div className="cf-card p-5 bg-[var(--surface-2)] space-y-4 animate-in fade-in-50">
                 <div className="flex flex-col md:flex-row items-center gap-6">
                   {/* QR Code Container (white background required for mobile camera contrast) */}
                   <div
@@ -812,7 +812,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-deep-green/5 border border-deep-green/20 text-[11px] text-deep-green">
+                <div className="p-3 rounded-xl bg-deep-green/5 border border-deep-green/20 text-xs text-deep-green">
                   ℹ️ Note: If you lose your phone or authenticator app, your verified recovery email can be used to reset 2FA.
                 </div>
 
@@ -871,7 +871,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
             {hasMfa && disabling2FA && (
               <form onSubmit={handleDisable2FA} className="p-4 rounded-xl bg-[var(--surface-2)] border border-red-500/20 space-y-3">
                 <h5 className="text-xs font-bold text-red-500">Confirm Disabling 2FA</h5>
-                <p className="text-[11px] text-slate">
+                <p className="text-xs text-slate">
                   Enter your current account password and current 6-digit TOTP code to confirm disabling.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -906,10 +906,10 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
           </div>
 
           {/* Recovery Email Management */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
+          <div className="cf-card p-6 sm:p-8 space-y-4">
             <div className="flex items-center gap-2 pb-2">
               <Mail className="w-5 h-5 text-deep-green" />
-              <h3 className="text-base font-bold text-[var(--text)] font-display">Secondary Recovery Email</h3>
+              <h3 className="text-base font-semibold text-[var(--text)] font-display">Secondary Recovery Email</h3>
             </div>
             <p className="text-xs text-slate leading-relaxed max-w-xl">
               Used exclusively to reset your password if you lose primary email access, or to reset 2FA if you lose your authenticator device.
@@ -925,11 +925,11 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                   )}
                   <span className="font-mono text-xs font-semibold text-[var(--text)]">{recoveryEmail}</span>
                   {recoveryVerified ? (
-                    <span className="text-[10px] text-deep-green font-bold bg-deep-green/10 px-2 py-0.5 rounded-full">
+                    <span className="text-xs text-deep-green font-bold bg-deep-green/10 px-2 py-0.5 rounded-full">
                       Verified
                     </span>
                   ) : (
-                    <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded-full">
+                    <span className="text-xs text-amber-600 dark:text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded-full">
                       Pending Verification
                     </span>
                   )}
@@ -1009,7 +1009,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                     <button
                       type="button"
                       onClick={() => setRecoveryOtpStep(false)}
-                      className="text-[11px] text-slate hover:text-[var(--text)] underline"
+                      className="text-xs text-slate hover:text-[var(--text)] underline"
                     >
                       Use a different email
                     </button>
@@ -1020,10 +1020,10 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
           </div>
 
           {/* Password Change Form */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
+          <div className="cf-card p-6 sm:p-8 space-y-4">
             <div className="flex items-center gap-2 pb-2">
               <KeyRound className="w-5 h-5 text-deep-green" />
-              <h3 className="text-base font-bold text-[var(--text)] font-display">Change Account Password</h3>
+              <h3 className="text-base font-semibold text-[var(--text)] font-display">Change Account Password</h3>
             </div>
             <p className="text-xs text-slate leading-relaxed">
               Requires re-authenticating with your current password. Checked against Have I Been Pwned breach records.
@@ -1079,10 +1079,10 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
           </div>
 
           {/* Active Sessions & Devices */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
+          <div className="cf-card p-6 sm:p-8 space-y-4">
             <div className="flex items-center justify-between pb-2">
               <div>
-                <h3 className="text-base font-bold text-[var(--text)] font-display">Active Sessions</h3>
+                <h3 className="text-base font-semibold text-[var(--text)] font-display">Active Sessions</h3>
                 <p className="text-xs text-slate mt-0.5">Manage devices signed in to your account.</p>
               </div>
               <Button
@@ -1103,11 +1103,11 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
                   <span className="w-2 h-2 rounded-full bg-[var(--primary)]" />
                   <span className="text-xs font-bold text-[var(--text)]">Current Session</span>
                 </div>
-                <p className="text-[11px] font-mono text-slate truncate max-w-md mt-1">
+                <p className="text-xs font-mono text-slate truncate max-w-md mt-1">
                   {userAgent || 'Desktop Browser'}
                 </p>
               </div>
-              <span className="text-[11px] font-medium text-deep-green">Active Now</span>
+              <span className="text-xs font-medium text-deep-green">Active Now</span>
             </div>
           </div>
 
@@ -1115,7 +1115,7 @@ export function SettingsView({ initialProfile }: SettingsViewProps) {
           <div className="p-6 sm:p-8 rounded-3xl bg-red-500/5 border border-red-500/20 shadow-xs space-y-4">
             <div className="flex items-center gap-2 text-red-500">
               <AlertTriangle className="w-5 h-5 shrink-0" />
-              <h3 className="text-base font-bold font-display">Danger Zone: Delete Account</h3>
+              <h3 className="text-base font-semibold font-display">Danger Zone: Delete Account</h3>
             </div>
             <p className="text-xs text-slate leading-relaxed max-w-xl">
               Permanently delete your profile and account credentials. Active subscriptions must be cancelled first. Financial order records are retained in anonymized form for mandatory tax and accounting compliance.

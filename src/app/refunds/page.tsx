@@ -36,16 +36,16 @@ export default function RefundsPage() {
         </nav>
 
         {/* Header */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-[var(--border)] shadow-xs mb-10 print:border-none print:p-0">
+        <div className="cf-card p-8 sm:p-12 mb-10 print:border-none print:p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-6 mb-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+              <span className="eyebrow text-[var(--brand)]">
                 Customer Protection
               </span>
-              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-[var(--text)] tracking-[-0.035em] mt-1">
                 Refund Policy
               </h1>
-              <p className="text-xs text-[var(--muted)] mt-2">
+              <p className="text-[var(--muted)] mt-2 text-[15px] leading-relaxed">
                 Last updated: <span className="font-semibold text-[var(--text)]">{lastUpdated}</span>
               </p>
             </div>
@@ -54,17 +54,17 @@ export default function RefundsPage() {
             </div>
           </div>
 
-          <p className="text-sm text-[var(--muted)] leading-relaxed">
+          <p className="text-[var(--muted)] text-[15px] leading-relaxed">
             At <strong className="text-[var(--text)]">Wefik.world</strong>, we believe software commerce should be transparent and fair. Because our products are irrevocable digital assets (source code, WordPress themes, plugins, and web templates) that cannot be &ldquo;returned&rdquo; in the traditional physical sense, we maintain a straightforward, customer-first refund policy designed to protect buyers from defective code while preventing software piracy.
           </p>
         </div>
 
         {/* Table of Contents */}
-        <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs mb-12 print:hidden">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text)] mb-3">
+        <div className="cf-card p-6 mb-12 print:hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text)] mb-3">
             Table of Contents
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             {sections.map((s) => (
               <a
                 key={s.id}
@@ -78,9 +78,9 @@ export default function RefundsPage() {
         </div>
 
         {/* Policy Content */}
-        <div className="space-y-12 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+        <div className="space-y-12 text-[15px] sm:text-[16px] text-[var(--muted)] leading-[1.75]">
           <section id="principle" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               1. The Digital Goods Standard
             </h2>
             <p>
@@ -89,7 +89,7 @@ export default function RefundsPage() {
           </section>
 
           <section id="eligibility" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               2. Eligible Refund Conditions (7-Day Guarantee)
             </h2>
             <p>
@@ -97,32 +97,32 @@ export default function RefundsPage() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-xl bg-lime/10 border border-lime/30 text-ink dark:text-lime-200">
-                <div className="flex items-center gap-2 font-bold mb-1">
+                <div className="flex items-center gap-2 font-semibold mb-1">
                   <CheckCircle2 className="w-4 h-4 text-deep-green dark:text-lime" />
                   <span>Defective or Broken Product</span>
                 </div>
-                <p className="text-xs opacity-90">
+                <p className="opacity-90 text-[15px] leading-relaxed">
                   The product has a reproducible technical bug, fatal error, or broken core feature that our engineering support team cannot resolve within 2 business days of your report.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-lime/10 border border-lime/30 text-ink dark:text-lime-200">
-                <div className="flex items-center gap-2 font-bold mb-1">
+                <div className="flex items-center gap-2 font-semibold mb-1">
                   <CheckCircle2 className="w-4 h-4 text-deep-green dark:text-lime" />
                   <span>Material Description Mismatch</span>
                 </div>
-                <p className="text-xs opacity-90">
+                <p className="opacity-90 text-[15px] leading-relaxed">
                   The delivered product lacks a core feature or functionality explicitly promised in the official product page description.
                 </p>
               </div>
             </div>
-            <p className="text-[11px] text-[var(--muted)] italic mt-2">
+            <p className="text-[var(--muted)] italic mt-2 text-[15px] leading-relaxed">
               [FOUNDER: Confirm 7-day technical defect refund guarantee default]
             </p>
           </section>
 
           <section id="ineligible" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               3. Ineligible Refund Scenarios
             </h2>
             <p>Refunds will <strong className="text-[var(--text)]">not</strong> be granted in the following cases:</p>
@@ -146,7 +146,7 @@ export default function RefundsPage() {
           </section>
 
           <section id="memberships" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               4. All-Access Membership Refund Rules
             </h2>
             <p>Our All-Access Monthly (₹999/mo) and Lifetime Deal (₹9,999) memberships are subject to specific refund terms:</p>
@@ -164,7 +164,7 @@ export default function RefundsPage() {
           </section>
 
           <section id="request-process" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               5. How to Request a Refund
             </h2>
             <p>To initiate a refund request, follow these steps:</p>
@@ -179,7 +179,7 @@ export default function RefundsPage() {
           </section>
 
           <section id="reversal" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               6. Payment Reversal Timelines
             </h2>
             <p>
@@ -191,13 +191,13 @@ export default function RefundsPage() {
           </section>
 
           <section id="contact" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               7. Support &amp; Inquiries
             </h2>
             <p>
               If you have any questions before making a purchase or need technical assistance with an existing order, reach out to our team:
             </p>
-            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-xs">
+            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-sm">
               <p><strong>Support Email:</strong> <a href="mailto:hello@wefik.world" className="underline">hello@wefik.world</a></p>
               <p><strong>Phone:</strong> <a href="tel:+919609653522" className="underline font-mono">+91 96096 53522</a></p>
               <p><strong>Operating Hours:</strong> Monday – Friday, 09:00 – 18:00 IST</p>
@@ -205,10 +205,10 @@ export default function RefundsPage() {
           </section>
 
           {/* Legal Disclaimer Required by Section 0 */}
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3 mt-12">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-sm flex items-start gap-3 mt-12">
             <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
             <div>
-              <p className="font-bold">Legal Notice</p>
+              <p className="font-semibold">Legal Notice</p>
               <p className="mt-0.5">
                 Founder must have these reviewed by a lawyer before relying on them. This refund policy specifies the recommended digital goods standard, but requires formal legal and business sign-off.
               </p>

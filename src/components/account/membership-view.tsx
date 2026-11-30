@@ -55,11 +55,11 @@ export function MembershipView({ membership }: MembershipViewProps) {
   if (!membership || status === 'expired') {
     return (
       <div className="space-y-8">
-        <div className="p-8 sm:p-12 text-center rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
+        <div className="cf-card p-8 sm:p-12 text-center space-y-4">
           <div className="w-14 h-14 rounded-2xl bg-deep-green/10 border border-deep-green/20 flex items-center justify-center text-deep-green mx-auto">
             <Crown className="w-7 h-7" />
           </div>
-          <h3 className="text-xl font-bold font-display text-[var(--text)]">No Active Membership</h3>
+          <h3 className="text-xl font-semibold font-display text-[var(--text)]">No Active Membership</h3>
           <p className="text-xs sm:text-sm text-slate max-w-md mx-auto leading-relaxed">
             Equip your engineering team with unrestricted access to every WordPress theme, plugin, and Next.js starter in our catalog.
           </p>
@@ -74,7 +74,7 @@ export function MembershipView({ membership }: MembershipViewProps) {
 
         {/* Plan Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-4">
+          <div className="cf-card p-6 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase tracking-wider font-bold text-deep-green">Monthly Flex</span>
               <span className="font-mono text-lg font-bold text-[var(--text)]">₹999 / mo</span>
@@ -96,7 +96,7 @@ export function MembershipView({ membership }: MembershipViewProps) {
             </ul>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-deep-green/30 relative overflow-hidden space-y-4">
+          <div className="cf-card p-6 border-deep-green/30 relative overflow-hidden space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase tracking-wider font-bold text-deep-green">Founder Choice</span>
               <span className="font-mono text-lg font-bold text-[var(--text)]">₹9,999 once</span>
@@ -127,7 +127,7 @@ export function MembershipView({ membership }: MembershipViewProps) {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
+      <div className="cf-card p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border)]">
           <div className="flex items-center gap-3">
             <div className="p-3 rounded-2xl bg-deep-green/10 text-deep-green border border-deep-green/20">
@@ -135,11 +135,11 @@ export function MembershipView({ membership }: MembershipViewProps) {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-xl font-bold font-display text-[var(--text)]">
+                <h3 className="text-xl font-semibold font-display text-[var(--text)]">
                   {isLifetime ? 'All-Access Lifetime Deal' : 'All-Access Monthly Plan'}
                 </h3>
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${
+                  className={`text-xs font-bold px-2 py-0.5 rounded-full capitalize ${
                     isCancelled
                       ? 'bg-amber-500/10 text-amber-600'
                       : 'bg-deep-green/10 text-deep-green'
@@ -164,7 +164,7 @@ export function MembershipView({ membership }: MembershipViewProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 border-b border-[var(--border)] text-xs">
           <div>
-            <span className="text-slate uppercase tracking-wider text-[10px] font-semibold block mb-1">
+            <span className="text-slate uppercase tracking-wider text-xs font-semibold block mb-1">
               Member Since
             </span>
             <span className="font-medium text-[var(--text)]">
@@ -176,7 +176,7 @@ export function MembershipView({ membership }: MembershipViewProps) {
             </span>
           </div>
           <div>
-            <span className="text-slate uppercase tracking-wider text-[10px] font-semibold block mb-1">
+            <span className="text-slate uppercase tracking-wider text-xs font-semibold block mb-1">
               {isLifetime ? 'Access Expiration' : isCancelled ? 'Access Valid Until' : 'Next Auto-Renewal'}
             </span>
             <span className="font-medium text-[var(--text)]">

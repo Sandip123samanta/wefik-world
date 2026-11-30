@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
-import { X, LogOut, User as UserIcon, KeyRound, Download, Heart } from 'lucide-react';
+import { X, LogOut, User as UserIcon, KeyRound, Download, Heart, ArrowRight } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
 import { useLenis } from '@/components/providers/smooth-scroll-provider';
 import { usePageTransition } from '@/components/transitions/transition-provider';
@@ -22,10 +22,10 @@ interface FullscreenMenuProps {
 
 const MENU_ITEMS = [
   { title: 'Marketplace', href: '/marketplace', hint: 'Browse themes, plugins, and starters' },
-  { title: 'Bundles', href: '/bundles', hint: 'Curated agency toolkits' },
+  { title: 'Bundles', href: '/bundles', hint: 'Related products packaged together' },
   { title: 'Freebies', href: '/freebies', hint: 'Free themes and plugins' },
-  { title: 'Blog', href: '/blog', hint: 'Engineering guides and benchmarks' },
-  { title: 'Commercial License', href: '/license', hint: 'Single and unlimited site rights' },
+  { title: 'Blog', href: '/blog', hint: 'Guides and lessons from client work' },
+  { title: 'License', href: '/license', hint: 'Single-site and unlimited-site rights' },
   { title: 'Support', href: '/contact', hint: 'Help and contact' },
 ];
 
@@ -120,45 +120,48 @@ export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenM
       className={`fixed inset-0 z-[9990] h-[100dvh] max-h-[100dvh] bg-[var(--bg)] text-[var(--text-primary)] ${isOpen ? 'flex' : 'hidden pointer-events-none'} flex-col justify-between overflow-y-auto px-6 sm:px-10 pt-[calc(1.25rem+env(safe-area-inset-top,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] select-none transition-colors`}
     >
       {/* Top Row */}
-      <div className="flex items-center justify-between border-b border-[var(--border)] pb-4 gap-4">
+      <div className="relative flex items-center justify-between pb-4 gap-4">
+        <span aria-hidden="true" className="rail-h absolute bottom-0 inset-x-0" />
         <Logo size="md" showWordmark={true} />
         <button
           type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="w-10 h-10 rounded-[var(--radius-sm)] bg-[var(--surface-2)] hover:bg-[var(--border)] border border-[var(--border)] flex items-center justify-center text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="w-10 h-10 rounded-full hover:bg-[var(--surface-2)] border border-[var(--rail-strong)] flex items-center justify-center text-[var(--text-primary)] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
       {/* Navigation Links */}
-      <nav aria-label="Mobile Navigation" className="py-6 my-auto space-y-1">
+      <nav aria-label="Mobile Navigation" className="py-4 my-auto divide-y divide-dashed divide-[var(--rail-strong)]">
         {MENU_ITEMS.map((item) => (
           <button
             key={item.href}
             type="button"
             onClick={() => handleLinkClick(item.href)}
-            className="fs-menu-item w-full text-left group flex flex-col py-3 rounded-[var(--radius-sm)] hover:bg-[var(--surface)] px-3 transition-colors cursor-pointer"
+            className="fs-menu-item w-full text-left group flex items-center justify-between gap-4 py-4 px-1 transition-colors cursor-pointer"
           >
-            <span className="text-2xl sm:text-3xl font-display font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
-              {item.title}
+            <span className="flex flex-col">
+              <span className="text-[22px] font-medium tracking-[-0.02em] text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
+                {item.title}
+              </span>
+              <span className="text-[13px] text-[var(--text-secondary)] mt-0.5">{item.hint}</span>
             </span>
-            <span className="text-xs text-[var(--text-secondary)] mt-0.5">
-              {item.hint}
-            </span>
+            <ArrowRight className="w-4 h-4 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--brand)] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
           </button>
         ))}
       </nav>
 
       {/* Account Actions, Wishlist, Theme */}
-      <div className="border-t border-[var(--border)] pt-5 space-y-4">
+      <div className="relative pt-5 space-y-4">
+        <span aria-hidden="true" className="rail-h absolute top-0 inset-x-0" />
         {/* Wishlist + Orders + Downloads row */}
         <div className="grid grid-cols-3 gap-2">
           <button
             type="button"
             onClick={() => handleLinkClick('/dashboard/wishlist')}
-            className="flex items-center gap-2 px-3 py-2.5 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] cursor-pointer"
+            className="flex items-center gap-2 px-3 py-2.5 rounded-[8px] bg-[var(--surface)] border border-dashed border-[var(--rail-strong)] text-sm font-medium justify-center text-[var(--text-primary)] cursor-pointer"
           >
             <Heart className="w-4 h-4 text-[var(--text-secondary)]" />
             <span>Wishlist</span>
@@ -166,7 +169,7 @@ export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenM
           <button
             type="button"
             onClick={() => handleLinkClick('/account/orders')}
-            className="flex items-center gap-2 px-3 py-2.5 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] cursor-pointer"
+            className="flex items-center gap-2 px-3 py-2.5 rounded-[8px] bg-[var(--surface)] border border-dashed border-[var(--rail-strong)] text-sm font-medium justify-center text-[var(--text-primary)] cursor-pointer"
           >
             <KeyRound className="w-4 h-4 text-[var(--text-secondary)]" />
             <span>Orders</span>
@@ -174,7 +177,7 @@ export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenM
           <button
             type="button"
             onClick={() => handleLinkClick('/account/library')}
-            className="flex items-center gap-2 px-3 py-2.5 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] cursor-pointer"
+            className="flex items-center gap-2 px-3 py-2.5 rounded-[8px] bg-[var(--surface)] border border-dashed border-[var(--rail-strong)] text-sm font-medium justify-center text-[var(--text-primary)] cursor-pointer"
           >
             <Download className="w-4 h-4 text-[var(--text-secondary)]" />
             <span>Downloads</span>
@@ -186,7 +189,7 @@ export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenM
             <button
               type="button"
               onClick={() => handleLinkClick('/account')}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] cursor-pointer"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-[8px] bg-[var(--surface)] border border-dashed border-[var(--rail-strong)] text-sm font-medium justify-center text-[var(--text-primary)] cursor-pointer"
             >
               <UserIcon className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>Account</span>
@@ -194,31 +197,21 @@ export function FullscreenMenu({ isOpen, onClose, user, onSignOut }: FullscreenM
             <button
               type="button"
               onClick={() => { onClose(); onSignOut?.(); }}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] text-sm font-medium text-error cursor-pointer"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-[8px] bg-[var(--surface)] border border-dashed border-[var(--rail-strong)] text-sm font-medium justify-center text-error cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span>Sign out</span>
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => handleLinkClick('/login')}
-              className="flex-1 h-10 rounded-[var(--radius-sm)] text-sm font-medium"
-            >
-              Sign in
-            </Button>
-            <Button
-              type="button"
-              variant="primary"
-              onClick={() => handleLinkClick('/signup')}
-              className="flex-1 h-10 rounded-[var(--radius-sm)] text-sm font-semibold"
-            >
-              Create account
-            </Button>
-          </div>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => handleLinkClick('/login')}
+            className="w-full h-11 text-sm font-medium"
+          >
+            Sign in
+          </Button>
         )}
 
         <div className="flex items-center justify-between pt-2">

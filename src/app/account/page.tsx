@@ -86,7 +86,7 @@ export default async function AccountOverviewPage() {
       {/* Membership Status & Stats Card */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Membership Banner */}
-        <div className="md:col-span-3 p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="cf-card md:col-span-3 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div className="p-3 rounded-2xl bg-deep-green/10 text-deep-green border border-deep-green/20 shrink-0">
               <Crown className="w-6 h-6" />
@@ -94,7 +94,7 @@ export default async function AccountOverviewPage() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-deep-green">Current Plan</span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-lime/20 text-deep-green">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-lime/20 text-deep-green">
                   {membership ? 'Active' : 'Free Member'}
                 </span>
               </div>
@@ -133,7 +133,7 @@ export default async function AccountOverviewPage() {
         </div>
 
         {/* Stat 1: Products Owned */}
-        <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
+        <div className="cf-card p-5">
           <div className="flex items-center justify-between text-slate mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Products Owned</span>
             <Package className="w-4 h-4 text-deep-green" />
@@ -141,11 +141,11 @@ export default async function AccountOverviewPage() {
           <div className="text-3xl font-semibold font-display text-[var(--text)] tabular-nums">
             {uniqueProductsCount}
           </div>
-          <p className="text-[11px] text-slate mt-1">Themes, plugins &amp; starters</p>
+          <p className="text-xs text-slate mt-1">Themes, plugins &amp; starters</p>
         </div>
 
         {/* Stat 2: Active Licenses */}
-        <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
+        <div className="cf-card p-5">
           <div className="flex items-center justify-between text-slate mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Active Licenses</span>
             <Key className="w-4 h-4 text-deep-green" />
@@ -153,11 +153,11 @@ export default async function AccountOverviewPage() {
           <div className="text-3xl font-semibold font-display text-[var(--text)] tabular-nums">
             {activeLicensesCount}
           </div>
-          <p className="text-[11px] text-slate mt-1">Cryptographic WFK keys</p>
+          <p className="text-xs text-slate mt-1">Cryptographic WFK keys</p>
         </div>
 
         {/* Stat 3: Total Orders */}
-        <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
+        <div className="cf-card p-5">
           <div className="flex items-center justify-between text-slate mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Total Orders</span>
             <Receipt className="w-4 h-4 text-deep-green" />
@@ -165,15 +165,15 @@ export default async function AccountOverviewPage() {
           <div className="text-3xl font-semibold font-display text-[var(--text)] tabular-nums">
             {totalOrdersCount}
           </div>
-          <p className="text-[11px] text-slate mt-1">Purchases and ₹0 free claims</p>
+          <p className="text-xs text-slate mt-1">Purchases and ₹0 free claims</p>
         </div>
       </div>
 
       {/* Recent Orders Section */}
-      <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
+      <div className="cf-card p-6">
         <div className="flex items-center justify-between pb-4 border-b border-[var(--border)] mb-4">
           <div>
-            <h3 className="text-base font-bold text-[var(--text)] font-display">Recent Orders &amp; Receipts</h3>
+            <h3 className="text-base font-semibold text-[var(--text)] font-display">Recent Orders &amp; Receipts</h3>
             <p className="text-xs text-slate">View your recent payment history and download invoices.</p>
           </div>
           <Link
@@ -209,7 +209,7 @@ export default async function AccountOverviewPage() {
                       {order.total_amount === 0 ? 'FREE' : `₹${(order.total_amount / 100).toLocaleString('en-IN')}`}
                     </td>
                     <td className="py-3">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-deep-green/10 text-deep-green capitalize">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-deep-green/10 text-deep-green capitalize">
                         {order.status}
                       </span>
                     </td>

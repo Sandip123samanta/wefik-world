@@ -151,7 +151,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
         <div className="bg-soft p-6 sm:p-8 rounded-3xl border border-deep-green/40 shadow-md space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-border">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-deep-green">
+              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
                 Upload New Release
               </span>
               <h3 className="text-base font-bold text-ink">
@@ -225,7 +225,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
         <div className="bg-soft p-6 sm:p-8 rounded-3xl border border-deep-green/40 shadow-md space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-border">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-deep-green">
+              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
                 SEO & Accessibility Enforcement (Sections 7.3 & 9.4)
               </span>
               <h3 className="text-base font-bold text-ink">
@@ -256,7 +256,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
                 placeholder="Product Name – Category | Wefik.world"
                 className="h-9 text-xs rounded-xl"
               />
-              <span className="text-[10px] text-slate font-mono block">
+              <span className="text-xs text-slate font-mono block">
                 {seoTitle.length}/60 chars (Keep under 60 characters for search engines)
               </span>
             </div>
@@ -293,7 +293,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
                 placeholder="High-performance WordPress theme for digital agencies. Commercial license from ₹799. Instant download and lifetime updates."
                 className="w-full px-3 py-2 text-xs bg-[var(--surface)] border border-border rounded-xl text-ink"
               />
-              <span className="text-[10px] text-slate font-mono block">
+              <span className="text-xs text-slate font-mono block">
                 {seoDescription.length}/155 chars (Include primary keyword + number + CTA)
               </span>
             </div>
@@ -310,7 +310,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
                 placeholder="Product live preview screenshot"
                 className="h-9 text-xs rounded-xl"
               />
-              <span className="text-[10px] text-slate block">
+              <span className="text-xs text-slate block">
                 Descriptive alt text required for accessibility & Google Image SEO (e.g. &apos;&#123;name&#125; — &#123;type&#125; preview&apos;).
               </span>
             </div>
@@ -334,7 +334,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
       {/* Products Table */}
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-soft text-slate uppercase text-[10px] font-bold border-y border-border">
+          <thead className="bg-soft text-slate uppercase text-xs font-bold border-y border-border">
             <tr>
               <th className="py-3 px-4">Product</th>
               <th className="py-3 px-4">Price (Paise / INR)</th>
@@ -356,13 +356,13 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
                       </div>
                       <div>
                         <span className="font-bold text-ink block">{p.title}</span>
-                        <span className="text-[11px] text-slate font-mono">{p.slug}</span>
+                        <span className="text-xs text-slate font-mono">{p.slug}</span>
                       </div>
                     </div>
                   </td>
                   <td className="py-3.5 px-4 font-bold text-ink">
                     {p.is_free ? (
-                      <span className="text-deep-green uppercase text-[10px] font-semibold">Free</span>
+                      <span className="text-deep-green uppercase text-xs font-semibold">Free</span>
                     ) : (
                       `₹${(p.price_inr / 100).toLocaleString('en-IN')}`
                     )}
@@ -371,7 +371,7 @@ export function ProductAdminManager({ initialProducts }: { initialProducts: Admi
                     {latestVer}
                   </td>
                   <td className="py-3.5 px-4">
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-lime/30 text-deep-green">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-lime/30 text-deep-green">
                       {p.status}
                     </span>
                   </td>

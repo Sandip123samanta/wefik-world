@@ -3,17 +3,82 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/brand/logo';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
-import { useLenis } from '@/components/providers/smooth-scroll-provider';
-import { Loader2, ArrowRight, ExternalLink, ShieldCheck, Mail, ArrowUp } from 'lucide-react';
+import { Frame } from '@/components/layout/frame';
+import { Loader2, ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react';
+
+type FooterLink = { label: string; href: string; external?: boolean };
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: 'Marketplace',
+    links: [
+      { label: 'All products', href: '/marketplace' },
+      { label: 'WordPress themes', href: '/wordpress-themes' },
+      { label: 'WordPress plugins', href: '/wordpress-plugins' },
+      { label: 'HTML templates', href: '/html-templates' },
+      { label: 'Bundles', href: '/bundles' },
+      { label: 'Free downloads', href: '/freebies' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Pricing', href: '/pricing' },
+      { label: 'Contact', href: '/contact' },
+      { label: 'ThemeForest alternative', href: '/themeforest-alternative' },
+      { label: 'Wefik agency', href: 'https://wefik.in', external: true },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Blog', href: '/blog' },
+      { label: 'FAQs', href: '/faqs' },
+      { label: 'Glossary', href: '/glossary' },
+      { label: 'System status', href: '/status' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Terms', href: '/terms' },
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Refunds', href: '/refunds' },
+      { label: 'License agreement', href: '/license' },
+      { label: 'Cookies', href: '/cookies' },
+      { label: 'Membership terms', href: '/membership-terms' },
+      { label: 'Delivery', href: '/delivery' },
+    ],
+  },
+];
+
+const SOCIAL: FooterLink[] = [
+  { label: 'X / Twitter', href: 'https://twitter.com/wefik', external: true },
+  { label: 'GitHub', href: 'https://github.com/WEFIK-INTERNATIONAL', external: true },
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/wefik', external: true },
+];
+
+function FooterAnchor({ link, className }: { link: FooterLink; className: string }) {
+  if (link.external) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={`group inline-flex items-center gap-1 ${className}`}>
+        {link.label}
+        <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+      </a>
+    );
+  }
+  return (
+    <Link href={link.href} className={className}>
+      {link.label}
+    </Link>
+  );
+}
 
 export function Footer() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  const { scrollTo } = useLenis();
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,286 +107,119 @@ export function Footer() {
     }
   };
 
-  const handleBackToTop = (e: React.MouseEvent) => {
-    e.preventDefault();
-    scrollTo(0);
-  };
+  const linkClass = 'text-[15px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors';
 
   return (
-    <footer className="w-full bg-[var(--surface)] border-t border-[var(--border)] mt-auto pt-16 pb-10 transition-colors duration-200">
+    <footer className="relative w-full mt-auto pt-20 overflow-hidden">
+      {/* Dashed top edge, same rhythm as the page rails */}
+      <span aria-hidden="true" className="rail-h absolute top-0 inset-x-0" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Brand & Newsletter Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[var(--border)] items-start">
-          <div className="lg:col-span-6 space-y-4">
-            <Link href="/" className="inline-block">
-              <Logo size="md" showWordmark={true} />
-            </Link>
-            <p className="body-small text-[var(--muted)] max-w-md">
-              <strong className="text-[var(--text)]">Wefik.world — the official marketplace of Wefik.</strong>{' '}
-              Built and supported in-house by the engineers at{' '}
-              <a
-                href="https://wefik.in"
-                target="_blank"
-                rel="noreferrer"
-                className="text-[var(--accent)] font-semibold hover:underline inline-flex items-center gap-0.5"
-              >
-                Wefik Agency <ExternalLink className="w-3 h-3" />
-              </a>
-              . Tools, plugins and starters we use on our own client work.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1 text-xs text-[var(--muted)]">
-              <a
-                href="mailto:hello@wefik.world"
-                className="hover:text-[var(--text)] transition-colors inline-flex items-center gap-1.5"
-              >
-                <Mail className="w-4 h-4 text-lime" />
-                <span>hello@wefik.world</span>
-              </a>
-              <span className="text-[var(--border)]">•</span>
-              <a
-                href="tel:+919609653522"
-                className="hover:text-[var(--text)] transition-colors font-mono"
-              >
-                +91 96096 53522
-              </a>
-              <span className="text-[var(--border)]">•</span>
-              <span>Mon–Fri, 09:00–18:00 IST</span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 lg:col-start-8 space-y-3 p-6 rounded-[var(--radius-2xl)] bg-[var(--surface-2)] border border-[var(--border)]">
-            <p className="font-display text-2xl font-semibold tracking-tight text-[var(--text)]">Get release notes, not spam.</p>
-            <p className="body-small text-[var(--muted)]">
-              One short email when we ship a new product or a major update.
-            </p>
-            <form onSubmit={handleNewsletterSubmit} className="flex gap-2 max-w-md">
-              <Input
-                type="email"
-                placeholder="developer@agency.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                disabled={loading}
-                className="h-11 text-sm bg-[var(--bg)] border-[var(--border)] text-[var(--text)] rounded-full px-4"
-              />
-              <Button
-                type="submit"
-                variant="primary"
-                disabled={loading}
-                className="h-11 px-5 rounded-full flex-shrink-0 text-sm font-semibold"
-                aria-label="Subscribe to newsletter"
-              >
-                {loading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <span className="flex items-center gap-1.5">
-                    <span>Subscribe</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                )}
-              </Button>
-            </form>
-            <div className="flex items-center gap-1.5 text-[11px] text-[var(--muted)] pt-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-lime" />
-              <span>Zero spam. Unsubscribe at any time.</span>
-            </div>
-          </div>
-        </div>
-
-        {/* 4 Columns (Marketplace / Company / Resources / Legal per Section 9) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 py-14 text-sm">
-          {/* Col 1: Marketplace */}
-          <div className="space-y-3">
-            <h4 className="eyebrow text-[var(--text-secondary)] opacity-80">Marketplace</h4>
-            <ul className="space-y-2.5 text-[var(--muted)]">
-              <li>
-                <Link href="/marketplace" className="hover:text-[var(--text)] transition-colors">
-                  All Products
+        {/* Brand + newsletter */}
+        <Frame className="bg-[var(--bg)]">
+          <div className="cells grid-cols-1 lg:grid-cols-2">
+            <div className="p-6 sm:p-10 flex flex-col justify-between gap-8">
+              <div>
+                <Link href="/" className="inline-block" aria-label="wefik.world home">
+                  <Logo size="md" showWordmark={true} />
                 </Link>
-              </li>
-              <li>
-                <Link href="/wordpress-themes" className="hover:text-[var(--text)] transition-colors">
-                  WordPress Themes
-                </Link>
-              </li>
-              <li>
-                <Link href="/wordpress-plugins" className="hover:text-[var(--text)] transition-colors">
-                  WordPress Plugins
-                </Link>
-              </li>
-              <li>
-                <Link href="/html-templates" className="hover:text-[var(--text)] transition-colors">
-                  HTML Templates
-                </Link>
-              </li>
-              <li>
-                <Link href="/bundles" className="hover:text-[var(--text)] transition-colors">
-                  Bundles
-                </Link>
-              </li>
-              <li>
-                <Link href="/freebies" className="hover:text-[var(--text)] transition-colors">
-                  Free Downloads
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 2: Company */}
-          <div className="space-y-3">
-            <h4 className="eyebrow text-[var(--text-secondary)] opacity-80">Company</h4>
-            <ul className="space-y-2.5 text-[var(--muted)]">
-              <li>
-                <a href="https://wefik.in" target="_blank" rel="noreferrer" className="hover:text-[var(--text)] transition-colors flex items-center gap-1">
-                  Wefik Agency <ExternalLink className="w-3 h-3" />
+                <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                  Tools, plugins and starters from the team behind{' '}
+                  <a
+                    href="https://wefik.in"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--brand)]"
+                  >
+                    wefik.in
+                  </a>
+                  , built for our own client work first.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--text-secondary)]">
+                <a href="mailto:hello@wefik.world" className="inline-flex items-center gap-2 hover:text-[var(--text-primary)] transition-colors">
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  hello@wefik.world
                 </a>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-[var(--text)] transition-colors">
-                  About Wefik
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="hover:text-[var(--text)] transition-colors">
-                  All-Access Pricing
-                </Link>
-              </li>
-              <li>
-                <Link href="/themeforest-alternative" className="hover:text-[var(--text)] transition-colors">
-                  ThemeForest Alternative
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-[var(--text)] transition-colors">
-                  Contact & Support
-                </Link>
-              </li>
-              <li>
-                <Link href="/status" className="hover:text-[var(--text)] transition-colors flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-                  <span>System Status</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Resources */}
-          <div className="space-y-3">
-            <h4 className="eyebrow text-[var(--text-secondary)] opacity-80">Resources</h4>
-            <ul className="space-y-2.5 text-[var(--muted)]">
-              <li>
-                <Link href="/blog" className="hover:text-[var(--text)] transition-colors">
-                  Engineering Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/faqs" className="hover:text-[var(--text)] transition-colors">
-                  Frequently Asked Questions
-                </Link>
-              </li>
-              <li>
-                <Link href="/license" className="hover:text-[var(--text)] transition-colors">
-                  Commercial Licensing
-                </Link>
-              </li>
-              <li>
-                <Link href="/glossary" className="hover:text-[var(--text)] transition-colors">
-                  Developer Glossary
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Legal (All 7 Pages) */}
-          <div className="space-y-3">
-            <h4 className="eyebrow text-[var(--text-secondary)] opacity-80">Legal & Policies</h4>
-            <ul className="space-y-2.5 text-[var(--muted)]">
-              <li>
-                <Link href="/terms" className="hover:text-[var(--text)] transition-colors">
-                  Terms & Conditions
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="hover:text-[var(--text)] transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/refunds" className="hover:text-[var(--text)] transition-colors">
-                  Refund Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/license" className="hover:text-[var(--text)] transition-colors">
-                  License Agreement (EULA)
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookies" className="hover:text-[var(--text)] transition-colors">
-                  Cookie Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/membership-terms" className="hover:text-[var(--text)] transition-colors">
-                  Membership Terms
-                </Link>
-              </li>
-              <li>
-                <Link href="/delivery" className="hover:text-[var(--text)] transition-colors">
-                  Digital Delivery Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom Bar: Copyright, Socials, Secondary Theme Toggle, Back to Top */}
-        <div className="pt-8 border-t border-[var(--border)] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[var(--muted)]">
-          <p>© {new Date().getFullYear()} Wefik World (Wefik Agency). All rights reserved.</p>
-
-          <div className="flex items-center gap-6">
-            <a
-              href="https://twitter.com/wefik"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--text)] transition-colors"
-            >
-              Twitter
-            </a>
-            <a
-              href="https://github.com/WEFIK-INTERNATIONAL"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--text)] transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://linkedin.com/company/wefik"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--text)] transition-colors"
-            >
-              LinkedIn
-            </a>
-
-            {/* Secondary Theme Toggle Placement (Section 9) */}
-            <div className="flex items-center gap-2 pl-2 border-l border-[var(--border)]">
-              <span className="text-[11px] font-mono">Theme:</span>
-              <ThemeToggle />
+                <a href="tel:+919609653522" className="inline-flex items-center gap-2 font-mono hover:text-[var(--text-primary)] transition-colors">
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                  +91 96096 53522
+                </a>
+                <span>Mon–Fri, 09:00–18:00 IST</span>
+              </div>
             </div>
 
-            {/* Back to top Link */}
-            <button
-              onClick={handleBackToTop}
-              className="flex items-center gap-1 text-[var(--muted)] hover:text-lime transition-colors"
-              aria-label="Back to top"
-            >
-              <span>Back to top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
+            <div className="p-6 sm:p-10 flex flex-col justify-center">
+              <p className="text-[28px] sm:text-[34px] leading-[1.08] font-medium tracking-[-0.03em] text-[var(--text-primary)]">
+                Release notes, not spam.
+              </p>
+              <p className="mt-3 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                One short email when we ship a new product or a major update. Unsubscribe any time.
+              </p>
+              <form onSubmit={handleNewsletterSubmit} className="mt-6 flex items-center gap-2 max-w-md">
+                <label htmlFor="footer-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="footer-email"
+                  type="email"
+                  placeholder="you@agency.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  disabled={loading}
+                  className="flex-1 min-w-0 h-12 px-5 rounded-full border border-[var(--rail-strong)] bg-[var(--surface)] text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  aria-label="Subscribe to release notes"
+                  className="shrink-0 inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full bg-[var(--primary)] text-[var(--on-primary)] text-sm font-semibold hover:brightness-105 disabled:opacity-60 transition"
+                >
+                  {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
+                  <span className="hidden sm:inline">Subscribe</span>
+                </button>
+              </form>
+            </div>
           </div>
+        </Frame>
+
+        {/* Link columns */}
+        <nav aria-label="Footer" className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12 py-16 px-6 sm:px-10">
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h2 className="eyebrow text-[var(--text-secondary)]">{col.title}</h2>
+              <ul className="mt-5 space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <FooterAnchor link={link} className={linkClass} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        {/* Bottom bar */}
+        <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4 py-6 px-6 sm:px-10 text-sm text-[var(--text-secondary)]">
+          <span aria-hidden="true" className="rail-h absolute top-0 inset-x-0" />
+          <p>© {new Date().getFullYear()} Wefik. All rights reserved.</p>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {SOCIAL.map((link) => (
+              <li key={link.href}>
+                <FooterAnchor link={link} className="hover:text-[var(--text-primary)] transition-colors" />
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+
+      {/* Oversized wordmark — decorative signature, cropped by the page edge */}
+      <div aria-hidden="true" className="relative select-none pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="footer-wordmark-glow absolute inset-x-0 bottom-0 h-[140%]" />
+        <p className="footer-wordmark relative -mb-[0.22em] text-center font-display font-medium tracking-[-0.06em] leading-none text-[clamp(64px,17vw,232px)]">
+          wefik.world
+        </p>
       </div>
     </footer>
   );

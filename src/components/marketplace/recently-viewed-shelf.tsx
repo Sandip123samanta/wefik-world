@@ -55,11 +55,11 @@ export function RecentlyViewedShelf({ currentProductId }: RecentlyViewedShelfPro
             <h4 className="text-xs font-bold text-[var(--text)] line-clamp-1 group-hover:text-[var(--accent)] transition-colors">
               {product.title}
             </h4>
-            <div className="mt-1 flex items-center justify-between text-[11px]">
+            <div className="mt-1 flex items-center justify-between text-xs">
               <span className="text-[var(--muted)] font-mono">
                 {product.is_free ? 'Free' : `₹${(product.price_inr / 100).toLocaleString('en-IN')}`}
               </span>
-              <span className="text-[10px] text-lime font-semibold">View &rarr;</span>
+              <span className="text-xs text-lime font-semibold">View &rarr;</span>
             </div>
           </Link>
         ))}

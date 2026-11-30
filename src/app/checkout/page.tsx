@@ -295,7 +295,7 @@ export default function CheckoutPage() {
             <span>/</span>
             <span className="text-ink font-semibold">Checkout</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-medium text-ink tracking-[-0.035em] flex items-center gap-2">
             <Lock className="w-5 h-5 text-deep-green" />
             <span>Secure Checkout</span>
           </h1>
@@ -305,8 +305,8 @@ export default function CheckoutPage() {
         </div>
 
         {items.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl bg-soft border border-border space-y-4 max-w-lg mx-auto">
-            <h2 className="text-base font-bold text-ink">Your cart is empty</h2>
+          <div className="cf-card p-12 text-center space-y-4 max-w-lg mx-auto">
+            <h2 className="text-base font-semibold text-ink">Your cart is empty</h2>
             <p className="text-xs text-slate">
               Please add products from our marketplace before proceeding to checkout.
             </p>
@@ -318,8 +318,8 @@ export default function CheckoutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left: Order Items (7 cols) */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs space-y-4">
-                <h2 className="text-base font-bold text-ink pb-3 border-b border-border">
+              <div className="cf-card p-6 sm:p-8 space-y-4">
+                <h2 className="text-base font-semibold text-ink pb-3 border-b border-border">
                   Order Items ({items.length})
                 </h2>
 
@@ -339,9 +339,9 @@ export default function CheckoutPage() {
                         </div>
 
                         <div className="flex-1 min-w-0">
-                          <h3 className="text-sm font-bold text-ink truncate">{item.title}</h3>
+                          <h3 className="text-sm font-semibold text-ink truncate">{item.title}</h3>
                           <div className="flex items-center gap-2 mt-1">
-                            <span className="text-[11px] font-semibold text-deep-green bg-soft px-2 py-0.5 rounded-md border border-border">
+                            <span className="text-xs font-semibold text-deep-green bg-soft px-2 py-0.5 rounded-md border border-border">
                               {item.licenseType === 'unlimited' ? 'Unlimited Sites License' : 'Single Site License'}
                             </span>
                           </div>
@@ -363,7 +363,7 @@ export default function CheckoutPage() {
               </div>
 
               {/* Customer Account Info */}
-              <div className="p-6 rounded-2xl bg-soft border border-border text-xs space-y-1">
+              <div className="cf-card p-6 text-xs space-y-1">
                 <p className="font-bold text-ink">Account & License Delivery Email</p>
                 <p className="text-slate">
                   Digital license keys and signed download URLs will be registered to:
@@ -376,8 +376,8 @@ export default function CheckoutPage() {
 
             {/* Right: Payment & Summary (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-lg space-y-6">
-                <h2 className="text-base font-bold text-ink pb-3 border-b border-border">
+              <div className="cf-card p-6 sm:p-8 space-y-6">
+                <h2 className="text-base font-semibold text-ink pb-3 border-b border-border">
                   Order Summary
                 </h2>
 
@@ -416,7 +416,7 @@ export default function CheckoutPage() {
                   </form>
 
                   {appliedCoupon && (
-                    <div className="flex items-center gap-1 text-[11px] text-deep-green font-semibold mt-2">
+                    <div className="flex items-center gap-1 text-xs text-deep-green font-semibold mt-2">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Coupon {appliedCoupon.code} applied (-₹{formattedDiscount})</span>
                     </div>
@@ -450,7 +450,7 @@ export default function CheckoutPage() {
 
                 {/* Payment Action Button */}
                 <div className="space-y-3 pt-2">
-                  <p className="text-[11px] text-[var(--muted)] text-center leading-normal">
+                  <p className="text-xs text-[var(--muted)] text-center leading-normal">
                     By proceeding to pay, you agree to our{' '}
                     <Link href="/terms" target="_blank" className="underline text-[var(--text)] hover:text-deep-green">
                       Terms &amp; Conditions
@@ -474,7 +474,7 @@ export default function CheckoutPage() {
                     <span>Pay ₹{formattedTotal} with Razorpay</span>
                   </Button>
 
-                  <div className="flex items-center justify-center gap-1 text-[11px] text-slate">
+                  <div className="flex items-center justify-center gap-1 text-xs text-slate">
                     <ShieldCheck className="w-3.5 h-3.5 text-deep-green" />
                     <span>256-Bit SSL Encryption • Razorpay Secure • Instant Digital Delivery</span>
                   </div>

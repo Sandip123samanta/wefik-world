@@ -553,9 +553,9 @@ function LoginFormContent() {
             <Logo size="lg" />
           </Link>
         </div>
-        <CardTitle className="text-2xl font-bold font-display text-[var(--text)]">
+        <h1 className="text-2xl font-medium leading-none tracking-[-0.02em] font-display text-[var(--text)]">
           {step === 'signup' ? 'Create your account' : step === 'login' ? 'Welcome back' : 'Sign in to wefik.world'}
-        </CardTitle>
+        </h1>
         <CardDescription className="text-slate text-xs sm:text-sm">
           {step === 'signup'
             ? 'Get instant access to commercial themes, plugins, and downloads.'
@@ -578,7 +578,7 @@ function LoginFormContent() {
                 <p>{mappedCallbackError.message}</p>
                 <p className="text-[var(--text-secondary)]">{mappedCallbackError.nextAction}</p>
                 {cidParam && (
-                  <p className="text-[11px] opacity-80 font-mono">Request ID: {cidParam}</p>
+                  <p className="text-xs opacity-80 font-mono">Request ID: {cidParam}</p>
                 )}
               </div>
             </div>

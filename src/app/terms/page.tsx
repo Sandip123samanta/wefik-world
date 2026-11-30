@@ -42,16 +42,16 @@ export default function TermsPage() {
         </nav>
 
         {/* Header */}
-        <div className="bg-[var(--surface)] rounded-3xl p-8 sm:p-12 border border-[var(--border)] shadow-xs mb-10 print:border-none print:p-0">
+        <div className="cf-card p-8 sm:p-12 mb-10 print:border-none print:p-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-6 mb-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
+              <span className="eyebrow text-[var(--brand)]">
                 Legal Agreement
               </span>
-              <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--text)] tracking-tight mt-1">
+              <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-[var(--text)] tracking-[-0.035em] mt-1">
                 Terms &amp; Conditions
               </h1>
-              <p className="text-xs text-[var(--muted)] mt-2">
+              <p className="text-[var(--muted)] mt-2 text-[15px] leading-relaxed">
                 Last updated: <span className="font-semibold text-[var(--text)]">{lastUpdated}</span>
               </p>
             </div>
@@ -60,17 +60,17 @@ export default function TermsPage() {
             </div>
           </div>
 
-          <p className="text-sm text-[var(--muted)] leading-relaxed">
+          <p className="text-[var(--muted)] text-[15px] leading-relaxed">
             <strong className="text-[var(--text)]">Wefik.world</strong> is the official digital product marketplace operated by <strong className="text-[var(--text)]">Wefik Agency</strong> (referred to as &ldquo;Wefik&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;). These Terms and Conditions govern your access to and use of wefik.world, our digital products, software licenses, memberships, and related services. By registering an account, purchasing a product, or accessing our catalog, you agree to be bound by these terms.
           </p>
         </div>
 
         {/* Table of Contents */}
-        <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs mb-12 print:hidden">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text)] mb-3">
+        <div className="cf-card p-6 mb-12 print:hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text)] mb-3">
             Table of Contents
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             {sections.map((s) => (
               <a
                 key={s.id}
@@ -84,9 +84,9 @@ export default function TermsPage() {
         </div>
 
         {/* Legal Text Content */}
-        <div className="space-y-12 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+        <div className="space-y-12 text-[15px] sm:text-[16px] text-[var(--muted)] leading-[1.75]">
           <section id="introduction" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               1. Introduction &amp; Acceptance
             </h2>
             <p>
@@ -95,7 +95,7 @@ export default function TermsPage() {
           </section>
 
           <section id="accounts" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               2. User Accounts &amp; Security
             </h2>
             <p>
@@ -110,7 +110,7 @@ export default function TermsPage() {
           </section>
 
           <section id="orders" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               3. Orders, Pricing &amp; Razorpay Payments
             </h2>
             <p>
@@ -125,7 +125,7 @@ export default function TermsPage() {
           </section>
 
           <section id="digital-delivery" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               4. Digital Delivery &amp; Access
             </h2>
             <p>
@@ -139,7 +139,7 @@ export default function TermsPage() {
           </section>
 
           <section id="licenses" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               5. Software Licenses &amp; Usage Rights
             </h2>
             <p>
@@ -153,7 +153,7 @@ export default function TermsPage() {
           </section>
 
           <section id="memberships" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               6. All-Access Memberships &amp; Subscriptions
             </h2>
             <p>
@@ -165,7 +165,7 @@ export default function TermsPage() {
           </section>
 
           <section id="acceptable-use" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               7. Acceptable Use &amp; Prohibitions
             </h2>
             <p>You agree that you will not:</p>
@@ -178,7 +178,7 @@ export default function TermsPage() {
           </section>
 
           <section id="intellectual-property" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               8. Intellectual Property Rights
             </h2>
             <p>
@@ -187,7 +187,7 @@ export default function TermsPage() {
           </section>
 
           <section id="termination" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               9. Account Suspension &amp; Termination
             </h2>
             <p>
@@ -196,7 +196,7 @@ export default function TermsPage() {
           </section>
 
           <section id="liability" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               10. Limitation of Liability &amp; Warranty Disclaimer
             </h2>
             <p>
@@ -208,7 +208,7 @@ export default function TermsPage() {
           </section>
 
           <section id="governing-law" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               11. Governing Law &amp; Dispute Resolution
             </h2>
             <p>
@@ -217,7 +217,7 @@ export default function TermsPage() {
           </section>
 
           <section id="changes" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               12. Modifications to Terms
             </h2>
             <p>
@@ -226,13 +226,13 @@ export default function TermsPage() {
           </section>
 
           <section id="contact" className="space-y-3 scroll-mt-24">
-            <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--text)]">
               13. Contact &amp; Grievance Officer
             </h2>
             <p>
               In accordance with the Information Technology Act 2000 and consumer protection guidelines, any questions, notices, or grievances regarding these Terms should be directed to our designated desk:
             </p>
-            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-xs">
+            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-sm">
               <p><strong>Entity:</strong> Wefik Agency (wefik.in / wefik.world)</p>
               <p><strong>Grievance Email:</strong> <a href="mailto:hello@wefik.world" className="underline">hello@wefik.world</a></p>
               <p><strong>Phone:</strong> <a href="tel:+919609653522" className="underline font-mono">+91 96096 53522</a></p>
@@ -242,10 +242,10 @@ export default function TermsPage() {
           </section>
 
           {/* Legal Disclaimer Required by Section 0 */}
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3 mt-12">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-sm flex items-start gap-3 mt-12">
             <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
             <div>
-              <p className="font-bold">Legal Notice</p>
+              <p className="font-semibold">Legal Notice</p>
               <p className="mt-0.5">
                 Founder must have these reviewed by a lawyer before relying on them. This document is drafted as a commercial framework and does not constitute formal legal counsel.
               </p>

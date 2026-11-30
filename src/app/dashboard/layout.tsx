@@ -33,9 +33,9 @@ export default async function DashboardLayout({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         {/* Sidebar Nav (Desktop & Mobile) */}
-        <aside className="w-full lg:w-64 bg-soft p-4 sm:p-5 rounded-3xl border border-border flex-shrink-0 space-y-6">
+        <aside className="cf-card w-full lg:w-64 p-4 sm:p-5 flex-shrink-0 space-y-6">
           <div className="px-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate">
               Customer Account
             </p>
             <p className="text-sm font-semibold text-ink truncate mt-0.5">

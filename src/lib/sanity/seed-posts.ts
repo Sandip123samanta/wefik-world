@@ -28,11 +28,11 @@ export const SEED_POSTS: BlogPost[] = [
     author: {
       name: 'Sahin Ahmed',
       role: 'Head of Engineering at Wefik',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+      avatar: '',
     },
     category: 'WordPress Themes',
     readTime: '15 min read',
-    coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80',
+    coverImage: '',
     content: `Choosing a WordPress theme in 2026 is an entirely different discipline than it was five years ago. For over a decade, theme marketplaces incentivized feature bloat: themes competed on how many sliders, shortcodes, page builder integrations, and demo sites they could cram into a single zip archive. 
 
 Today, Google's PageSpeed algorithms, Core Web Vitals thresholds (LCP under 2.5s, INP under 200ms, and CLS under 0.1), and modern user expectations have rendered monolithic multi-purpose themes obsolete. A theme is no longer just a visual skin; it is the fundamental frontend software layer of your web business.
@@ -168,11 +168,11 @@ Explore our curated catalog of [Premium WordPress Themes](/wordpress-themes) or 
     author: {
       name: 'Rohan Sen',
       role: 'Lead WordPress Architect at Wefik',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80',
+      avatar: '',
     },
     category: 'WordPress Themes',
     readTime: '7 min read',
-    coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80',
+    coverImage: '',
     content: `When launching a website, the allure of zero upfront cost is undeniable. The official WordPress repository hosts thousands of free themes, and third-party blogs publish endless lists of "best free themes."
 
 However, for commercial operations, digital agencies, and e-commerce stores, "free" often carries substantial hidden costs. Here is an unfiltered, technical comparison between free and [premium WordPress themes](/wordpress-themes) to help you decide when to save and when to invest.
@@ -214,11 +214,11 @@ Use a free theme if you are running a personal journal, learning web development
     author: {
       name: 'Sahin Ahmed',
       role: 'Head of Engineering at Wefik',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+      avatar: '',
     },
     category: 'WordPress Themes',
     readTime: '6 min read',
-    coverImage: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=1200&auto=format&fit=crop&q=80',
+    coverImage: '',
     content: `The terms "theme" and "template" are frequently used interchangeably by marketers, creating confusion for developers and business owners planning a web build. 
 
 Understanding the technical distinction determines whether you need a Content Management System (CMS) like WordPress or a standalone frontend codebase.
@@ -269,11 +269,11 @@ To add to the confusion, WordPress themes contain individual **Page Templates** 
     author: {
       name: 'Rohan Sen',
       role: 'Lead WordPress Architect at Wefik',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80',
+      avatar: '',
     },
     category: 'WordPress Themes',
     readTime: '6 min read',
-    coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80',
+    coverImage: '',
     content: `Installing a WordPress theme is straightforward, but downloading a commercial ZIP archive and uploading it incorrectly is one of the most common stumbling blocks for website owners.
 
 Here is the exact step-by-step walkthrough for all 3 installation methods, plus solutions for common upload errors.
@@ -329,11 +329,11 @@ Explore our bloat-free [WordPress themes](/wordpress-themes) designed for instan
     author: {
       name: 'Sahin Ahmed',
       role: 'Head of Engineering at Wefik',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+      avatar: '',
     },
     category: 'WordPress Themes',
     readTime: '8 min read',
-    coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80',
+    coverImage: '',
     content: `When a WordPress site scores poorly on Google PageSpeed Insights, site owners often attempt quick fixes: they install caching plugins, configure CDNs, and compress images.
 
 Yet, despite aggressive caching, the mobile score often remains stuck in the 50s. The root cause is almost always the underlying WordPress theme architecture.
@@ -379,11 +379,11 @@ Before purchasing any theme, test its demo URL against [Google PageSpeed Insight
     author: {
       name: 'Rohan Sen',
       role: 'Lead WordPress Architect at Wefik',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80',
+      avatar: '',
     },
     category: 'WordPress Themes',
     readTime: '6 min read',
-    coverImage: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=1200&auto=format&fit=crop&q=80',
+    coverImage: '',
     content: `Every web developer has experienced this disaster: you spend hours customizing the styling and functionality of a WordPress theme, only for the theme author to release a critical security update. 
 
 You click "Update Theme," and in an instant, all your custom code is overwritten and lost.
@@ -447,11 +447,11 @@ All [Wefik World themes](/wordpress-themes) ship with a ready-to-use child theme
     author: {
       name: 'Sahin Ahmed',
       role: 'Head of Engineering at Wefik',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+      avatar: '',
     },
     category: 'WordPress Themes',
     readTime: '7 min read',
-    coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80',
+    coverImage: '',
     content: `Purchasing a commercial WordPress theme is an investment in your business infrastructure. Make the right choice, and you launch a high-converting, lightning-fast site in days. Make the wrong choice, and you battle plugin conflicts, sluggish mobile load times, and expensive developer refactoring.
 
 Before entering your payment details on any marketplace, run the theme through this 7-step engineering audit.
